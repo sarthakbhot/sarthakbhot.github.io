@@ -1,0 +1,28 @@
+{
+  "name": "Cashout",
+  "short_name": "Cashout",
+  "description": "Count a till float so it comes out to exactly $200.00.",
+  "start_url": "/cashout/",
+  "scope": "/cashout/",
+  "display": "standalone",
+  "background_color": "#0e1210",
+  "theme_color": "#0e1210",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e1210" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Cashout" />
+  <title>Cashout</title>
+  <meta name="description" content="Count a till float so it comes out to exactly $200.00." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="top-copy">
+        <p class="eyebrow">Till float</p>
+        <h1>Cashout</h1>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="settingsBtn" aria-label="Roll settings">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+            <circle cx="8" cy="7" r="2.2" fill="currentColor" stroke="none" />
+            <circle cx="15" cy="12" r="2.2" fill="currentColor" stroke="none" />
+            <circle cx="10" cy="17" r="2.2" fill="currentColor" stroke="none" />
+          </svg>
+        </button>
+        <button type="button" class="text-btn" id="resetBtn">Reset</button>
+      </div>
+    </header>
+    <p class="lede" id="lede">Count the drawer. It has to land on exactly $200.00.</p>
+
+    <div id="screenCount">
+      <section class="block" aria-labelledby="countHeading">
+        <h2 id="countHeading" class="sr-only">Count</h2>
+        <div id="rows"></div>
+      </section>
+
+      <section class="block" aria-labelledby="extraHeading">
+        <div class="block-head">
+          <h2 id="extraHeading">Unopened rolls</h2>
+          <p>Left sealed. They still count toward $200.</p>
+        </div>
+        <div class="chips" id="chips"></div>
+        <form id="extraForm" autocomplete="off">
+          <input id="customExtra" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Custom extra amount" placeholder="0.00" />
+          <button type="submit" id="addExtra">Add</button>
+        </form>
+        <p id="extraError" class="field-error" hidden></p>
+        <div id="extraList"></div>
+        <p id="extraWarn" class="warn" hidden></p>
+      </section>
+    </div>
+
+    <div id="screenPlan" hidden>
+      <div id="planBody"></div>
+    </div>
+  </div>
+
+  <footer class="dock" id="dock">
+    <div class="dock-row">
+      <div class="dock-copy">
+        <p class="dock-total" id="dockTotal">$0.00</p>
+        <p class="dock-sub" id="dockSub">Count bills and coins</p>
+      </div>
+      <p class="dock-delta is-short" id="dockDelta">Short $200.00</p>
+    </div>
+    <button type="button" class="dock-btn" id="dockBtn">Next</button>
+  </footer>
+
+  <div id="settingsSheet" class="sheet" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <h2 id="settingsTitle">Roll sizes</h2>
+      <p class="sheet-lead">What the office hands you. $5 bills are loaned one at a time.</p>
+      <div id="rollFields"></div>
+      <p id="rollError" class="field-error" hidden></p>
+      <div class="sheet-actions">
+        <button type="button" class="text-btn" id="rollsDefault">Defaults</button>
+        <button type="button" class="dock-btn sheet-done" id="settingsDone">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirmSheet" class="sheet" hidden>
+    <div class="sheet-card" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <h2 id="confirmTitle">Clear this count?</h2>
+      <p class="sheet-lead">Counts and unopened rolls will be wiped. Roll sizes stay as they are.</p>
+      <div class="sheet-actions">
+        <button type="button" class="text-btn" id="confirmCancel">Cancel</button>
+        <button type="button" class="danger-btn" id="confirmClear">Clear count</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
