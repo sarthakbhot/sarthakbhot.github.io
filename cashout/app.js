@@ -28,6 +28,7 @@ const DENOM_META = {
 
 const state = loadState();
 const inputs = {};
+const lowButtons = {};
 
 const dock = document.getElementById("dock");
 const dockTotal = document.getElementById("dockTotal");
@@ -87,11 +88,17 @@ document.getElementById("rollsDefault").addEventListener("click", () => {
 });
 document.getElementById("confirmCancel").addEventListener("click", closeSheets);
 document.getElementById("confirmClear").addEventListener("click", () => {
-  for (const d of DENOMS) state.counts[d.id] = 0;
+  for (const d of DENOMS) {
+    state.counts[d.id] = 0;
+    state.low[d.id] = false;
+  }
   state.extras = [];
   state.pick = 0;
   state.screen = "count";
-  for (const d of DENOMS) inputs[d.id].value = "0";
+  for (const d of DENOMS) {
+    inputs[d.id].value = "0";
+    syncLowButton(d.id);
+  }
   customExtra.value = "";
   extraError.hidden = true;
   renderExtras();
@@ -129,6 +136,7 @@ function loadState() {
     counts: Object.fromEntries(DENOMS.map((d) => [d.id, 0])),
     extras: [],
     rolls: { ...DEFAULT_ROLLS },
+    low: Object.fromEntries(DENOMS.map((d) => [d.id, false])),
     screen: "count",
     pick: 0,
   });
@@ -150,6 +158,7 @@ function loadState() {
       const n = Number(raw.rolls?.[id]);
       if (Number.isFinite(n) && n > 0 && n <= 100000) next.rolls[id] = Math.floor(n);
     }
+    for (const d of DENOMS) next.low[d.id] = raw.low?.[d.id] === true;
     next.screen = raw.screen === "plan" ? "plan" : "count";
     return next;
   } catch {
@@ -163,6 +172,7 @@ function persist() {
       counts: state.counts,
       extras: state.extras,
       rolls: state.rolls,
+      low: state.low,
       screen: state.screen,
     }));
   } catch {
@@ -220,14 +230,33 @@ function buildRows() {
       value: String(state.counts[d.id]),
     });
     inputs[d.id] = input;
+    const lowBtn = h("button", {
+      type: "button",
+      class: "low-toggle",
+      "data-low": d.id,
+      "aria-pressed": state.low[d.id] ? "true" : "false",
+      "aria-label": `Low on ${meta.mark}`,
+      text: state.low[d.id] ? "Low on" : "Low",
+    });
+    lowButtons[d.id] = lowBtn;
+    syncLowButton(d.id);
+    lowBtn.addEventListener("pointerdown", (e) => e.preventDefault());
+    lowBtn.addEventListener("click", () => {
+      state.low[d.id] = !state.low[d.id];
+      state.pick = 0;
+      syncLowButton(d.id);
+      refreshNumbers();
+      if (state.screen === "plan") renderPlan();
+    });
     const line = h("div", { class: "line-value", "data-line": d.id, text: "$0.00" });
-    const row = h("article", { class: "row", "data-denom": d.id }, [
+    const row = h("article", { class: `row${state.low[d.id] ? " is-low" : ""}`, "data-denom": d.id }, [
       h("div", { class: "row-top" }, [
         h("span", { class: `mark ${meta.markClass}`, "aria-hidden": "true", text: meta.mark }),
         h("div", { class: "row-name" }, [
           h("div", { class: "name", text: meta.title }),
           h("div", { class: "hint", text: meta.hint }),
         ]),
+        lowBtn,
         line,
       ]),
       h("div", { class: "stepper" }, [minus, input, plus]),
@@ -293,6 +322,16 @@ function renderExtras() {
       btn,
     ]));
   });
+}
+
+function syncLowButton(id) {
+  const btn = lowButtons[id];
+  if (!btn) return;
+  const on = !!state.low[id];
+  btn.classList.toggle("is-on", on);
+  btn.textContent = on ? "Low on" : "Low";
+  btn.setAttribute("aria-pressed", on ? "true" : "false");
+  btn.closest(".row")?.classList.toggle("is-low", on);
 }
 
 function countedCents() {
@@ -366,6 +405,7 @@ function renderPlan() {
     counts: state.counts,
     extras: state.extras,
     rolls: state.rolls,
+    low: state.low,
   });
   planBody.replaceChildren();
   if (!result.ok) {
@@ -385,8 +425,10 @@ function renderPlan() {
   if (state.pick >= plans.length) state.pick = 0;
   const active = plans[state.pick];
   planBody.append(statusBanner(result, active));
+  if (active.recommended && result.steps.length) planBody.append(stepsList(result.steps));
   planBody.append(slipCard("Take out of the till", active.removal, false));
-  planBody.append(slipCard("Get from the office", active.loan, true));
+  const loanSteps = active.recommended ? result.steps.filter((step) => step.id !== "trim" && step.items.length) : [];
+  planBody.append(loanSteps.length ? loanStepsCard(loanSteps, active.loan) : slipCard("Get from the office", active.loan, true));
   planBody.append(h("p", { id: "checkLine", class: "check", text: checkText(result, active) }));
   const others = plans.map((p, i) => ({ p, i })).filter((x) => x.i !== state.pick);
   if (!others.length) return;
@@ -419,17 +461,61 @@ function statusBanner(result, active) {
     : kind === "over"
       ? `Over ${formatMoney(result.countedCents + result.extrasCents - TARGET_CENTS)}`
       : `Short ${formatMoney(TARGET_CENTS - result.countedCents - result.extrasCents)}`;
+  const marked = !!(active.recommended && result.prioritizing.length && kind !== "exact");
   const detail = kind === "exact"
     ? "Nothing to take out and nothing to get from the office."
     : kind === "over"
-      ? "Take this out. What's left is $200.00."
-      : active.recommended
-        ? "Smallest take-out, then a loan of whatever you have least of."
-        : "Another way that also lands on $200.00.";
-  return h("section", { class: `banner ${kind}` }, [
+      ? (marked ? "Taking the extra from the other denominations." : "Take this out. What's left is $200.00.")
+      : marked
+        ? "Low denominations first, then $5 bills, then the rest."
+        : active.recommended
+          ? "Smallest take-out, then a loan of whatever you have least of."
+          : "Another way that also lands on $200.00.";
+  const kids = [
     h("p", { class: "kicker", text: active.recommended ? "Plan" : "Another way" }),
     h("h2", { text: title }),
     h("p", { text: detail }),
+  ];
+  if (marked) {
+    kids.push(h("p", { id: "prioritize", class: "prioritize", text: `Prioritizing: ${result.prioritizing.join(", ")}` }));
+  }
+  return h("section", { class: `banner ${kind}` }, kids);
+}
+
+function stepsList(steps) {
+  const ol = h("ol", { class: "plan-steps", id: "planSteps" });
+  for (const step of steps) {
+    const names = step.items.map((it) => (step.id === "trim" ? pieceName(it) : loanName(it)));
+    const sum = step.items.reduce((total, it) => total + it.cents, 0);
+    ol.append(h("li", { text: `${step.title}: ${names.join(", ")} · ${formatMoney(sum)}` }));
+  }
+  return ol;
+}
+
+function loanStepsCard(steps, loan) {
+  const card = h("section", { class: "slip" }, [h("h2", { text: "Get from the office" })]);
+  for (const step of steps) {
+    card.append(h("p", { class: "step-kicker", text: step.title }));
+    for (const it of step.items) card.append(loanRow(it));
+  }
+  const total = loan.reduce((sum, it) => sum + it.cents, 0);
+  card.append(h("div", { class: "slip-total" }, [
+    h("span", { text: "Total" }),
+    h("span", { text: formatMoney(total) }),
+  ]));
+  return card;
+}
+
+function loanRow(it) {
+  const label = h("div", {}, [h("span", { class: "slip-label", text: loanName(it) })]);
+  if (it.id !== "b5") {
+    const coin = DENOMS.find((d) => d.id === it.id);
+    const per = state.rolls[it.id] / coin.cents;
+    if (Number.isInteger(per)) label.append(h("span", { class: "slip-sub", text: `${per} × ${coin.noun}` }));
+  }
+  return h("div", { class: "slip-row" }, [
+    label,
+    h("span", { class: "slip-amt", text: formatMoney(it.cents) }),
   ]);
 }
 

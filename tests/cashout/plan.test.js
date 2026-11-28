@@ -517,6 +517,7 @@ function verifyProperties(plan, input, loanable) {
     assert.ok(unit > 0);
     assert.equal(it.cents, it.qty * unit);
   }
+  const lowOn = input.low && DENOMS.some((d) => input.low[d.id]);
   if (S === 0) {
     assert.equal(plan.removalCents, 0);
     assert.equal(plan.loanCents, 0);
@@ -527,13 +528,46 @@ function verifyProperties(plan, input, loanable) {
   } else {
     assert.equal(plan.status, "short");
     assert.equal(plan.loanCents, S + plan.removalCents);
-    const can = canRemoveUpTo(plan.removalCents, input.counts);
-    for (const r of can) {
-      if (r >= plan.removalCents) continue;
-      const loan = S + r;
-      assert.ok(loan > TARGET_CENTS || !loanable[loan], "removal is not minimal, smaller " + r);
+    if (!lowOn) {
+      const can = canRemoveUpTo(plan.removalCents, input.counts);
+      for (const r of can) {
+        if (r >= plan.removalCents) continue;
+        const loan = S + r;
+        assert.ok(loan > TARGET_CENTS || !loanable[loan], "removal is not minimal, smaller " + r);
+      }
+    } else {
+      assert.equal(plan.lowPriority, true);
+      const greedy = greedyOffice(S, input.low, input.rolls);
+      let lowCents = 0;
+      let fiveCents = 0;
+      for (const it of plan.loan) {
+        if (it.id === "b5") fiveCents += it.cents;
+        else if (input.low[it.id]) lowCents += it.cents;
+      }
+      assert.ok(lowCents >= greedy.lowCents, `low rolls ${lowCents} < ${greedy.lowCents}`);
+      assert.ok(fiveCents >= greedy.fiveCents, `fives ${fiveCents} < ${greedy.fiveCents}`);
     }
   }
+  if (plan.ok && lowOn && plan.removalCents > 0 && plan.removal.some((it) => input.low[it.id])) {
+    const blocked = { ...input.counts };
+    for (const d of DENOMS) if (input.low[d.id]) blocked[d.id] = 0;
+    const can = canRemoveUpTo(plan.removalCents, blocked);
+    assert.equal(can.has(plan.removalCents), false, "took out a low denomination when another way exists");
+  }
+}
+
+function greedyOffice(shortfall, low, rolls) {
+  let remain = shortfall;
+  let lowCents = 0;
+  const ids = ["c200", "c100", "c25", "c10", "c5"]
+    .filter((id) => low[id])
+    .sort((a, b) => rolls[b] - rolls[a] || CENT[b] - CENT[a]);
+  for (const id of ids) {
+    const qty = Math.floor(remain / rolls[id]);
+    lowCents += qty * rolls[id];
+    remain -= qty * rolls[id];
+  }
+  return { lowCents, fiveCents: Math.floor(remain / 500) * 500 };
 }
 
 test("50k random tills hit $200 with a minimal removal", () => {
@@ -544,10 +578,20 @@ test("50k random tills hit $200 with a minimal removal", () => {
   let ok = 0;
   let refused = 0;
   let badStep = 0;
+  let lowCases = 0;
+  let multiLow = 0;
   const t0 = Date.now();
   for (let i = 0; i < N; i++) {
     const input = randomCase(rng, rolls);
     input.rolls = rolls;
+    input.low = {};
+    let marks = 0;
+    for (const d of DENOMS) {
+      input.low[d.id] = rng() < 0.4;
+      if (input.low[d.id]) marks++;
+    }
+    if (marks > 0) lowCases++;
+    if (marks > 1) multiLow++;
     const plan = planCashout(input, { alternatives: false });
     if (input.extras.some((n) => n % 5 !== 0)) badStep++;
     else if (plan.ok) ok++;
@@ -555,8 +599,69 @@ test("50k random tills hit $200 with a minimal removal", () => {
     verifyProperties(plan, input, loanable);
   }
   const ms = Date.now() - t0;
-  console.log(`STRESS ${N} in ${ms}ms  ok=${ok} impossible=${refused} bad-step=${badStep}`);
+  console.log(`STRESS ${N} in ${ms}ms  ok=${ok} impossible=${refused} bad-step=${badStep} low=${lowCases} multi=${multiLow}`);
   assert.ok(ok > 40000, "expected most random tills to have a plan, got " + ok);
+  assert.ok(multiLow > 10000, "expected many multi-select low-on cases, got " + multiLow);
+});
+
+test("low-on marks fill those rolls first, then $5 bills", () => {
+  const till = counts({ b5: 20, c200: 10, c100: 10, c25: 20, c10: 20, c5: 25 });
+  assert.equal(sumCounts(till), 13825);
+  const low = { b5: false, c200: false, c100: true, c25: false, c10: true, c5: false };
+  const plan = planCashout({ counts: till, extras: [2500], low });
+  assert.equal(plan.ok, true);
+  assert.equal(plan.status, "short");
+  assert.equal(plan.countedCents + plan.extrasCents, 16325);
+  assert.deepEqual(plan.prioritizing, ["$1", "10¢"]);
+  assert.deepEqual(qtyMap(plan.loan), { c100: 1, c10: 2, c5: 1 });
+  assert.deepEqual(qtyMap(plan.removal), { c5: 5 });
+  assert.equal(plan.lowPriority, true);
+  assert.ok(plan.steps.some((step) => step.id === "low"));
+  assert.ok(plan.steps.some((step) => step.id === "trim"));
+  assertEquation(plan);
+
+  const multi = { b5: true, c200: false, c100: true, c25: false, c10: false, c5: true };
+  const several = planCashout({ counts: till, extras: [2500], low: multi });
+  assert.equal(several.ok, true);
+  assert.deepEqual(several.prioritizing, ["$5", "$1", "5¢"]);
+  assert.deepEqual(qtyMap(several.loan), { c100: 1, c5: 6 });
+  assert.deepEqual(qtyMap(several.removal), { c25: 1 });
+  assertEquation(several);
+
+  const billsOnly = counts({ b5: 24 });
+  const paired = planCashout({
+    counts: billsOnly,
+    low: { b5: false, c200: true, c100: true, c25: false, c10: false, c5: false },
+  });
+  assert.equal(paired.ok, true);
+  assert.deepEqual(paired.prioritizing, ["$2", "$1"]);
+  assert.deepEqual(qtyMap(paired.loan), { c200: 1, c100: 1, b5: 1 });
+  assert.deepEqual(qtyMap(paired.removal), {});
+  assert.ok(paired.steps.some((step) => step.id === "fives"));
+  assertEquation(paired);
+});
+
+test("over plans leave low denominations in the till when they can", () => {
+  const canSpareQuarters = counts({ b5: 39, c200: 2, c25: 4, c5: 20 });
+  assert.equal(sumCounts(canSpareQuarters), 20100);
+  const spare = planCashout({
+    counts: canSpareQuarters,
+    low: { b5: false, c200: false, c100: false, c25: false, c10: false, c5: true },
+  });
+  assert.equal(spare.ok, true);
+  assert.equal(spare.status, "over");
+  assert.deepEqual(qtyMap(spare.removal), { c25: 4 });
+  assert.equal(spare.prioritizing.join(", "), "5¢");
+  assertEquation(spare);
+
+  const onlyNickel = counts({ b5: 40, c5: 1 });
+  const forced = planCashout({
+    counts: onlyNickel,
+    low: { b5: false, c200: false, c100: false, c25: false, c10: false, c5: true },
+  });
+  assert.equal(forced.ok, true);
+  assert.deepEqual(qtyMap(forced.removal), { c5: 1 });
+  assertEquation(forced);
 });
 
 test("sample of plans agrees with an independent loan solver", () => {

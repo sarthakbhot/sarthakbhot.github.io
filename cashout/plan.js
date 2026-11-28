@@ -1,12 +1,18 @@
 /**
  * Cashout planner. All money is integer cents.
  *
- * Short: remove the smallest amount that lets the office cover the rest with
- * whole rolls and $5 bills, using as few pieces as possible. The loan then
- * prefers denominations that are scarcest in the till, then fewer pieces,
- * then a mix of rolls and $5 bills.
+ * Short, nothing marked low: remove the smallest amount that lets the office
+ * cover the rest with whole rolls and $5 bills, using as few pieces as
+ * possible. The loan then prefers denominations that are scarcest in the till,
+ * then fewer pieces, then a mix of rolls and $5 bills.
  *
- * Over: take out exactly the extra, using denominations he has the most of.
+ * Short, with Low-on marks: fill rolls of those denominations first, then $5
+ * bills, then the same least-of heuristic for whatever is still short. If that
+ * overshoots, take coins out so the till lands on exactly $200.00, and avoid
+ * taking out a Low-on denomination when another take-out exists.
+ *
+ * Over: take out exactly the extra, preferring plentiful denominations, and
+ * never a Low-on denomination when another exact take-out exists.
  * A plan is returned only when counted + extras - removed + loan = $200.00.
  */
 
@@ -67,7 +73,9 @@ export function planCashout(input = {}, options = {}) {
   const counts = normalizeCounts(input.counts);
   const extras = normalizeExtras(input.extras);
   const rolls = normalizeRolls(input.rolls);
+  const low = normalizeLow(input.low);
   const wantAlts = options.alternatives !== false;
+  const prioritizing = DENOMS.filter((d) => low[d.id]).map((d) => d.name);
 
   const countedCents = sumCounts(counts);
   const extrasCents = extras.reduce((s, n) => s + n, 0);
@@ -77,6 +85,8 @@ export function planCashout(input = {}, options = {}) {
     counts,
     extras,
     rolls,
+    low,
+    prioritizing,
   };
 
   const badExtras = extras.filter((n) => n % 5 !== 0);
@@ -100,19 +110,34 @@ export function planCashout(input = {}, options = {}) {
     if (over > countedCents) {
       return { ok: false, reason: "impossible", ...base };
     }
-    const removal = removalPreferMost(over, counts);
+    const removal = removalPreferMost(over, counts, low);
     if (!removal) return { ok: false, reason: "impossible", ...base };
     return okPlan({
       status: "over",
       ...base,
       removal,
       loan: [],
+      steps: [],
       alternatives: [],
     });
   }
 
   const shortfall = TARGET_CENTS - net;
   const loanable = getLoanable(rolls);
+  if (prioritizing.length) {
+    const phased = planPhasedShort({ counts, shortfall, rolls, low, loanable });
+    if (phased) {
+      return okPlan({
+        status: "short",
+        ...base,
+        removal: phased.removal,
+        loan: phased.loan,
+        steps: phased.steps,
+        lowPriority: true,
+        alternatives: [],
+      });
+    }
+  }
   const removalCents = smallestRemoval(counts, shortfall, loanable, countedCents);
   if (removalCents == null) return { ok: false, reason: "impossible", ...base };
 
@@ -157,8 +182,97 @@ function okPlan(p) {
     removalCents,
     loan: p.loan,
     loanCents,
+    prioritizing: p.prioritizing || [],
+    steps: p.steps || [],
+    lowPriority: !!p.lowPriority,
     alternatives: p.alternatives,
   };
+}
+
+function normalizeLow(raw) {
+  const out = {};
+  for (const d of DENOMS) out[d.id] = !!(raw && raw[d.id] === true);
+  return out;
+}
+
+function planPhasedShort({ counts, shortfall, rolls, low, loanable }) {
+  const lowCoins = COIN_IDS.filter((id) => low[id] && rolls[id] > 0).sort((a, b) => {
+    if (rolls[b] !== rolls[a]) return rolls[b] - rolls[a];
+    return DENOM_BY_ID[b].cents - DENOM_BY_ID[a].cents;
+  });
+
+  const lowItems = [];
+  let remain = shortfall;
+  for (const id of lowCoins) {
+    const value = rolls[id];
+    const qty = Math.floor(remain / value);
+    if (qty <= 0) continue;
+    lowItems.push({ id, qty, cents: qty * value });
+    remain -= qty * value;
+  }
+
+  const fiveQty = Math.floor(remain / 500);
+  const fiveItems = [];
+  if (fiveQty > 0) {
+    fiveItems.push({ id: "b5", qty: fiveQty, cents: fiveQty * 500 });
+    remain -= fiveQty * 500;
+  }
+
+  const units = loanUnits(rolls);
+  const oCap = Math.min(sumCounts(counts), Math.max(0, TARGET_CENTS - remain));
+  let chosen = null;
+  for (let overshoot = 0; overshoot <= oCap; overshoot += 5) {
+    const loanAmt = remain + overshoot;
+    if (loanAmt > TARGET_CENTS || !loanable[loanAmt]) continue;
+    const removal = overshoot === 0 ? [] : removalPreferMost(overshoot, counts, low);
+    if (overshoot !== 0 && !removal) continue;
+    const kept = overshoot === 0 ? counts : subtractCounts(counts, removal);
+    const rest = loanAmt === 0 ? [] : solveLoan(loanAmt, units, kept, "restock");
+    if (loanAmt !== 0 && !rest) continue;
+    chosen = { removal, rest: rest || [] };
+    break;
+  }
+  if (!chosen) return null;
+
+  const extraLow = [];
+  const extraFives = [];
+  const other = [];
+  for (const it of chosen.rest) {
+    if (it.id === "b5") extraFives.push(it);
+    else if (low[it.id]) extraLow.push(it);
+    else other.push(it);
+  }
+  const lowAll = mergeItems(lowItems, extraLow);
+  const fivesAll = mergeItems(fiveItems, extraFives);
+  const loan = mergeItems(mergeItems(lowAll, fivesAll), other);
+  const steps = [];
+  if (lowAll.length) {
+    const names = COIN_IDS.filter((id) => low[id]).map((id) => DENOM_BY_ID[id].name);
+    steps.push({ id: "low", title: `Low on ${names.join(", ")}`, items: lowAll });
+  }
+  if (fivesAll.length) {
+    steps.push({
+      id: "fives",
+      title: low.b5 ? "Then $5 bills, because you're low on them" : "Then $5 bills",
+      items: fivesAll,
+    });
+  }
+  if (other.length) steps.push({ id: "rest", title: "Then other rolls", items: other });
+  if (chosen.removal.length) {
+    steps.push({ id: "trim", title: "Take out so it lands on $200.00", items: chosen.removal });
+  }
+  return { loan, removal: chosen.removal, steps };
+}
+
+function mergeItems(a, b) {
+  const map = new Map();
+  for (const it of a.concat(b)) {
+    const prev = map.get(it.id) || { id: it.id, qty: 0, cents: 0 };
+    prev.qty += it.qty;
+    prev.cents += it.cents;
+    map.set(it.id, prev);
+  }
+  return DENOMS.map((d) => map.get(d.id)).filter(Boolean);
 }
 
 function normalizeCounts(raw) {
@@ -366,9 +480,19 @@ function fewestLayer(nextPieces, value, count, outPieces, outChoice, amount) {
   }
 }
 
-function removalPreferMost(amount, counts) {
+function removalPreferMost(amount, counts, low) {
   if (amount === 0) return [];
+  const avoid = low || {};
+  if (DENOMS.some((d) => avoid[d.id])) {
+    const blocked = { ...counts };
+    for (const d of DENOMS) if (avoid[d.id]) blocked[d.id] = 0;
+    const avoided = removalPreferMost(amount, blocked);
+    if (avoided) return avoided;
+  }
   const denoms = DENOMS.slice().sort((a, b) => {
+    const la = avoid[a.id] ? 1 : 0;
+    const lb = avoid[b.id] ? 1 : 0;
+    if (la !== lb) return la - lb;
     const diff = counts[b.id] - counts[a.id];
     if (diff) return diff;
     return b.cents - a.cents;

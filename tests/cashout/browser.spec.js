@@ -98,10 +98,18 @@ test("typing, steppers, extras, plan, reload, and reset", async ({ page }) => {
   await expect(page.locator('[data-denom="c5"] input')).toHaveValue("8");
   await expect(page.locator('[data-denom="c200"] input')).toHaveValue("2");
 
+  await page.getByRole("button", { name: "Low on $5" }).click();
+  await page.getByRole("button", { name: "Low on $1" }).click();
+  await expect(page.getByRole("button", { name: "Low on $5" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Low on $1" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Low on $2" })).toHaveAttribute("aria-pressed", "false");
+
   await page.reload();
   await expect(page.locator('[data-denom="c100"] input')).toHaveValue("2");
   await expect(page.locator('[data-denom="c25"] input')).toHaveValue("2");
   await expect(page.locator(".extra-row")).toHaveCount(5);
+  await expect(page.getByRole("button", { name: "Low on $5" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Low on $1" })).toHaveAttribute("aria-pressed", "true");
 
   await page.getByRole("button", { name: "Roll settings" }).click();
   const nickel = page.locator('[data-roll="c5"]');
@@ -124,6 +132,8 @@ test("typing, steppers, extras, plan, reload, and reset", async ({ page }) => {
   await expect(page.locator('[data-denom="c5"] input')).toHaveValue("0");
   await expect(page.locator(".extra-row")).toHaveCount(0);
   await expect(page.locator("#dockTotal")).toHaveText("$0.00");
+  await expect(page.getByRole("button", { name: "Low on $5" })).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByRole("button", { name: "Low on $1" })).toHaveAttribute("aria-pressed", "false");
 
   await noHorizontalScroll(page);
   expect(errors).toEqual([]);
@@ -170,32 +180,39 @@ test("short viewport keeps the bar visible and off the fields", async ({ page })
   expect(errors).toEqual([]);
 });
 
-test("screenshots of count and plan on an iPhone viewport", async ({ page }, testInfo) => {
+test("screenshots of low-on toggles and the prioritized plan", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "iphone-13", "capture one iPhone 13 pair");
   const errors = trackErrors(page);
   await openFresh(page);
-  await page.locator('[data-denom="b5"] input').fill("30");
-  await page.locator('[data-denom="c25"] input').fill("3");
-  await page.locator('[data-denom="c10"] input').fill("1");
-  await expect(page.locator("#dockTotal")).toHaveText("$150.85");
-  await expect(page.locator("#dockDelta")).toHaveText("Short $49.15");
+  await page.locator('[data-denom="b5"] input').fill("20");
+  await page.locator('[data-denom="c200"] input').fill("10");
+  await page.locator('[data-denom="c100"] input').fill("10");
+  await page.locator('[data-denom="c25"] input').fill("20");
+  await page.locator('[data-denom="c10"] input').fill("20");
+  await page.locator('[data-denom="c5"] input').fill("25");
+  await page.getByRole("button", { name: "+$25", exact: true }).click();
+  await page.getByRole("button", { name: "Low on $5" }).click();
+  await page.getByRole("button", { name: "Low on $1" }).click();
+  await page.getByRole("button", { name: "Low on 10¢" }).click();
+  await expect(page.locator("#dockTotal")).toHaveText("$163.25");
+  await expect(page.locator("#dockDelta")).toHaveText("Short $36.75");
   await page.waitForTimeout(120);
-  await page.locator('[data-denom="c10"] input').blur();
+  await page.locator('[data-denom="c5"] input').blur();
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.screenshot({ path: "/opt/cursor/artifacts/cashout-count-iphone.png" });
+  await page.screenshot({ path: "/opt/cursor/artifacts/cashout-count-low-iphone.png" });
   await page.getByRole("button", { name: "Next" }).click();
-  await expect(page.getByRole("heading", { name: "Short $49.15" })).toBeVisible();
-  await expect(page.locator("#screenPlan")).toContainText("3 × 25¢ coin");
-  await expect(page.locator("#screenPlan")).toContainText("1 × 10¢ coin");
-  await expect(page.locator("#screenPlan")).toContainText("1 × $2 roll");
+  await expect(page.locator("#prioritize")).toHaveText("Prioritizing: $5, $1, 10¢");
+  await expect(page.locator("#planSteps")).toContainText("Low on $1, 10¢");
   await expect(page.locator("#checkLine")).toHaveText(
-    "$150.85 counted + $0.00 extras − $0.85 removed + $50.00 loan = $200.00"
+    "$138.25 counted + $25.00 extras − $0.25 removed + $37.00 loan = $200.00"
   );
-  const loanHeading = page.getByRole("heading", { name: "Get from the office" });
-  const loanBox = await loanHeading.boundingBox();
-  const dockBox = await page.locator("#dock").boundingBox();
-  expect(loanBox.y + loanBox.height).toBeLessThanOrEqual(dockBox.y + 1);
-  await page.screenshot({ path: "/opt/cursor/artifacts/cashout-plan-iphone.png" });
+  await page.screenshot({ path: "/opt/cursor/artifacts/cashout-plan-low-iphone.png" });
+  await page.reload();
+  await page.getByRole("button", { name: "Back" }).click();
+  await expect(page.getByRole("button", { name: "Low on $5" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Low on $1" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Low on 10¢" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Low on $2" })).toHaveAttribute("aria-pressed", "false");
   await noHorizontalScroll(page);
   expect(errors).toEqual([]);
 });
