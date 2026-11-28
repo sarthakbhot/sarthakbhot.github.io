@@ -257,6 +257,54 @@ html[data-screen="plan"] .lede { display: none; }
 }
 .line-value.on { color: var(--ink); }
 
+.low-toggle {
+  flex: none;
+  min-width: 76px;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #101612;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 720;
+}
+.low-toggle.is-on {
+  background: var(--short-bg);
+  color: var(--short);
+  border-color: rgba(240, 193, 74, 0.5);
+}
+.row.is-low { border-color: rgba(240, 193, 74, 0.35); }
+
+.prioritize {
+  margin: 8px 0 0;
+  color: var(--short);
+  font-size: 16px;
+  font-weight: 760;
+}
+.plan-steps {
+  margin: 0 0 12px;
+  padding: 12px 12px 12px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.plan-steps li {
+  font-size: 15px;
+  line-height: 1.35;
+}
+.step-kicker {
+  margin: 10px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--short);
+  font-weight: 750;
+}
+
 .stepper {
   display: flex;
   align-items: center;
