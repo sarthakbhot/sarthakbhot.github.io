@@ -1,0 +1,13 @@
+{
+  "name": "cashout-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:unit": "node --test tests/cashout/plan.test.js",
+    "test:browser": "playwright test",
+    "test": "node --test tests/cashout/plan.test.js && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
+}
