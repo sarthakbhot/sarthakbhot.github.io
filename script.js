@@ -194,12 +194,13 @@ if (!reduceMotion && heroInner && heroSection && window.matchMedia('(pointer: fi
     bodyEl.appendChild(div);
   }
   const COMMANDS = {
-    help: () => 'commands: about · skills · projects · experience · education · contact · resume · whoami · folio · clear · exit',
+    help: () => 'commands: about · skills · projects · experience · education · contact · resume · whoami · folio · posture · clear · exit',
     whoami: () => 'sarthak-bhot: software and AI builder',
-    about: () => 'Software and AI builder. CS (AI) at Sheridan College, Army Reserve Signals Operator. I build things — Folio, and a real-life BB-8.',
+    about: () => 'Software and AI builder. CS (AI) at Sheridan College, Army Reserve Signals Operator. I build things — Folio, Posture Coach, and a real-life BB-8.',
     skills: () => 'Python · Java · C · JavaScript · Next.js · Git · Linux',
-    projects: () => 'Folio — expense tracker and budget copilot\nWonderland — text adventure (Java)\nBB-8 — in planning\nthis website',
+    projects: () => 'Folio — expense tracker and budget copilot\nPosture Coach — iOS neck-posture coach, coming soon to the App Store\nWonderland — text adventure (Java)\nBB-8 — in planning\nthis website',
     folio: () => { window.location.href = '/projects/folio/'; return 'opening folio…'; },
+    posture: () => { window.location.href = '/projects/posture-coach/'; return 'opening posture coach…'; },
     experience: () => 'Signals Operator — Canadian Army Reserve, 2025–present\nSupervisor — Tim Hortons, 2024–2026',
     education: () => 'Honours BCS, AI — Sheridan College, 2026–2030',
     contact: () => 'sarthakbhot1@gmail.com\nlinkedin.com/in/sarthakbhot',
