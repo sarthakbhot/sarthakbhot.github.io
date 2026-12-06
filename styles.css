@@ -549,7 +549,7 @@ html[data-theme="light"] .icon-sun { display: none; }
   border-radius: 999px;
   padding: 5px 10px;
 }
-.status.done, .status.featured { background: var(--accent-soft); color: var(--accent); }
+.status.done, .status.featured, .status.soon { background: var(--accent-soft); color: var(--accent); }
 .status.planning { background: var(--chip); color: var(--text-dim); }
 .project-date { color: var(--text-faint); font-size: 0.85rem; }
 .project-card h3 {
@@ -869,6 +869,16 @@ html[data-theme="light"] .device { background: linear-gradient(180deg, #e8e8ed, 
 .device-pair .device { width: 100%; margin: 0; }
 .device-phone { padding: 8px; border-radius: 36px; }
 .device-phone a { border-radius: 28px; }
+/* App Store shots are already framed. One centered phone, not Folio's desktop pair. */
+.product-band > .device.device-phone {
+  width: min(400px, calc(100% - 48px));
+  margin: 0 auto 56px;
+  padding: 0;
+  border-radius: 32px;
+  background: transparent;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28);
+}
+.product-band > .device.device-phone a { border-radius: 32px; }
 @supports (animation-timeline: view()) {
   .device {
     animation: device-rise linear both;
