@@ -869,16 +869,47 @@ html[data-theme="light"] .device { background: linear-gradient(180deg, #e8e8ed, 
 .device-pair .device { width: 100%; margin: 0; }
 .device-phone { padding: 8px; border-radius: 36px; }
 .device-phone a { border-radius: 28px; }
-/* App Store shots are already framed. One centered phone, not Folio's desktop pair. */
-.product-band > .device.device-phone {
+/* One centered phone. Raw screens keep the device bezel; framed marketing shots do not. */
+.product-band > .device.device-phone,
+.product-band > .device.device-video {
   width: min(400px, calc(100% - 48px));
   margin: 0 auto 56px;
+}
+.product-band > .device.device-poster {
   padding: 0;
   border-radius: 32px;
   background: transparent;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28);
 }
-.product-band > .device.device-phone a { border-radius: 32px; }
+html[data-theme="light"] .product-band > .device.device-poster { background: transparent; }
+.product-band > .device.device-poster a { border-radius: 32px; }
+.product-band > .device.device-video {
+  padding: 0;
+  border-radius: 28px;
+  background: transparent;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+.product-band > .device.device-video video {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #f2f2f7;
+}
+.app-icon {
+  width: 96px;
+  height: 96px;
+  border-radius: 22.37%;
+  overflow: hidden;
+  margin: 0 auto 18px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  flex: none;
+}
+.app-icon img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.app-icon .for-dark { display: none; }
+html[data-theme="dark"] .app-icon .for-light { display: none; }
+html[data-theme="dark"] .app-icon .for-dark { display: block; }
+.app-icon-sm { width: 64px; height: 64px; margin: 0 0 4px; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16); }
 @supports (animation-timeline: view()) {
   .device {
     animation: device-rise linear both;
