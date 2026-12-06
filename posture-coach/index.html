@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <title>Posture Coach Support</title>
+  <meta name="description" content="Support for Posture Coach, the iOS app that coaches neck posture using AirPods head motion.">
+  <link rel="canonical" href="https://sarthakbhot.com/posture-coach/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --link: #0066cc;
+      --line: #d2d2d7;
+      --soft: #fbfbfd;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --card: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --link: #2997ff;
+        --line: #38383a;
+        --soft: #161617;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.47059;
+      letter-spacing: -0.022em;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    .wrap {
+      max-width: 692px;
+      margin: 0 auto;
+      padding: calc(28px + env(safe-area-inset-top)) 22px calc(48px + env(safe-area-inset-bottom));
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: 40px;
+      line-height: 1.1;
+      font-weight: 600;
+      letter-spacing: -0.028em;
+    }
+    h2 {
+      margin: 40px 0 8px;
+      font-size: 28px;
+      line-height: 1.14;
+      font-weight: 600;
+      letter-spacing: -0.026em;
+    }
+    h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -0.022em;
+    }
+    p { margin: 0 0 12px; }
+    .lede { font-size: 19px; line-height: 1.42; letter-spacing: -0.02em; }
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 4px 22px;
+      margin-top: 16px;
+    }
+    .faq {
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+    }
+    .faq:first-child { border-top: 0; }
+    .faq p:last-child,
+    .faq ul { margin-bottom: 0; }
+    ul { margin: 8px 0 12px; padding-left: 1.15em; }
+    li { margin: 4px 0; }
+    .steps { padding-left: 1.25em; }
+    .contact {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 22px;
+      margin-top: 12px;
+    }
+    .links { margin-top: 28px; font-size: 15px; }
+    footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 640px) {
+      h1 { font-size: 32px; }
+      h2 { font-size: 24px; }
+      .lede { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">Posture Coach</p>
+      <h1>Support</h1>
+      <p class="lede">Posture Coach is an iOS app that coaches your neck posture using the head motion in your AirPods. Put them in, sit or stand as you normally would, and the app notices when your head drifts forward.</p>
+    </header>
+
+    <main>
+      <h2>Questions</h2>
+      <div class="card">
+        <section class="faq">
+          <h3>Which AirPods are supported?</h3>
+          <p>Posture Coach needs AirPods with head tracking, the same models Apple uses for Spatial Audio with dynamic head tracking.</p>
+          <ul>
+            <li>AirPods&nbsp;3, AirPods&nbsp;4, and AirPods&nbsp;5</li>
+            <li>AirPods Pro, every generation</li>
+            <li>AirPods Max</li>
+          </ul>
+          <p>AirPods (1st generation) and AirPods (2nd generation) do not include head tracking, so they will not work. Wear the AirPods and keep them connected to the iPhone running Posture Coach.</p>
+        </section>
+
+        <section class="faq">
+          <h3>Can I use it while driving?</h3>
+          <p>No. Posture Coach is not for driving. Use it when you are sitting or standing still. Do not use it while driving, cycling, or doing anything else that needs you to watch where you are going.</p>
+        </section>
+
+        <section class="faq">
+          <h3>How do I restore purchases?</h3>
+          <p>Purchases stay with your Apple&nbsp;ID. Posture Coach does not have a separate account to recover.</p>
+          <ol class="steps">
+            <li>Sign in on your iPhone with the same Apple&nbsp;ID you used to buy Posture Coach.</li>
+            <li>Open Posture Coach and tap Restore Purchases.</li>
+            <li>Wait until it finishes. Apple checks that Apple&nbsp;ID and restores what you already bought.</li>
+          </ol>
+          <p>If nothing returns, open the App Store, tap your picture, and confirm you are signed in with that Apple&nbsp;ID, then try Restore Purchases again. Email <a href="mailto:sarthakbhot1@icloud.com">sarthakbhot1@icloud.com</a> if it still does not appear. Do not send your password or payment details.</p>
+        </section>
+      </div>
+
+      <h2>Contact</h2>
+      <div class="contact">
+        <p>Questions about the app, a purchase, or these pages:</p>
+        <p><a href="mailto:sarthakbhot1@icloud.com">sarthakbhot1@icloud.com</a></p>
+      </div>
+
+      <p class="links"><a href="/posture-coach/privacy/">Privacy Policy</a></p>
+    </main>
+
+    <footer>© 2026 Sarthak Bhot.</footer>
+  </div>
+</body>
+</html>
