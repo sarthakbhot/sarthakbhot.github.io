@@ -1,44 +1,56 @@
 /**
- * Cashout planner. All money is integer cents.
+ * Farm Boy till cashout. Every amount is integer cents.
  *
- * Short, nothing marked low: remove the smallest amount that lets the office
- * cover the rest with whole rolls and $5 bills, using as few pieces as
- * possible. The loan then prefers denominations that are scarcest in the till,
- * then fewer pieces, then a mix of rolls and $5 bills.
+ * The float target is exactly $200.00. The cashier counts pieces only.
+ * Big bills are not part of the float. Unopened coin rolls in the till
+ * count toward the float and stay sealed unless nothing else can make the drop.
  *
- * Short, with Low-on marks: fill rolls of those denominations first, then $5
- * bills, then the same least-of heuristic for whatever is still short. If that
- * overshoots, take coins out so the till lands on exactly $200.00, and avoid
- * taking out a Low-on denomination when another take-out exists.
+ * Under $200, the loan may contain only $5 bills and standard coin rolls
+ * (5¢ $2, 10¢ $5, 25¢ $10, $1 $25, $2 $50). Each coin is at most one roll.
+ * A coin is low when it has no sealed roll and fewer than 15 loose coins.
+ * Low coins are considered one roll at a time, neediest count first, as long
+ * as that roll does not add more than $10 to the drop. $1 and $2 rolls also
+ * have to fit the shortfall with at most a $10 overshoot. $5 bills fill
+ * whatever is left. A second roll of the same coin is never used.
  *
- * Over: take out exactly the extra, preferring plentiful denominations, and
- * never a Low-on denomination when another exact take-out exists.
- * A plan is returned only when counted + extras - removed + loan = $200.00.
+ * The drop is the smallest amount of till cash that makes
+ * till − drop + loan = $200.00. Plenty of loose coins are pulled before
+ * $5 bills. Low coins and coins a roll is being requested for are used only
+ * when the rest of the till cannot make that drop.
  */
 
 export const TARGET_CENTS = 20000;
+export const LOW_LOOSE = 15;
+/** Largest extra drop an auto-selected roll may add. */
+export const AUTO_DROP_SLACK_CENTS = 1000;
 
 export const DENOMS = [
-  { id: "b5", cents: 500, name: "$5", noun: "$5 bill", plural: "$5 bills" },
-  { id: "c200", cents: 200, name: "$2", noun: "$2 coin", plural: "$2 coins" },
-  { id: "c100", cents: 100, name: "$1", noun: "$1 coin", plural: "$1 coins" },
-  { id: "c25", cents: 25, name: "25¢", noun: "25¢ coin", plural: "25¢ coins" },
-  { id: "c10", cents: 10, name: "10¢", noun: "10¢ coin", plural: "10¢ coins" },
-  { id: "c5", cents: 5, name: "5¢", noun: "5¢ coin", plural: "5¢ coins" },
+  { id: "b5", cents: 500, name: "$5", title: "$5 bills", hint: "Loose bills", noun: "$5 bill", plural: "$5 bills", mark: "$5", markClass: "bill" },
+  { id: "c200", cents: 200, name: "$2", title: "$2 coins", hint: "Toonie", noun: "$2 coin", plural: "$2 coins", mark: "$2", markClass: "gold", rollCoins: 25, rollCents: 5000 },
+  { id: "c100", cents: 100, name: "$1", title: "$1 coins", hint: "Loonie", noun: "$1 coin", plural: "$1 coins", mark: "$1", markClass: "gold", rollCoins: 25, rollCents: 2500 },
+  { id: "c25", cents: 25, name: "25¢", title: "25¢ coins", hint: "Quarter", noun: "25¢ coin", plural: "25¢ coins", mark: "25¢", markClass: "silver", rollCoins: 40, rollCents: 1000 },
+  { id: "c10", cents: 10, name: "10¢", title: "10¢ coins", hint: "Dime", noun: "10¢ coin", plural: "10¢ coins", mark: "10¢", markClass: "silver", rollCoins: 50, rollCents: 500 },
+  { id: "c5", cents: 5, name: "5¢", title: "5¢ coins", hint: "Nickel", noun: "5¢ coin", plural: "5¢ coins", mark: "5¢", markClass: "silver", rollCoins: 40, rollCents: 200 },
 ];
 
-export const DEFAULT_ROLLS = Object.freeze({
-  c200: 5000,
-  c100: 2500,
-  c25: 1000,
-  c10: 500,
-  c5: 200,
-});
+export const BIG_BILLS = [
+  { id: "b10", cents: 1000, name: "$10", title: "$10 bills", noun: "$10 bill", plural: "$10 bills", mark: "$10" },
+  { id: "b20", cents: 2000, name: "$20", title: "$20 bills", noun: "$20 bill", plural: "$20 bills", mark: "$20" },
+  { id: "b50", cents: 5000, name: "$50", title: "$50 bills", noun: "$50 bill", plural: "$50 bills", mark: "$50" },
+  { id: "b100", cents: 10000, name: "$100", title: "$100 bills", noun: "$100 bill", plural: "$100 bills", mark: "$100" },
+];
+
+/** Smallest coin first. Ties between low coins break in this order. */
+const COIN_IDS = ["c5", "c10", "c25", "c100", "c200"];
+const SMALL_ROLL = new Set(["c5", "c10", "c25"]);
+const LOOSE_CAP = 999;
+const ROLL_CAP = 40;
+const LOAN_CAP = 1;
+const BIG_CAP = 200;
 
 const DENOM_BY_ID = Object.fromEntries(DENOMS.map((d) => [d.id, d]));
-const COIN_IDS = ["c200", "c100", "c25", "c10", "c5"];
-
-const loanableCache = new Map();
+const ROLL_CENTS = Object.fromEntries(COIN_IDS.map((id) => [id, DENOM_BY_ID[id].rollCents]));
+const DISPLAY_ORDER = { b5: 0, c200: 1, c100: 2, c25: 3, c10: 4, c5: 5 };
 
 export function formatMoney(cents) {
   const neg = cents < 0;
@@ -48,356 +60,317 @@ export function formatMoney(cents) {
   return (neg ? "-$" : "$") + dollars + "." + c;
 }
 
-/** Parse a dollar string to positive integer cents, or null. */
-export function parseMoneyToCents(value) {
-  if (typeof value === "number") {
-    if (!Number.isFinite(value) || value <= 0) return null;
-    const cents = Math.round(value * 100);
-    if (!Number.isSafeInteger(cents) || cents <= 0 || cents > 99999) return null;
-    if (Math.abs(value * 100 - cents) > 1e-6) return null;
-    return cents;
-  }
-  let s = String(value ?? "").trim().replace(/^\$/, "").replace(/^\+/, "");
-  if (!/^\d*\.?\d*$/.test(s) || s === "" || s === ".") return null;
-  const [dRaw, cRaw = ""] = s.split(".");
-  if (cRaw.length > 2) return null;
-  const dollars = dRaw === "" ? 0 : Number(dRaw);
-  if (!Number.isSafeInteger(dollars)) return null;
-  const padded = (cRaw + "00").slice(0, 2);
-  const total = dollars * 100 + Number(padded);
-  if (!Number.isSafeInteger(total) || total <= 0 || total > 99999) return null;
-  return total;
+export function isLowCoin(looseCount, unopenedRolls) {
+  return (unopenedRolls || 0) === 0 && (looseCount || 0) < LOW_LOOSE;
 }
 
-export function planCashout(input = {}, options = {}) {
+export function lowCoinIds(counts, unopened) {
+  const c = normalizeCounts(counts);
+  const u = normalizeUnopened(unopened);
+  return COIN_IDS
+    .filter((id) => isLowCoin(c[id], u[id]))
+    .sort((a, b) => c[a] - c[b] || COIN_IDS.indexOf(a) - COIN_IDS.indexOf(b));
+}
+
+export function tillCents(counts, unopened) {
+  const c = normalizeCounts(counts);
+  const u = normalizeUnopened(unopened);
+  return looseCents(c) + sealedCents(u);
+}
+
+export function bigBillCents(big) {
+  const b = normalizeBig(big);
+  return BIG_BILLS.reduce((sum, d) => sum + b[d.id] * d.cents, 0);
+}
+
+export function equationText(plan) {
+  const mark = plan.ok ? " ✓" : "";
+  return `Till ${formatMoney(plan.tillCents)} − Drop ${formatMoney(plan.dropCents)} + Loan ${formatMoney(plan.loanCents)} = $200.00${mark}`;
+}
+
+/**
+ * @param {object} input
+ * @param {object} input.counts Loose piece counts: b5, c200, c100, c25, c10, c5.
+ * @param {object} [input.unopened] Sealed rolls already in the till.
+ * @param {object} [input.loanRolls] Locked loan-roll counts. Missing keys stay on auto.
+ */
+export function planCashout(input = {}) {
   const counts = normalizeCounts(input.counts);
-  const extras = normalizeExtras(input.extras);
-  const rolls = normalizeRolls(input.rolls);
-  const low = normalizeLow(input.low);
-  const wantAlts = options.alternatives !== false;
-  const prioritizing = DENOMS.filter((d) => low[d.id]).map((d) => d.name);
+  const unopened = normalizeUnopened(input.unopened);
+  const locks = normalizeLocks(input.loanRolls);
+  const loose = looseCents(counts);
+  const sealed = sealedCents(unopened);
+  const till = loose + sealed;
+  const shortfall = TARGET_CENTS - till;
+  const lowIds = lowCoinIds(counts, unopened);
+  const reach = buildReach(counts, unopened);
 
-  const countedCents = sumCounts(counts);
-  const extrasCents = extras.reduce((s, n) => s + n, 0);
-  const base = {
-    countedCents,
-    extrasCents,
-    counts,
-    extras,
-    rolls,
-    low,
-    prioritizing,
-  };
+  const base = { counts, unopened, tillCents: till, looseCents: loose, sealedCents: sealed, shortfallCents: shortfall, lowIds };
 
-  const badExtras = extras.filter((n) => n % 5 !== 0);
-  if (badExtras.length) {
-    return { ok: false, reason: "extras-step", badExtras, ...base };
+  if (shortfall === 0) {
+    return finish({ ...base, status: "exact", dropCents: 0, loanQty: zeroRolls() });
   }
 
-  const net = countedCents + extrasCents;
-  if (net === TARGET_CENTS) {
-    return okPlan({
-      status: "exact",
-      ...base,
-      removal: [],
-      loan: [],
-      alternatives: [],
-    });
+  if (shortfall < 0) {
+    const dropCents = -shortfall;
+    const drop = composeDrop(dropCents, counts, unopened, zeroRolls());
+    if (!drop) return impossible(base, "over");
+    return finish({ ...base, status: "over", dropCents, loanQty: zeroRolls(), drop });
   }
 
-  if (net > TARGET_CENTS) {
-    const over = net - TARGET_CENTS;
-    if (over > countedCents) {
-      return { ok: false, reason: "impossible", ...base };
-    }
-    const removal = removalPreferMost(over, counts, low);
-    if (!removal) return { ok: false, reason: "impossible", ...base };
-    return okPlan({
-      status: "over",
-      ...base,
-      removal,
-      loan: [],
-      steps: [],
-      alternatives: [],
-    });
-  }
-
-  const shortfall = TARGET_CENTS - net;
-  const loanable = getLoanable(rolls);
-  if (prioritizing.length) {
-    const phased = planPhasedShort({ counts, shortfall, rolls, low, loanable });
-    if (phased) {
-      return okPlan({
-        status: "short",
-        ...base,
-        removal: phased.removal,
-        loan: phased.loan,
-        steps: phased.steps,
-        lowPriority: true,
-        alternatives: [],
-      });
-    }
-  }
-  const removalCents = smallestRemoval(counts, shortfall, loanable, countedCents);
-  if (removalCents == null) return { ok: false, reason: "impossible", ...base };
-
-  const removal = removalFewest(removalCents, counts);
-  if (!removal) return { ok: false, reason: "impossible", ...base };
-
-  const kept = subtractCounts(counts, removal);
-  const loanCents = shortfall + removalCents;
-  const units = loanUnits(rolls);
-  const loan = solveLoan(loanCents, units, kept, "restock");
-  if (!loan) return { ok: false, reason: "impossible", ...base };
-
-  const alternatives = wantAlts
-    ? buildAlternatives({ counts, shortfall, loanable, countedCents, removal, removalCents, loan, kept, units })
-    : [];
-
-  return okPlan({
-    status: "short",
-    ...base,
-    removal,
-    loan,
-    alternatives,
-  });
+  const loanQty = chooseLoanRolls(counts, unopened, shortfall, locks, lowIds, reach);
+  const rollCents = loanRollCents(loanQty);
+  const dropCents = bestDrop(shortfall, rollCents, reach);
+  if (dropCents == null) return impossible(base, "short", loanQty, locks);
+  const drop = composeDrop(dropCents, counts, unopened, loanQty);
+  if (!drop) return impossible(base, "short", loanQty, locks);
+  return finish({ ...base, status: "short", dropCents, loanQty, locks, drop });
 }
 
-function okPlan(p) {
-  const removalCents = p.removal.reduce((s, it) => s + it.cents, 0);
-  const loanCents = p.loan.reduce((s, it) => s + it.cents, 0);
-  const check = p.countedCents + p.extrasCents - removalCents + loanCents;
-  if (check !== TARGET_CENTS) {
-    throw new Error("plan invariant failed: " + check);
+function finish(p) {
+  const loanQty = p.loanQty;
+  const rollCents = loanRollCents(loanQty);
+  const loanCents = p.shortfallCents + p.dropCents;
+  const billCents = loanCents - rollCents;
+  if (billCents < 0 || billCents % 500 !== 0) {
+    throw new Error("loan is not rolls plus $5 bills");
   }
-  return {
+  const drop = sortDrop(p.drop || []);
+  const dropSum = drop.reduce((sum, it) => sum + it.cents, 0);
+  if (dropSum !== p.dropCents) throw new Error("drop pieces do not add up");
+  const loanRolls = COIN_IDS.map((id) => ({
+    id,
+    qty: loanQty[id],
+    cents: loanQty[id] * ROLL_CENTS[id],
+    low: p.lowIds.includes(id),
+    locked: !!(p.locks && p.locks[id]),
+    auto: !(p.locks && p.locks[id]) && loanQty[id] > 0,
+  }));
+  const plan = {
     ok: true,
     status: p.status,
-    countedCents: p.countedCents,
-    extrasCents: p.extrasCents,
-    counts: p.counts,
-    extras: p.extras,
-    rolls: p.rolls,
-    removal: p.removal,
-    removalCents,
-    loan: p.loan,
+    tillCents: p.tillCents,
+    looseCents: p.looseCents,
+    sealedCents: p.sealedCents,
+    shortfallCents: p.shortfallCents,
+    dropCents: p.dropCents,
     loanCents,
-    prioritizing: p.prioritizing || [],
-    steps: p.steps || [],
-    lowPriority: !!p.lowPriority,
-    alternatives: p.alternatives,
+    drop,
+    loanRolls,
+    loanBills: { qty: billCents / 500, cents: billCents },
+    lowIds: p.lowIds,
+    counts: p.counts,
+    unopened: p.unopened,
+  };
+  if (p.tillCents - p.dropCents + loanCents !== TARGET_CENTS) {
+    throw new Error("plan invariant failed");
+  }
+  return plan;
+}
+
+function impossible(base, status, loanQty = zeroRolls(), locks = null) {
+  return {
+    ok: false,
+    reason: "impossible",
+    status,
+    tillCents: base.tillCents,
+    looseCents: base.looseCents,
+    sealedCents: base.sealedCents,
+    shortfallCents: base.shortfallCents,
+    dropCents: 0,
+    loanCents: 0,
+    drop: [],
+    loanRolls: COIN_IDS.map((id) => ({
+      id,
+      qty: loanQty[id] || 0,
+      cents: (loanQty[id] || 0) * ROLL_CENTS[id],
+      low: base.lowIds.includes(id),
+      locked: !!(locks && locks[id]),
+      auto: false,
+    })),
+    loanBills: { qty: 0, cents: 0 },
+    lowIds: base.lowIds,
+    counts: base.counts,
+    unopened: base.unopened,
   };
 }
 
-function normalizeLow(raw) {
-  const out = {};
-  for (const d of DENOMS) out[d.id] = !!(raw && raw[d.id] === true);
-  return out;
-}
-
-function planPhasedShort({ counts, shortfall, rolls, low, loanable }) {
-  const lowCoins = COIN_IDS.filter((id) => low[id] && rolls[id] > 0).sort((a, b) => {
-    if (rolls[b] !== rolls[a]) return rolls[b] - rolls[a];
-    return DENOM_BY_ID[b].cents - DENOM_BY_ID[a].cents;
-  });
-
-  const lowItems = [];
-  let remain = shortfall;
-  for (const id of lowCoins) {
-    const value = rolls[id];
-    const qty = Math.floor(remain / value);
-    if (qty <= 0) continue;
-    lowItems.push({ id, qty, cents: qty * value });
-    remain -= qty * value;
-  }
-
-  const fiveQty = Math.floor(remain / 500);
-  const fiveItems = [];
-  if (fiveQty > 0) {
-    fiveItems.push({ id: "b5", qty: fiveQty, cents: fiveQty * 500 });
-    remain -= fiveQty * 500;
-  }
-
-  const units = loanUnits(rolls);
-  const oCap = Math.min(sumCounts(counts), Math.max(0, TARGET_CENTS - remain));
-  let chosen = null;
-  for (let overshoot = 0; overshoot <= oCap; overshoot += 5) {
-    const loanAmt = remain + overshoot;
-    if (loanAmt > TARGET_CENTS || !loanable[loanAmt]) continue;
-    const removal = overshoot === 0 ? [] : removalPreferMost(overshoot, counts, low);
-    if (overshoot !== 0 && !removal) continue;
-    const kept = overshoot === 0 ? counts : subtractCounts(counts, removal);
-    const rest = loanAmt === 0 ? [] : solveLoan(loanAmt, units, kept, "restock");
-    if (loanAmt !== 0 && !rest) continue;
-    chosen = { removal, rest: rest || [] };
-    break;
-  }
-  if (!chosen) return null;
-
-  const extraLow = [];
-  const extraFives = [];
-  const other = [];
-  for (const it of chosen.rest) {
-    if (it.id === "b5") extraFives.push(it);
-    else if (low[it.id]) extraLow.push(it);
-    else other.push(it);
-  }
-  const lowAll = mergeItems(lowItems, extraLow);
-  const fivesAll = mergeItems(fiveItems, extraFives);
-  const loan = mergeItems(mergeItems(lowAll, fivesAll), other);
-  const steps = [];
-  if (lowAll.length) {
-    const names = COIN_IDS.filter((id) => low[id]).map((id) => DENOM_BY_ID[id].name);
-    steps.push({ id: "low", title: `Low on ${names.join(", ")}`, items: lowAll });
-  }
-  if (fivesAll.length) {
-    steps.push({
-      id: "fives",
-      title: low.b5 ? "Then $5 bills, because you're low on them" : "Then $5 bills",
-      items: fivesAll,
-    });
-  }
-  if (other.length) steps.push({ id: "rest", title: "Then other rolls", items: other });
-  if (chosen.removal.length) {
-    steps.push({ id: "trim", title: "Take out so it lands on $200.00", items: chosen.removal });
-  }
-  return { loan, removal: chosen.removal, steps };
-}
-
-function mergeItems(a, b) {
-  const map = new Map();
-  for (const it of a.concat(b)) {
-    const prev = map.get(it.id) || { id: it.id, qty: 0, cents: 0 };
-    prev.qty += it.qty;
-    prev.cents += it.cents;
-    map.set(it.id, prev);
-  }
-  return DENOMS.map((d) => map.get(d.id)).filter(Boolean);
-}
-
-function normalizeCounts(raw) {
-  const out = {};
-  for (const d of DENOMS) {
-    let n = raw && raw[d.id];
-    n = Number.isFinite(n) ? Math.floor(Number(n)) : 0;
-    if (n < 0) n = 0;
-    if (n > 9999) n = 9999;
-    out[d.id] = n;
-  }
-  return out;
-}
-
-function normalizeExtras(raw) {
-  if (!Array.isArray(raw)) return [];
-  const out = [];
-  for (const item of raw) {
-    const n = typeof item === "number" ? item : Number(item);
-    if (!Number.isFinite(n)) continue;
-    const cents = Math.trunc(n);
-    if (cents <= 0 || cents > 99999) continue;
-    out.push(cents);
-    if (out.length >= 40) break;
-  }
-  return out;
-}
-
-function normalizeRolls(raw) {
-  const out = { ...DEFAULT_ROLLS };
-  if (!raw || typeof raw !== "object") return out;
+function chooseLoanRolls(counts, unopened, shortfall, locks, lowIds, reach) {
+  const qty = zeroRolls();
   for (const id of COIN_IDS) {
-    const n = raw[id];
-    if (!Number.isFinite(n)) continue;
-    const cents = Math.floor(Number(n));
-    if (cents > 0 && cents <= 100000) out[id] = cents;
+    if (locks[id]) qty[id] = locks[id].qty > 0 ? 1 : 0;
   }
-  return out;
-}
+  let rollCents = loanRollCents(qty);
+  let prevDrop = bestDrop(shortfall, rollCents, reach);
 
-function sumCounts(counts) {
-  let s = 0;
-  for (const d of DENOMS) s += counts[d.id] * d.cents;
-  return s;
-}
-
-function subtractCounts(counts, removal) {
-  const out = { ...counts };
-  for (const it of removal) out[it.id] -= it.qty;
-  return out;
-}
-
-function loanUnits(rolls) {
-  const units = COIN_IDS.map((id) => ({
-    id,
-    value: rolls[id],
-    kind: "roll",
-  })).filter((u) => u.value > 0);
-  units.push({ id: "b5", value: 500, kind: "bill" });
-  return units;
-}
-
-function gcd(a, b) {
-  a = Math.abs(a);
-  b = Math.abs(b);
-  while (b) {
-    const t = a % b;
-    a = b;
-    b = t;
+  for (const id of lowIds) {
+    if (locks[id]) continue;
+    const value = ROLL_CENTS[id];
+    const nextDrop = bestDrop(shortfall, rollCents + value, reach);
+    if (nextDrop == null) continue;
+    if (!acceptAutoRoll(id, shortfall, rollCents, value, prevDrop, nextDrop)) continue;
+    qty[id] = 1;
+    rollCents += value;
+    prevDrop = nextDrop;
   }
-  return a || 1;
+  return qty;
 }
 
-function getLoanable(rolls) {
-  const key = COIN_IDS.map((id) => rolls[id]).join(",");
-  const hit = loanableCache.get(key);
-  if (hit) return hit;
-  const values = loanUnits(rolls).map((u) => u.value);
-  const dp = new Uint8Array(TARGET_CENTS + 1);
-  dp[0] = 1;
-  for (const v of values) {
-    for (let a = v; a <= TARGET_CENTS; a++) {
-      if (dp[a - v]) dp[a] = 1;
+function acceptAutoRoll(id, shortfall, rollCents, value, prevDrop, nextDrop) {
+  const extra = nextDrop - (prevDrop == null ? 0 : prevDrop);
+  if (extra > AUTO_DROP_SLACK_CENTS) return false;
+  if (!SMALL_ROLL.has(id)) {
+    const overshoot = Math.max(0, rollCents + value - shortfall);
+    if (overshoot > AUTO_DROP_SLACK_CENTS) return false;
+  }
+  return true;
+}
+
+function bestDrop(shortfall, rollCents, reach) {
+  const base = mathematicalMinDrop(shortfall, rollCents);
+  if (base > reach.allMax) return null;
+  if (base <= reach.looseMax) {
+    for (let d = base; d <= reach.looseMax; d += 500) {
+      if (reach.loose[d]) return d;
     }
   }
-  loanableCache.set(key, dp);
-  return dp;
+  for (let d = base; d <= reach.allMax; d += 500) {
+    if (reach.all[d]) return d;
+  }
+  return null;
 }
 
-function smallestRemoval(counts, shortfall, loanable, countedCents) {
-  if (shortfall >= 0 && shortfall <= TARGET_CENTS && loanable[shortfall]) return 0;
-  const max = countedCents;
-  const tryLimit = (limit) => {
-    const can = reachableCounts(counts, limit);
-    for (let r = 0; r <= limit; r++) {
-      const loan = shortfall + r;
-      if (loan <= TARGET_CENTS && can[r] && loanable[loan]) return r;
-    }
-    return null;
+/** Smallest non-negative drop that lets rolls + $5 bills cover the shortfall. */
+function mathematicalMinDrop(shortfall, rollCents) {
+  if (rollCents >= shortfall) return rollCents - shortfall;
+  const rem = (shortfall - rollCents) % 500;
+  return rem === 0 ? 0 : 500 - rem;
+}
+
+function buildReach(counts, unopened) {
+  const loose = everyLoose(counts);
+  const rolls = sealedSources(unopened);
+  const looseMax = capacity(loose);
+  const allMax = looseMax + capacity(rolls);
+  return {
+    looseMax,
+    allMax,
+    loose: reachable(loose, looseMax),
+    all: reachable(loose.concat(rolls), allMax),
   };
-  const quick = Math.min(max, 2500);
-  const found = tryLimit(quick);
-  if (found != null || quick >= max) return found;
-  return tryLimit(max);
 }
 
-/** Boolean amounts makeable from the counted pieces. */
-function reachableCounts(counts, max) {
+function composeDrop(amount, counts, unopened, loanQty) {
+  if (amount === 0) return [];
+  const plenty = coinSources(counts, (id) => counts[id] >= LOW_LOOSE && !(loanQty[id] > 0));
+  const scarce = coinSources(counts, (id) => counts[id] > 0 && (counts[id] < LOW_LOOSE || loanQty[id] > 0));
+  const bills = billSource(counts);
+  const rolls = sealedSources(unopened);
+
+  const coinsOnly = composeGreedy(amount, plenty);
+  if (coinsOnly) return coinsOnly;
+
+  const withBills = plenty.concat(bills);
+  const coinAndBills = composeGreedy(amount, withBills);
+  if (coinAndBills) return coinAndBills;
+
+  const withScarce = composeMinExtra(amount, withBills, scarce);
+  if (withScarce) return withScarce;
+
+  return composeMinExtra(amount, withBills.concat(scarce), rolls);
+}
+
+function coinSources(counts, pred) {
+  const out = [];
+  for (const id of ["c200", "c100", "c25", "c10", "c5"]) {
+    if (!pred(id) || counts[id] <= 0) continue;
+    out.push({ id, unit: DENOM_BY_ID[id].cents, max: counts[id], kind: "loose" });
+  }
+  out.sort((a, b) => b.unit - a.unit || b.max - a.max);
+  return out;
+}
+
+function billSource(counts) {
+  if (counts.b5 <= 0) return [];
+  return [{ id: "b5", unit: 500, max: counts.b5, kind: "loose" }];
+}
+
+function everyLoose(counts) {
+  return coinSources(counts, () => true).concat(billSource(counts));
+}
+
+function sealedSources(unopened) {
+  const out = [];
+  for (const id of COIN_IDS) {
+    if (unopened[id] > 0) out.push({ id, unit: ROLL_CENTS[id], max: unopened[id], kind: "roll" });
+  }
+  return out;
+}
+
+function capacity(sources) {
+  let sum = 0;
+  for (const s of sources) sum += s.unit * s.max;
+  return sum;
+}
+
+function composeMinExtra(amount, primary, extra) {
+  if (extra.length === 0) return null;
+  const primaryMax = Math.min(amount, capacity(primary));
+  const extraMax = Math.min(amount, capacity(extra));
+  const primaryCan = reachable(primary, primaryMax);
+  const extraCan = reachable(extra, extraMax);
+  for (let s = 0; s <= extraMax; s++) {
+    const rest = amount - s;
+    if (rest < 0 || rest > primaryMax) continue;
+    if (!extraCan[s] || !primaryCan[rest]) continue;
+    const primaryItems = rest === 0 ? [] : composeGreedy(rest, primary);
+    const extraItems = s === 0 ? [] : composeGreedy(s, extra);
+    if (rest !== 0 && !primaryItems) continue;
+    if (s !== 0 && !extraItems) continue;
+    return (primaryItems || []).concat(extraItems || []);
+  }
+  return null;
+}
+
+function composeGreedy(amount, sources) {
+  if (amount === 0) return [];
+  if (!sources.length) return null;
+  const n = sources.length;
+  const can = Array.from({ length: n + 1 }, () => new Uint8Array(amount + 1));
+  can[n][0] = 1;
+  for (let i = n - 1; i >= 0; i--) {
+    const s = sources[i];
+    if (s.max <= 0) can[i].set(can[i + 1]);
+    else orBounded(can[i + 1], s.unit, s.max, can[i]);
+  }
+  if (!can[0][amount]) return null;
+  const items = [];
+  let rem = amount;
+  for (let i = 0; i < n; i++) {
+    const s = sources[i];
+    let k = Math.min(s.max, Math.floor(rem / s.unit));
+    while (k > 0 && !can[i + 1][rem - k * s.unit]) k--;
+    if (!can[i + 1][rem - k * s.unit]) return null;
+    if (k > 0) items.push({ id: s.id, qty: k, cents: k * s.unit, kind: s.kind, unit: s.unit });
+    rem -= k * s.unit;
+  }
+  return rem === 0 ? items : null;
+}
+
+function reachable(sources, max) {
   let dp = new Uint8Array(max + 1);
   dp[0] = 1;
-  for (const d of DENOMS) {
-    const count = counts[d.id];
-    if (count <= 0) continue;
+  for (const s of sources) {
+    if (s.max <= 0 || s.unit <= 0) continue;
     const next = new Uint8Array(max + 1);
-    orBounded(dp, d.cents, count, next);
+    orBounded(dp, s.unit, s.max, next);
     dp = next;
   }
   return dp;
 }
 
-/**
- * out[a] = 1 when some k in 0..count has base[a - k * value] set.
- * base and out may not alias.
- */
-export function orBounded(base, value, count, out) {
+/** out[a] = 1 when some k in 0..count has base[a - k * value] set. */
+function orBounded(base, value, count, out) {
   const n = base.length;
   if (!(value > 0) || !(count > 0)) {
     out.set(base);
@@ -416,291 +389,69 @@ export function orBounded(base, value, count, out) {
   }
 }
 
-function removalFewest(amount, counts) {
-  if (amount === 0) return [];
-  const denoms = DENOMS.slice().sort((a, b) => b.cents - a.cents);
-  const n = denoms.length;
-  const pieces = Array.from({ length: n + 1 }, () => new Int32Array(amount + 1).fill(-1));
-  const choice = Array.from({ length: n }, () => new Int16Array(amount + 1));
-  pieces[n][0] = 0;
-  for (let i = n - 1; i >= 0; i--) {
-    fewestLayer(pieces[i + 1], denoms[i].cents, counts[denoms[i].id], pieces[i], choice[i], amount);
-  }
-  if (pieces[0][amount] < 0) return null;
-  const items = [];
-  let rem = amount;
-  for (let i = 0; i < n; i++) {
-    const k = choice[i][rem];
-    if (k > 0) {
-      items.push({ id: denoms[i].id, qty: k, cents: k * denoms[i].cents });
-    }
-    rem -= k * denoms[i].cents;
-  }
-  if (rem !== 0) return null;
-  return items;
-}
-
-function fewestLayer(nextPieces, value, count, outPieces, outChoice, amount) {
-  const cap = count > 0 ? count : 0;
-  for (let r = 0; r < value && r <= amount; r++) {
-    const deque = [];
-    let head = 0;
-    const steps = Math.floor((amount - r) / value);
-    for (let s = 0; s <= steps; s++) {
-      const amt = r + s * value;
-      const sub = amt <= amount ? nextPieces[amt] : -1;
-      if (sub >= 0) {
-        const key = sub - s;
-        while (deque.length > head) {
-          const bs = deque[deque.length - 1];
-          const bKey = nextPieces[r + bs * value] - bs;
-          if (bKey > key) deque.pop();
-          else break;
-        }
-        deque.push(s);
-      }
-      const minS = s - cap;
-      while (head < deque.length && deque[head] < minS) head++;
-      if (head >= deque.length) {
-        outPieces[amt] = -1;
-        outChoice[amt] = 0;
-      } else {
-        const j = deque[head];
-        const k = s - j;
-        outPieces[amt] = nextPieces[r + j * value] + k;
-        outChoice[amt] = k;
-      }
-    }
-  }
-  for (let a = 0; a <= amount; a++) {
-    if (outPieces[a] === -1 && nextPieces[a] >= 0 && cap === 0) {
-      outPieces[a] = nextPieces[a];
-      outChoice[a] = 0;
-    }
-  }
-}
-
-function removalPreferMost(amount, counts, low) {
-  if (amount === 0) return [];
-  const avoid = low || {};
-  if (DENOMS.some((d) => avoid[d.id])) {
-    const blocked = { ...counts };
-    for (const d of DENOMS) if (avoid[d.id]) blocked[d.id] = 0;
-    const avoided = removalPreferMost(amount, blocked);
-    if (avoided) return avoided;
-  }
-  const denoms = DENOMS.slice().sort((a, b) => {
-    const la = avoid[a.id] ? 1 : 0;
-    const lb = avoid[b.id] ? 1 : 0;
-    if (la !== lb) return la - lb;
-    const diff = counts[b.id] - counts[a.id];
-    if (diff) return diff;
-    return b.cents - a.cents;
+function sortDrop(items) {
+  return items.slice().sort((a, b) => {
+    const order = (DISPLAY_ORDER[a.id] ?? 9) - (DISPLAY_ORDER[b.id] ?? 9);
+    if (order) return order;
+    return (a.kind === "roll" ? 1 : 0) - (b.kind === "roll" ? 1 : 0);
   });
-  const n = denoms.length;
-  const can = Array.from({ length: n + 1 }, () => new Uint8Array(amount + 1));
-  can[n][0] = 1;
-  for (let i = n - 1; i >= 0; i--) {
-    orBounded(can[i + 1], denoms[i].cents, counts[denoms[i].id], can[i]);
-  }
-  if (!can[0][amount]) return null;
-  const items = [];
-  let rem = amount;
-  for (let i = 0; i < n; i++) {
-    const v = denoms[i].cents;
-    let k = Math.min(counts[denoms[i].id], Math.floor(rem / v));
-    const next = can[i + 1];
-    while (k > 0 && !next[rem - k * v]) k--;
-    if (!next[rem - k * v]) return null;
-    if (k > 0) items.push({ id: denoms[i].id, qty: k, cents: k * v });
-    rem -= k * v;
-  }
-  if (rem !== 0) return null;
-  items.sort((a, b) => DENOM_BY_ID[b.id].cents - DENOM_BY_ID[a.id].cents);
-  return items;
 }
 
-function solveLoan(amount, units, weights, objective) {
-  if (amount === 0) return [];
-  if (amount < 0) return null;
-  const g = units.reduce((g, u) => gcd(g, u.value), 0);
-  if (!g || amount % g !== 0) return null;
-  const target = amount / g;
-  const scaled = units.map((u) => u.value / g);
-  const w = units.map((u) => weights[u.id] || 0);
-  const best = new Array(target + 1).fill(null);
-  best[0] = emptyCombo(units.length);
-
-  for (let ui = 0; ui < units.length; ui++) {
-    const vg = scaled[ui];
-    if (vg <= 0) continue;
-    for (let a = vg; a <= target; a++) {
-      const prev = best[a - vg];
-      if (!prev) continue;
-      const cand = addUnit(prev, ui, w[ui], units);
-      if (!best[a] || loanBetter(cand, best[a], objective)) best[a] = cand;
-    }
-  }
-  const won = best[target];
-  if (!won) return null;
-  return comboToItems(won, units);
+function zeroRolls() {
+  return Object.fromEntries(COIN_IDS.map((id) => [id, 0]));
 }
 
-function emptyCombo(n) {
-  return { cost: 0, pieces: 0, mix: 1, qty: new Uint16Array(n) };
+function loanRollCents(qty) {
+  let sum = 0;
+  for (const id of COIN_IDS) sum += qty[id] * ROLL_CENTS[id];
+  return sum;
 }
 
-function addUnit(prev, ui, weight, units) {
-  const qty = prev.qty.slice();
-  qty[ui] += 1;
-  let pieces = 0;
-  let rolls = 0;
-  let bills = 0;
-  for (let i = 0; i < qty.length; i++) {
-    pieces += qty[i];
-    if (!qty[i]) continue;
-    if (units[i].kind === "bill") bills += qty[i];
-    else rolls += qty[i];
-  }
-  return {
-    cost: prev.cost + weight,
-    pieces,
-    mix: rolls > 0 && bills > 0 ? 0 : 1,
-    qty,
-  };
+function looseCents(counts) {
+  let sum = 0;
+  for (const d of DENOMS) sum += counts[d.id] * d.cents;
+  return sum;
 }
 
-function loanBetter(a, b, objective) {
-  if (objective === "few") {
-    if (a.pieces !== b.pieces) return a.pieces < b.pieces;
-    if (a.mix !== b.mix) return a.mix < b.mix;
-    if (a.cost !== b.cost) return a.cost < b.cost;
-  } else {
-    if (a.cost !== b.cost) return a.cost < b.cost;
-    if (a.pieces !== b.pieces) return a.pieces < b.pieces;
-    if (a.mix !== b.mix) return a.mix < b.mix;
-  }
-  for (let i = 0; i < a.qty.length; i++) {
-    if (a.qty[i] !== b.qty[i]) return a.qty[i] > b.qty[i];
-  }
-  return false;
+function sealedCents(unopened) {
+  let sum = 0;
+  for (const id of COIN_IDS) sum += unopened[id] * ROLL_CENTS[id];
+  return sum;
 }
 
-function comboToItems(combo, units) {
-  const items = [];
-  for (let i = 0; i < units.length; i++) {
-    const qty = combo.qty[i];
-    if (qty > 0) items.push({ id: units[i].id, qty, cents: qty * units[i].value });
-  }
-  return items;
+function normalizeCounts(raw) {
+  const out = {};
+  for (const d of DENOMS) out[d.id] = clamp(raw && raw[d.id], LOOSE_CAP);
+  return out;
 }
 
-function sameItems(a, b) {
-  if (a.length !== b.length) return false;
-  const map = new Map(a.map((it) => [it.id, it.qty]));
-  for (const it of b) {
-    if (map.get(it.id) !== it.qty) return false;
-    map.delete(it.id);
-  }
-  return map.size === 0;
+function normalizeUnopened(raw) {
+  const out = {};
+  for (const id of COIN_IDS) out[id] = clamp(raw && raw[id], ROLL_CAP);
+  return out;
 }
 
-function planKey(removal, loan) {
-  const r = removal.map((it) => it.id + ":" + it.qty).sort().join(",");
-  const l = loan.map((it) => it.id + ":" + it.qty).sort().join("|");
-  return r + ">" + l;
+function normalizeBig(raw) {
+  const out = {};
+  for (const d of BIG_BILLS) out[d.id] = clamp(raw && raw[d.id], BIG_CAP);
+  return out;
 }
 
-function buildAlternatives(ctx) {
-  const alt = [];
-  const seen = new Set([planKey(ctx.removal, ctx.loan)]);
-
-  const few = solveLoan(ctx.shortfall + ctx.removalCents, ctx.units, ctx.kept, "few");
-  if (few && !sameItems(few, ctx.loan)) {
-    pushAlt(alt, seen, ctx.removal, few);
+function normalizeLocks(raw) {
+  const out = {};
+  if (!raw || typeof raw !== "object") return out;
+  for (const id of COIN_IDS) {
+    if (!Object.prototype.hasOwnProperty.call(raw, id)) continue;
+    const n = raw[id];
+    if (n == null || !Number.isFinite(Number(n))) continue;
+    out[id] = { qty: clamp(n, LOAN_CAP) };
   }
-
-  const pool = topLoans(ctx.shortfall + ctx.removalCents, ctx.units, ctx.kept, 6);
-  for (const loan of pool) {
-    if (alt.length >= 2) break;
-    if (!sameItems(loan, ctx.loan)) pushAlt(alt, seen, ctx.removal, loan);
-  }
-
-  if (alt.length < 2) {
-    const can = reachableCounts(ctx.counts, ctx.countedCents);
-    const loanable = ctx.loanable;
-    let found = 0;
-    for (let r = ctx.removalCents + 1; r <= ctx.countedCents && found < 6 && alt.length < 2; r++) {
-      const loanCents = ctx.shortfall + r;
-      if (loanCents > TARGET_CENTS || !can[r] || !loanable[loanCents]) continue;
-      found++;
-      const removal = removalFewest(r, ctx.counts);
-      if (!removal) continue;
-      const kept = subtractCounts(ctx.counts, removal);
-      const loan = solveLoan(loanCents, ctx.units, kept, "restock");
-      if (!loan) continue;
-      pushAlt(alt, seen, removal, loan);
-    }
-  }
-
-  return alt.slice(0, 2).map((p) => ({
-    removal: p.removal,
-    removalCents: p.removal.reduce((s, it) => s + it.cents, 0),
-    loan: p.loan,
-    loanCents: p.loan.reduce((s, it) => s + it.cents, 0),
-  }));
+  return out;
 }
 
-function pushAlt(alt, seen, removal, loan) {
-  const key = planKey(removal, loan);
-  if (seen.has(key)) return;
-  const removalCents = removal.reduce((s, it) => s + it.cents, 0);
-  const loanCents = loan.reduce((s, it) => s + it.cents, 0);
-  seen.add(key);
-  alt.push({ removal, loan, removalCents, loanCents });
-}
-
-function topLoans(amount, units, weights, k) {
-  if (amount <= 0) return [];
-  const g = units.reduce((acc, u) => gcd(acc, u.value), 0);
-  if (!g || amount % g !== 0) return [];
-  const target = amount / g;
-  const scaled = units.map((u) => u.value / g);
-  const w = units.map((u) => weights[u.id] || 0);
-  const buckets = Array.from({ length: target + 1 }, () => []);
-  buckets[0].push(emptyCombo(units.length));
-
-  for (let ui = 0; ui < units.length; ui++) {
-    const vg = scaled[ui];
-    if (vg <= 0) continue;
-    for (let a = vg; a <= target; a++) {
-      const prevs = buckets[a - vg];
-      for (let p = 0; p < prevs.length; p++) {
-        const cand = addUnit(prevs[p], ui, w[ui], units);
-        insertCombo(buckets[a], cand, k);
-      }
-    }
-  }
-  return buckets[target].map((c) => comboToItems(c, units));
-}
-
-function insertCombo(list, cand, k) {
-  for (let i = 0; i < list.length; i++) {
-    if (sameQty(list[i].qty, cand.qty)) return;
-  }
-  let idx = list.length;
-  for (let i = 0; i < list.length; i++) {
-    if (loanBetter(cand, list[i], "restock")) {
-      idx = i;
-      break;
-    }
-  }
-  if (idx >= k) return;
-  list.splice(idx, 0, cand);
-  if (list.length > k) list.pop();
-}
-
-function sameQty(a, b) {
-  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
-  return true;
+function clamp(n, max) {
+  n = Number.isFinite(Number(n)) ? Math.floor(Number(n)) : 0;
+  if (n < 0) return 0;
+  if (n > max) return max;
+  return n;
 }

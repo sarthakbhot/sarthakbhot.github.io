@@ -1,451 +1,574 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  DEFAULT_ROLLS,
+  AUTO_DROP_SLACK_CENTS,
+  BIG_BILLS,
   DENOMS,
+  LOW_LOOSE,
   TARGET_CENTS,
+  bigBillCents,
+  equationText,
   formatMoney,
-  orBounded,
-  parseMoneyToCents,
+  isLowCoin,
+  lowCoinIds,
   planCashout,
+  tillCents,
 } from "../../cashout/plan.js";
 
+const COIN_IDS = ["c5", "c10", "c25", "c100", "c200"];
 const CENT = Object.fromEntries(DENOMS.map((d) => [d.id, d.cents]));
+const ROLL = Object.fromEntries(DENOMS.filter((d) => d.rollCents).map((d) => [d.id, d.rollCents]));
 
-function counts(partial) {
+function loose(partial = {}) {
   return { b5: 0, c200: 0, c100: 0, c25: 0, c10: 0, c5: 0, ...partial };
 }
 
-function qtyMap(items) {
+function sealed(partial = {}) {
+  return { c200: 0, c100: 0, c25: 0, c10: 0, c5: 0, ...partial };
+}
+
+function looseMap(drop) {
   const m = {};
-  for (const it of items) m[it.id] = it.qty;
+  for (const it of drop) if (it.kind !== "roll") m[it.id] = it.qty;
   return m;
 }
 
-function sumCounts(c) {
-  return DENOMS.reduce((s, d) => s + c[d.id] * d.cents, 0);
+function rollMap(drop) {
+  const m = {};
+  for (const it of drop) if (it.kind === "roll") m[it.id] = it.qty;
+  return m;
 }
 
-test("money helpers", () => {
+function loanMap(plan) {
+  const m = {};
+  for (const it of plan.loanRolls) if (it.qty > 0) m[it.id] = it.qty;
+  return m;
+}
+
+function assertInvariant(plan) {
+  assert.equal(plan.tillCents - plan.dropCents + plan.loanCents, TARGET_CENTS);
+  assert.equal(plan.loanCents, plan.shortfallCents + plan.dropCents);
+}
+
+function assertWithinTill(plan) {
+  for (const it of plan.drop) {
+    assert.ok(it.qty > 0);
+    assert.equal(it.cents, it.qty * (it.kind === "roll" ? ROLL[it.id] : CENT[it.id]));
+    const held = it.kind === "roll" ? plan.unopened[it.id] : plan.counts[it.id];
+    assert.ok(it.qty <= held, `${it.kind} ${it.id}`);
+  }
+  const dropSum = plan.drop.reduce((s, it) => s + it.cents, 0);
+  assert.equal(dropSum, plan.dropCents);
+  let rollCents = 0;
+  for (const it of plan.loanRolls) {
+    assert.ok(COIN_IDS.includes(it.id));
+    assert.equal(it.cents, it.qty * ROLL[it.id]);
+    rollCents += it.cents;
+    assert.ok(it.qty === 0 || it.qty === 1, `${it.id} roll qty ${it.qty}`);
+  }
+  assert.equal(plan.loanBills.cents, plan.loanBills.qty * 500);
+  assert.equal(plan.loanCents, rollCents + plan.loanBills.cents);
+  for (const it of plan.drop) assert.notEqual(BIG_BILLS.some((b) => b.id === it.id), true);
+}
+
+test("money and low-coin helpers", () => {
   assert.equal(formatMoney(0), "$0.00");
   assert.equal(formatMoney(5), "$0.05");
-  assert.equal(formatMoney(15085), "$150.85");
+  assert.equal(formatMoney(200), "$2.00");
+  assert.equal(formatMoney(18635), "$186.35");
   assert.equal(formatMoney(20000), "$200.00");
   assert.equal(formatMoney(199950), "$1,999.50");
-  assert.equal(parseMoneyToCents("50"), 5000);
-  assert.equal(parseMoneyToCents("$2"), 200);
-  assert.equal(parseMoneyToCents("0.05"), 5);
-  assert.equal(parseMoneyToCents(".5"), 50);
-  assert.equal(parseMoneyToCents("1.03"), 103);
-  assert.equal(parseMoneyToCents("1.005"), null);
-  assert.equal(parseMoneyToCents(""), null);
-  assert.equal(parseMoneyToCents("0"), null);
-  assert.equal(parseMoneyToCents("-5"), null);
+  assert.equal(LOW_LOOSE, 15);
+  assert.equal(AUTO_DROP_SLACK_CENTS, 1000);
+  assert.equal(isLowCoin(0, 0), true);
+  assert.equal(isLowCoin(14, 0), true);
+  assert.equal(isLowCoin(15, 0), false);
+  assert.equal(isLowCoin(0, 1), false);
+  assert.equal(isLowCoin(4, 2), false);
+  assert.deepEqual(
+    lowCoinIds(loose({ c200: 3, c100: 3, c25: 3, c10: 0, c5: 2 }), sealed()),
+    ["c10", "c5", "c25", "c100", "c200"]
+  );
+  assert.deepEqual(
+    lowCoinIds(loose({ c200: 15, c100: 15, c25: 15, c10: 0, c5: 0 }), sealed({ c5: 1 })),
+    ["c10"]
+  );
+  assert.equal(bigBillCents({ b10: 1, b20: 2, b50: 0, b100: 1 }), 15000);
 });
 
-test("orBounded matches brute force", () => {
-  const base = new Uint8Array(80);
-  base[0] = 1;
-  base[3] = 1;
-  base[15] = 1;
-  const out = new Uint8Array(80);
-  orBounded(base, 5, 2, out);
-  const brute = new Uint8Array(80);
-  for (let a = 0; a < 80; a++) {
-    for (let k = 0; k <= 2; k++) {
-      const prev = a - k * 5;
-      if (prev >= 0 && base[prev]) brute[a] = 1;
-    }
-  }
-  assert.deepEqual(Array.from(out), Array.from(brute));
+test("exact $200 drops nothing and loans nothing", () => {
+  const counts = loose({ b5: 29, c200: 15, c100: 19, c25: 15, c10: 15, c5: 15 });
+  assert.equal(tillCents(counts, sealed()), 20000);
+  const plan = planCashout({ counts });
+  assert.equal(plan.ok, true);
+  assert.equal(plan.status, "exact");
+  assert.equal(plan.dropCents, 0);
+  assert.equal(plan.loanCents, 0);
+  assert.deepEqual(plan.drop, []);
+  assert.deepEqual(loanMap(plan), {});
+  assert.equal(plan.loanBills.qty, 0);
+  assert.equal(plan.lowIds.length, 0);
+  assertInvariant(plan);
+  assert.equal(equationText(plan), "Till $200.00 − Drop $0.00 + Loan $0.00 = $200.00 ✓");
 });
 
-function loanValues(rolls) {
-  return [rolls.c200, rolls.c100, rolls.c25, rolls.c10, rolls.c5, 500].filter((v) => v > 0);
-}
+test("over $200 never loans and prefers large plenty coins", () => {
+  const counts = loose({ b5: 31, c200: 15, c100: 19, c25: 15, c10: 15, c5: 15 });
+  assert.equal(tillCents(counts, sealed()), 21000);
+  const plan = planCashout({ counts });
+  assert.equal(plan.ok, true);
+  assert.equal(plan.status, "over");
+  assert.equal(plan.loanCents, 0);
+  assert.equal(plan.loanBills.qty, 0);
+  assert.deepEqual(loanMap(plan), {});
+  assert.equal(plan.dropCents, 1000);
+  assert.deepEqual(looseMap(plan.drop), { c200: 5 });
+  assert.deepEqual(rollMap(plan.drop), {});
+  assertInvariant(plan);
+  assertWithinTill(plan);
+});
 
-function cacheLoanable(rolls, store) {
-  const key = JSON.stringify(rolls);
-  if (store.has(key)) return store.get(key);
-  const dp = new Uint8Array(TARGET_CENTS + 1);
+test("over $200 avoids low coins and uses a $5 only when coins cannot", () => {
+  const avoid = loose({ b5: 38, c200: 4, c10: 40, c5: 0 });
+  assert.equal(tillCents(avoid, sealed()), 20200);
+  const spared = planCashout({ counts: avoid });
+  assert.equal(spared.status, "over");
+  assert.equal(spared.loanCents, 0);
+  assert.deepEqual(looseMap(spared.drop), { c10: 20 });
+  assert.equal(spared.drop.some((it) => it.id === "c200" || it.id === "c5" || it.id === "b5"), false);
+  assertInvariant(spared);
+
+  const bills = loose({ b5: 37, c200: 10 });
+  assert.equal(tillCents(bills, sealed()), 20500);
+  const forced = planCashout({ counts: bills });
+  assert.equal(forced.status, "over");
+  assert.deepEqual(looseMap(forced.drop), { b5: 1 });
+  assert.equal(forced.drop.some((it) => it.id === "c200"), false);
+  assert.equal(forced.loanCents, 0);
+  assertInvariant(forced);
+});
+
+test("under $200 with no low coins is $5 bills plus the smallest coin drop", () => {
+  const counts = loose({ b5: 27, c200: 15, c100: 19, c25: 15, c10: 15, c5: 15 });
+  assert.equal(tillCents(counts, sealed()), 19000);
+  const plan = planCashout({ counts });
+  assert.equal(plan.ok, true);
+  assert.equal(plan.status, "short");
+  assert.deepEqual(plan.lowIds, []);
+  assert.equal(plan.dropCents, 0);
+  assert.deepEqual(loanMap(plan), {});
+  assert.equal(plan.loanBills.qty, 2);
+  assert.equal(plan.loanCents, 1000);
+  assertInvariant(plan);
+
+  const odd = loose({ b5: 31, c200: 4, c100: 19, c25: 15, c10: 15, c5: 15 });
+  assert.equal(tillCents(odd, sealed()), 18800);
+  const aligned = planCashout({ counts: odd });
+  assert.deepEqual(aligned.lowIds, ["c200"]);
+  assert.equal(aligned.dropCents, 300);
+  assert.deepEqual(looseMap(aligned.drop), { c100: 3 });
+  assert.deepEqual(loanMap(aligned), {});
+  assert.equal(aligned.loanBills.qty, 3);
+  assert.equal(aligned.loanCents, 1500);
+  assertInvariant(aligned);
+});
+
+test("$185 short a nickel roll drops $2 and loans the roll plus $5 bills", () => {
+  const counts = loose({ b5: 26, c200: 15, c100: 15, c25: 32, c10: 20, c5: 0 });
+  assert.equal(tillCents(counts, sealed()), 18500);
+  const plan = planCashout({ counts });
+  assert.equal(plan.ok, true);
+  assert.equal(plan.status, "short");
+  assert.deepEqual(plan.lowIds, ["c5"]);
+  assert.equal(plan.dropCents, 200);
+  assert.deepEqual(looseMap(plan.drop), { c200: 1 });
+  assert.deepEqual(loanMap(plan), { c5: 1 });
+  assert.equal(plan.loanBills.qty, 3);
+  assert.equal(plan.loanCents, 1700);
+  assert.equal(plan.loanRolls.find((r) => r.id === "c5").auto, true);
+  assertInvariant(plan);
+  assertWithinTill(plan);
+  assert.equal(equationText(plan), "Till $185.00 − Drop $2.00 + Loan $17.00 = $200.00 ✓");
+});
+
+test("$186.35 out of nickels and dimes drops $3.35 and loans both rolls", () => {
+  const counts = loose({ b5: 27, c200: 15, c100: 16, c25: 20, c10: 3, c5: 1 });
+  assert.equal(tillCents(counts, sealed()), 18635);
+  const plan = planCashout({ counts });
+  assert.equal(plan.ok, true);
+  assert.deepEqual(plan.lowIds, ["c5", "c10"]);
+  assert.equal(plan.dropCents, 335);
+  assert.deepEqual(looseMap(plan.drop), { c200: 1, c100: 1, c25: 1, c10: 1 });
+  assert.equal(plan.drop.some((it) => it.id === "c5"), false);
+  assert.deepEqual(loanMap(plan), { c5: 1, c10: 1 });
+  assert.equal(plan.loanBills.qty, 2);
+  assert.equal(plan.loanCents, 1700);
+  assertInvariant(plan);
+  assertWithinTill(plan);
+  assert.equal(equationText(plan), "Till $186.35 − Drop $3.35 + Loan $17.00 = $200.00 ✓");
+});
+
+test("a $12 shortfall does not auto-add a $50 or $25 roll", () => {
+  const toonies = loose({ b5: 31, c200: 4, c100: 19, c25: 15, c10: 15, c5: 15 });
+  assert.equal(tillCents(toonies, sealed()), 18800);
+  const skipped = planCashout({ counts: toonies });
+  assert.deepEqual(skipped.lowIds, ["c200"]);
+  assert.deepEqual(loanMap(skipped), {});
+  assert.equal(skipped.dropCents, 300);
+  assert.deepEqual(looseMap(skipped.drop), { c100: 3 });
+  assert.equal(skipped.loanBills.qty, 3);
+  assertInvariant(skipped);
+
+  const both = loose({ b5: 31, c200: 4, c100: 15, c25: 32, c10: 20, c5: 0 });
+  assert.equal(tillCents(both, sealed()), 18800);
+  const nickelOnly = planCashout({ counts: both });
+  assert.deepEqual(nickelOnly.lowIds, ["c5", "c200"]);
+  assert.deepEqual(loanMap(nickelOnly), { c5: 1 });
+  assert.equal(nickelOnly.dropCents, 0);
+  assert.equal(nickelOnly.loanBills.qty, 2);
+  assert.equal(nickelOnly.loanCents, 1200);
+  assertInvariant(nickelOnly);
+
+  const loonies = loose({ b5: 30, c200: 16, c100: 0, c25: 15, c10: 15, c5: 15 });
+  assert.equal(tillCents(loonies, sealed()), 18800);
+  const noLoonie = planCashout({ counts: loonies });
+  assert.deepEqual(noLoonie.lowIds, ["c100"]);
+  assert.deepEqual(loanMap(noLoonie), {});
+  assert.equal(noLoonie.dropCents, 300);
+  assert.equal(noLoonie.loanBills.qty, 3);
+  assertInvariant(noLoonie);
+});
+
+test("a large roll auto-selects when the shortfall absorbs it within $10", () => {
+  const counts = loose({ b5: 27, c200: 0, c100: 15, c25: 31, c10: 15, c5: 15 });
+  assert.equal(tillCents(counts, sealed()), 16000);
+  const plan = planCashout({ counts });
+  assert.deepEqual(plan.lowIds, ["c200"]);
+  assert.deepEqual(loanMap(plan), { c200: 1 });
+  assert.equal(plan.dropCents, 1000);
+  assert.deepEqual(looseMap(plan.drop), { c100: 10 });
+  assert.equal(plan.loanBills.qty, 0);
+  assert.equal(plan.loanCents, 5000);
+  assertInvariant(plan);
+  assertWithinTill(plan);
+
+  const justOver = loose({ b5: 27, c200: 0, c100: 16, c25: 31, c10: 15, c5: 15 });
+  assert.equal(tillCents(justOver, sealed()), 16100);
+  const held = planCashout({ counts: justOver });
+  assert.deepEqual(held.lowIds, ["c200"]);
+  assert.deepEqual(loanMap(held), {});
+  assert.equal(held.dropCents, 100);
+  assert.deepEqual(looseMap(held.drop), { c100: 1 });
+  assert.equal(held.loanBills.qty, 8);
+  assertInvariant(held);
+});
+
+test("several low small rolls are capped at one each and ordered by need", () => {
+  const counts = loose({ b5: 27, c200: 15, c100: 15, c25: 0, c10: 4, c5: 0 });
+  assert.equal(tillCents(counts, sealed()), 18040);
+  const plan = planCashout({ counts });
+  assert.deepEqual(plan.lowIds, ["c5", "c25", "c10"]);
+  assert.deepEqual(loanMap(plan), { c5: 1, c10: 1, c25: 1 });
+  for (const row of plan.loanRolls) assert.ok(row.qty <= 1);
+  assert.equal(plan.dropCents, 240);
+  assert.deepEqual(looseMap(plan.drop), { c200: 1, c10: 4 });
+  assert.equal(plan.loanBills.qty, 1);
+  assert.equal(plan.loanCents, 2200);
+  assertInvariant(plan);
+  assertWithinTill(plan);
+});
+
+test("a sealed roll suppresses the low flag and still counts in the float", () => {
+  const counts = loose({ b5: 26, c200: 15, c100: 15, c25: 32, c10: 20, c5: 0 });
+  const unopened = sealed({ c5: 1 });
+  assert.equal(tillCents(counts, unopened), 18700);
+  const plan = planCashout({ counts, unopened });
+  assert.equal(plan.sealedCents, 200);
+  assert.deepEqual(plan.lowIds, []);
+  assert.deepEqual(loanMap(plan), {});
+  assert.equal(plan.drop.some((it) => it.kind === "roll"), false);
+  assertInvariant(plan);
+});
+
+test("manual roll locks turn one roll on or off, never a second roll", () => {
+  const counts = loose({ b5: 26, c200: 15, c100: 15, c25: 32, c10: 20, c5: 0 });
+  const off = planCashout({ counts, loanRolls: { c5: 0 } });
+  assert.deepEqual(loanMap(off), {});
+  assert.equal(off.loanRolls.find((r) => r.id === "c5").locked, true);
+  assert.equal(off.dropCents, 0);
+  assert.equal(off.loanBills.qty, 3);
+  assert.equal(off.loanCents, 1500);
+  assertInvariant(off);
+
+  const capped = planCashout({ counts, loanRolls: { c5: 2 } });
+  assert.deepEqual(loanMap(capped), { c5: 1 });
+  assert.equal(capped.loanRolls.find((r) => r.id === "c5").locked, true);
+  assert.equal(capped.loanRolls.find((r) => r.id === "c5").qty, 1);
+  assert.equal(capped.dropCents, 200);
+  assert.equal(capped.loanBills.qty, 3);
+  assert.equal(capped.loanCents, 1700);
+  assertInvariant(capped);
+  assertWithinTill(capped);
+
+  const piled = planCashout({ counts, loanRolls: { c5: 9, c10: 4 } });
+  for (const row of piled.loanRolls) assert.ok(row.qty <= 1);
+  assert.equal(piled.loanRolls.find((r) => r.id === "c5").qty, 1);
+  assert.equal(piled.loanRolls.find((r) => r.id === "c10").qty, 1);
+  assertInvariant(piled);
+
+  const forced = planCashout({ counts: loose({ b5: 31, c200: 4, c100: 19, c25: 15, c10: 15, c5: 15 }), loanRolls: { c200: 1 } });
+  assert.equal(forced.ok, true);
+  assert.deepEqual(loanMap(forced), { c200: 1 });
+  assert.equal(forced.dropCents, 3800);
+  assert.equal(forced.loanCents, 5000);
+  assert.equal(forced.loanBills.qty, 0);
+  assert.equal(forced.drop.some((it) => it.id === "c200"), false);
+  assertInvariant(forced);
+  assertWithinTill(forced);
+});
+
+test("sealed rolls are dropped only when loose cash cannot make the amount", () => {
+  const counts = loose({ b5: 20 });
+  const unopened = sealed({ c200: 1, c100: 1, c25: 1, c10: 1, c5: 1 });
+  assert.equal(tillCents(counts, unopened), 19200);
+  const plan = planCashout({ counts, unopened });
+  assert.equal(plan.ok, true);
+  assert.deepEqual(plan.lowIds, []);
+  assert.deepEqual(loanMap(plan), {});
+  assert.deepEqual(rollMap(plan.drop), { c5: 1 });
+  assert.deepEqual(looseMap(plan.drop), {});
+  assert.equal(plan.dropCents, 200);
+  assert.equal(plan.loanBills.qty, 2);
+  assert.equal(plan.loanCents, 1000);
+  assertInvariant(plan);
+
+  const over = planCashout({
+    counts: loose(),
+    unopened: sealed({ c200: 5 }),
+  });
+  assert.equal(over.tillCents, 25000);
+  assert.equal(over.status, "over");
+  assert.equal(over.loanCents, 0);
+  assert.deepEqual(rollMap(over.drop), { c200: 1 });
+  assertInvariant(over);
+});
+
+test("a locked roll the till cannot balance is refused", () => {
+  const counts = loose({ b5: 39 });
+  assert.equal(tillCents(counts, sealed()), 19500);
+  const plan = planCashout({ counts, loanRolls: { c5: 1, c10: 0, c25: 0, c100: 0, c200: 0 } });
+  assert.equal(plan.ok, false);
+  assert.equal(plan.reason, "impossible");
+  assert.equal(plan.loanRolls.find((r) => r.id === "c5").qty, 1);
+
+  const auto = planCashout({ counts });
+  assert.equal(auto.ok, true);
+  assert.equal(auto.loanRolls.find((r) => r.id === "c5").qty, 0);
+  assert.equal(auto.loanRolls.find((r) => r.id === "c10").qty, 1);
+  assert.equal(auto.loanRolls.find((r) => r.id === "c25").qty, 1);
+  assert.equal(auto.loanRolls.find((r) => r.id === "c100").qty, 0);
+  assert.equal(auto.loanRolls.find((r) => r.id === "c200").qty, 0);
+  assertInvariant(auto);
+});
+
+test("loan lines never include $10, $20, $50, or $100", () => {
+  const plan = planCashout({
+    counts: loose({ b5: 10, c5: 0, c10: 0, c25: 0, c100: 0, c200: 0 }),
+    unopened: sealed(),
+  });
+  assert.equal(plan.ok, true);
+  const ids = new Set([
+    ...plan.drop.map((it) => it.id),
+    ...plan.loanRolls.filter((it) => it.qty > 0).map((it) => it.id),
+    "b5",
+  ]);
+  for (const bill of BIG_BILLS) assert.equal(ids.has(bill.id), false);
+  assert.deepEqual(Object.keys(plan.loanBills).sort(), ["cents", "qty"]);
+});
+
+function canMake(amount, pieces) {
+  let dp = new Uint8Array(amount + 1);
   dp[0] = 1;
-  for (const v of loanValues(rolls)) {
-    for (let a = v; a <= TARGET_CENTS; a++) if (dp[a - v]) dp[a] = 1;
+  for (const p of pieces) {
+    if (p.max <= 0 || p.unit <= 0) continue;
+    const next = new Uint8Array(amount + 1);
+    const n = dp.length;
+    const value = p.unit;
+    const count = p.max;
+    for (let r = 0; r < value && r < n; r++) {
+      const q = [];
+      let head = 0;
+      for (let a = r; a < n; a += value) {
+        if (dp[a]) q.push(a);
+        const minA = a - count * value;
+        while (head < q.length && q[head] < minA) head++;
+        if (head < q.length) next[a] = 1;
+      }
+    }
+    dp = next;
   }
-  store.set(key, dp);
   return dp;
 }
 
-function canRemoveUpTo(max, c) {
-  let cur = new Set([0]);
-  for (const d of DENOMS) {
-    const next = new Set(cur);
-    const v = d.cents;
-    const n = c[d.id];
-    for (const base of cur) {
-      for (let k = 1; k <= n; k++) {
-        const a = base + k * v;
-        if (a > max) break;
-        next.add(a);
+function minDrop(shortfall, rollCents) {
+  if (rollCents >= shortfall) return rollCents - shortfall;
+  const rem = (shortfall - rollCents) % 500;
+  return rem === 0 ? 0 : 500 - rem;
+}
+
+function piecesOf(counts, unopened, pred, kind) {
+  const out = [];
+  const ids = kind === "roll" ? COIN_IDS : ["c200", "c100", "c25", "c10", "c5", "b5"];
+  for (const id of ids) {
+    if (pred && !pred(id)) continue;
+    const max = kind === "roll" ? unopened[id] || 0 : counts[id] || 0;
+    const unit = kind === "roll" ? ROLL[id] : CENT[id];
+    if (max > 0) out.push({ unit, max });
+  }
+  return out;
+}
+
+function assertOptimalDrop(plan) {
+  const rollCents = plan.loanRolls.reduce((s, it) => s + it.cents, 0);
+  const base = minDrop(plan.shortfallCents, rollCents);
+  const loosePieces = piecesOf(plan.counts, plan.unopened, null, "loose");
+  const looseMax = loosePieces.reduce((s, p) => s + p.unit * p.max, 0);
+  const looseCan = canMake(Math.max(looseMax, 0), loosePieces);
+  let expected = null;
+  for (let d = base; d <= looseMax; d += 500) {
+    if (looseCan[d]) {
+      expected = d;
+      break;
+    }
+  }
+  if (expected == null) {
+    const all = loosePieces.concat(piecesOf(plan.counts, plan.unopened, null, "roll"));
+    const allMax = all.reduce((s, p) => s + p.unit * p.max, 0);
+    const allCan = canMake(allMax, all);
+    for (let d = base; d <= allMax; d += 500) {
+      if (allCan[d]) {
+        expected = d;
+        break;
       }
     }
-    cur = next;
+    assert.equal(plan.drop.some((it) => it.kind === "roll"), true);
+  } else {
+    assert.equal(plan.drop.some((it) => it.kind === "roll"), false);
   }
-  return cur;
+  assert.equal(plan.dropCents, expected);
+
+  const loanQty = Object.fromEntries(plan.loanRolls.map((r) => [r.id, r.qty]));
+  const plenty = piecesOf(plan.counts, null, (id) => id !== "b5" && plan.counts[id] >= 15 && !(loanQty[id] > 0), "loose");
+  const scarce = piecesOf(plan.counts, null, (id) => id !== "b5" && plan.counts[id] > 0 && (plan.counts[id] < 15 || loanQty[id] > 0), "loose");
+  const bills = piecesOf(plan.counts, null, (id) => id === "b5", "loose");
+  const amount = plan.dropCents;
+  if (amount === 0) return;
+  const usedBill = plan.drop.some((it) => it.id === "b5");
+  const usedScarce = plan.drop.some((it) => it.kind === "loose" && (plan.counts[it.id] < 15 || loanQty[it.id] > 0));
+  if (canMake(amount, plenty)[amount]) {
+    assert.equal(usedBill, false);
+    assert.equal(usedScarce, false);
+  } else if (canMake(amount, plenty.concat(bills))[amount]) {
+    assert.equal(usedScarce, false);
+  } else {
+    const looseCan = canMake(amount, plenty.concat(bills, scarce))[amount] === 1;
+    assert.equal(looseCan || plan.drop.some((it) => it.kind === "roll"), true);
+  }
 }
 
-function removalPieces(amount, c) {
-  const denoms = DENOMS.slice().sort((a, b) => b.cents - a.cents);
-  const memo = new Map();
-  function solve(i, rem) {
-    const key = i + ":" + rem;
-    if (memo.has(key)) return memo.get(key);
-    if (rem === 0) return { pieces: 0, qty: {} };
-    if (i >= denoms.length) return null;
-    const d = denoms[i];
-    const maxK = Math.min(c[d.id], Math.floor(rem / d.cents));
-    let best = null;
-    for (let k = 0; k <= maxK; k++) {
-      const sub = solve(i + 1, rem - k * d.cents);
-      if (!sub) continue;
-      const pieces = sub.pieces + k;
-      if (!best || pieces < best.pieces || (pieces === best.pieces && k > (best.qty[d.id] || 0))) {
-        best = { pieces, qty: { ...sub.qty, [d.id]: k } };
+test("randomized tills keep till − drop + loan on $200.00", () => {
+  const rng = mulberry32(0x5a17);
+  let exact = 0;
+  let over = 0;
+  let short = 0;
+  let impossible = 0;
+  let low = 0;
+  let multi = 0;
+  const N = 2000;
+  for (let i = 0; i < N; i++) {
+    const counts = loose({
+      b5: Math.floor(rng() * 36),
+      c200: Math.floor(rng() * 24),
+      c100: Math.floor(rng() * 24),
+      c25: Math.floor(rng() * 36),
+      c10: Math.floor(rng() * 40),
+      c5: Math.floor(rng() * 36),
+    });
+    const unopened = sealed({
+      c200: rng() < 0.2 ? 1 : 0,
+      c100: rng() < 0.2 ? 1 : 0,
+      c25: rng() < 0.2 ? 1 : 0,
+      c10: rng() < 0.2 ? 1 : 0,
+      c5: rng() < 0.2 ? 1 : 0,
+    });
+    const loanRolls = {};
+    if (rng() < 0.25) {
+      const id = COIN_IDS[Math.floor(rng() * COIN_IDS.length)];
+      loanRolls[id] = Math.floor(rng() * 3);
+    }
+    const plan = planCashout({ counts, unopened, loanRolls });
+    assert.deepEqual(plan.lowIds, lowCoinIds(counts, unopened));
+    if (plan.lowIds.length) low++;
+    if (plan.lowIds.length > 1) multi++;
+    for (const row of plan.loanRolls) {
+      assert.ok(row.qty === 0 || row.qty === 1, `${row.id} qty ${row.qty}`);
+    }
+    if (!plan.ok) {
+      impossible++;
+      assert.equal(plan.reason, "impossible");
+      continue;
+    }
+    if (plan.status === "exact") exact++;
+    else if (plan.status === "over") over++;
+    else short++;
+    assertInvariant(plan);
+    assertWithinTill(plan);
+    assert.equal(plan.tillCents, tillCents(counts, unopened));
+    if (plan.status !== "short") {
+      assert.equal(plan.loanCents, 0);
+      assert.deepEqual(loanMap(plan), {});
+    } else {
+      for (const row of plan.loanRolls) {
+        assert.ok(row.qty === 0 || row.qty === 1);
+        if (row.auto) assert.equal(row.low, true);
+        if (row.locked) assert.equal(row.qty, loanRolls[row.id] > 0 ? 1 : 0);
       }
     }
-    if (best) {
-      const qty = {};
-      for (const [id, q] of Object.entries(best.qty)) if (q > 0) qty[id] = q;
-      best = { pieces: best.pieces, qty };
-    }
-    memo.set(key, best);
-    return best;
+    assert.equal(equationText(plan).endsWith("$200.00 ✓"), true);
   }
-  return solve(0, amount);
-}
-
-function bruteBestLoan(amount, rolls, weights) {
-  const U = [
-    ["c200", rolls.c200],
-    ["c100", rolls.c100],
-    ["c25", rolls.c25],
-    ["c10", rolls.c10],
-    ["c5", rolls.c5],
-    ["b5", 500],
-  ].filter(([, v]) => v > 0);
-  let best = null;
-  function consider(qty) {
-    let cents = 0;
-    let pieces = 0;
-    let cost = 0;
-    let rollsN = 0;
-    let bills = 0;
-    for (let i = 0; i < U.length; i++) {
-      cents += qty[i] * U[i][1];
-      pieces += qty[i];
-      cost += qty[i] * (weights[U[i][0]] || 0);
-      if (U[i][0] === "b5") bills += qty[i];
-      else rollsN += qty[i];
-    }
-    if (cents !== amount) return;
-    const mix = rollsN > 0 && bills > 0 ? 0 : 1;
-    const cand = { cost, pieces, mix, qty: qty.slice() };
-    if (!best || better(cand, best)) best = cand;
-  }
-  function better(a, b) {
-    if (a.cost !== b.cost) return a.cost < b.cost;
-    if (a.pieces !== b.pieces) return a.pieces < b.pieces;
-    if (a.mix !== b.mix) return a.mix < b.mix;
-    for (let i = 0; i < a.qty.length; i++) if (a.qty[i] !== b.qty[i]) return a.qty[i] > b.qty[i];
-    return false;
-  }
-  const maxes = U.map(([, v]) => Math.floor(amount / v));
-  function rec(i, rem, qty) {
-    if (i === U.length - 1) {
-      const v = U[i][1];
-      if (rem % v === 0) {
-        qty[i] = rem / v;
-        consider(qty);
-      }
-      qty[i] = 0;
-      return;
-    }
-    // Bound the first three loops; the $5-sized and $2 units finish the remainder.
-    const v = U[i][1];
-    const cap = Math.min(maxes[i], Math.floor(rem / v));
-    for (let k = cap; k >= 0; k--) {
-      qty[i] = k;
-      rec(i + 1, rem - k * v, qty);
-    }
-    qty[i] = 0;
-  }
-  // Only brute when the search is small enough: nickel roll >= 200.
-  if (U.some(([, v]) => v > 0 && v < 200)) return null;
-  rec(0, amount, new Array(U.length).fill(0));
-  if (!best) return null;
-  const items = [];
-  for (let i = 0; i < U.length; i++) {
-    if (best.qty[i] > 0) items.push({ id: U[i][0], qty: best.qty[i], cents: best.qty[i] * U[i][1] });
-  }
-  return items;
-}
-
-function assertEquation(plan) {
-  assert.equal(
-    plan.countedCents + plan.extrasCents - plan.removalCents + plan.loanCents,
-    TARGET_CENTS
-  );
-}
-
-function assertWithinCounts(plan, c) {
-  for (const it of plan.removal) {
-    assert.ok(it.qty > 0 && it.qty <= c[it.id], it.id);
-    assert.equal(it.cents, it.qty * CENT[it.id]);
-  }
-}
-
-function keptWeights(c, removal) {
-  const w = { ...c };
-  for (const it of removal) w[it.id] -= it.qty;
-  return w;
-}
-
-const CASES = [
-  {
-    name: "0",
-    counts: counts({}),
-    extras: [],
-    expect: {
-      status: "short",
-      removal: {},
-      loan: { c200: 4 },
-      removalCents: 0,
-      loanCents: 20000,
-    },
-  },
-  {
-    name: "37.10",
-    counts: counts({ b5: 5, c200: 4, c100: 3, c25: 2, c10: 4, c5: 4 }),
-    extras: [],
-    expect: {
-      status: "short",
-      removal: { c10: 1 },
-      removalCents: 10,
-      loanCents: 16300,
-    },
-  },
-  {
-    name: "150.85",
-    counts: counts({ b5: 30, c25: 3, c10: 1 }),
-    extras: [],
-    expect: {
-      status: "short",
-      removal: { c25: 3, c10: 1 },
-      loan: { c200: 1 },
-      removalCents: 85,
-      loanCents: 5000,
-    },
-  },
-  {
-    name: "199.95",
-    counts: counts({ b5: 30, c200: 20, c100: 5, c25: 10, c10: 20, c5: 9 }),
-    extras: [],
-    expect: {
-      status: "short",
-      removal: { c100: 1, c25: 3, c10: 2 },
-      loan: { c5: 1 },
-      removalCents: 195,
-      loanCents: 200,
-    },
-  },
-  {
-    name: "199.90",
-    counts: counts({ b5: 30, c200: 20, c100: 5, c25: 12, c10: 14, c5: 10 }),
-    extras: [],
-    expect: {
-      status: "short",
-      removal: { c100: 1, c25: 3, c10: 1, c5: 1 },
-      loan: { c5: 1 },
-      removalCents: 190,
-      loanCents: 200,
-    },
-  },
-  {
-    name: "200",
-    counts: counts({ b5: 32, c200: 10, c100: 10, c25: 8 }),
-    extras: [],
-    // 32*500=16000, 10*200=2000, 10*100=1000, 8*25=200 → 19200. Fix below.
-  },
-  {
-    name: "200.05",
-    counts: counts({ b5: 40, c5: 1 }),
-    extras: [],
-    expect: {
-      status: "over",
-      removal: { c5: 1 },
-      loan: {},
-      removalCents: 5,
-      loanCents: 0,
-    },
-  },
-  {
-    name: "213.40",
-    counts: counts({ b5: 40, c200: 4, c100: 4, c25: 4, c10: 3, c5: 2 }),
-    extras: [],
-    expect: {
-      status: "over",
-      removal: { b5: 2, c200: 1, c100: 1, c25: 1, c10: 1, c5: 1 },
-      loan: {},
-      removalCents: 1340,
-      loanCents: 0,
-    },
-  },
-  {
-    name: "253.10",
-    counts: counts({ b5: 50, c200: 1, c25: 2, c10: 4, c5: 4 }),
-    extras: [],
-    expect: {
-      status: "over",
-      removal: { b5: 10, c200: 1, c25: 2, c10: 4, c5: 4 },
-      loan: {},
-      removalCents: 5310,
-      loanCents: 0,
-    },
-  },
-  {
-    name: "extras-only $60",
-    counts: counts({}),
-    extras: [5000, 1000],
-    expect: {
-      status: "short",
-      removal: {},
-      loan: { c200: 2, c100: 1, c25: 1, b5: 1 },
-      removalCents: 0,
-      loanCents: 14000,
-    },
-  },
-  {
-    name: "scarce small coins",
-    counts: counts({ b5: 24, c200: 20, c100: 20, c25: 40, c10: 0, c5: 0 }),
-    extras: [],
-    expect: {
-      status: "short",
-      removal: {},
-      loan: { c10: 2 },
-      removalCents: 0,
-      loanCents: 1000,
-    },
-  },
-];
-
-// $200 even: 30×$5 + 10×$2 + 10×$1 + 20×25¢ = 15000+2000+1000+500.
-CASES.find((c) => c.name === "200").counts = counts({ b5: 33, c200: 10, c100: 10, c25: 20 });
-CASES.find((c) => c.name === "200").expect = {
-  status: "exact",
-  removal: {},
-  loan: {},
-  removalCents: 0,
-  loanCents: 0,
-};
-
-test("named cases hit the hand-checked plans", () => {
-  const lines = [];
-  for (const cs of CASES) {
-    const total = sumCounts(cs.counts) + cs.extras.reduce((s, n) => s + n, 0);
-    const plan = planCashout({ counts: cs.counts, extras: cs.extras });
-    assert.equal(plan.ok, true, cs.name);
-    assert.equal(plan.status, cs.expect.status, cs.name);
-    assert.equal(plan.removalCents, cs.expect.removalCents, cs.name + " removal cents");
-    assert.equal(plan.loanCents, cs.expect.loanCents, cs.name + " loan cents");
-    assert.deepEqual(qtyMap(plan.removal), cs.expect.removal, cs.name + " removal");
-    if (cs.expect.loan) assert.deepEqual(qtyMap(plan.loan), cs.expect.loan, cs.name + " loan");
-    assertEquation(plan);
-    assertWithinCounts(plan, cs.counts);
-    if (plan.status === "short" && plan.removalCents > 0) {
-      const few = removalPieces(plan.removalCents, cs.counts);
-      assert.deepEqual(qtyMap(plan.removal), few.qty, cs.name + " fewest pieces");
-    }
-    if (plan.status === "short") {
-      const w = keptWeights(cs.counts, plan.removal);
-      const brute = bruteBestLoan(plan.loanCents, DEFAULT_ROLLS, w);
-      if (brute) assert.deepEqual(qtyMap(plan.loan), qtyMap(brute), cs.name + " loan vs brute");
-    }
-    for (const alt of plan.alternatives) {
-      assert.equal(cs.counts && true, true);
-      const check = plan.countedCents + plan.extrasCents - alt.removalCents + alt.loanCents;
-      assert.equal(check, TARGET_CENTS, cs.name + " alt");
-      for (const it of alt.removal) assert.ok(it.qty <= cs.counts[it.id]);
-    }
-    lines.push(
-      `${cs.name}\tcounted ${formatMoney(plan.countedCents)}\textras ${formatMoney(plan.extrasCents)}\t` +
-        `${plan.status}\tremove ${formatMoney(plan.removalCents)} ${JSON.stringify(qtyMap(plan.removal))}\t` +
-        `loan ${formatMoney(plan.loanCents)} ${JSON.stringify(qtyMap(plan.loan))}\talts ${plan.alternatives.length}`
-    );
-    assert.equal(plan.countedCents + plan.extrasCents, total);
-  }
-  console.log("\nNAMED PLANS\n" + lines.join("\n"));
+  assert.ok(short > 200, `short ${short}`);
+  assert.ok(over > 50, `over ${over}`);
+  assert.ok(low > 200, `low ${low}`);
+  assert.ok(multi > 50, `multi ${multi}`);
+  console.log(`random ${N} exact=${exact} over=${over} short=${short} impossible=${impossible} low=${low} multi=${multi}`);
 });
 
-test("custom roll sizes", () => {
-  const rolls = { ...DEFAULT_ROLLS, c5: 1000 };
-  const c = counts({ b5: 30, c200: 21, c100: 4, c25: 10, c10: 10, c5: 9 });
-  assert.equal(sumCounts(c), 19995);
-  const plan = planCashout({ counts: c, extras: [], rolls });
-  assert.equal(plan.ok, true);
-  assert.equal(plan.status, "short");
-  assert.equal(plan.removalCents, 495);
-  assert.deepEqual(qtyMap(plan.removal), { c200: 2, c25: 3, c10: 2 });
-  assert.equal(plan.loanCents, 500);
-  assert.deepEqual(qtyMap(plan.loan), { c10: 1 });
-  assertEquation(plan);
-
-  const rolls2 = { c200: 10000, c100: 5000, c25: 2000, c10: 1000, c5: 400 };
-  const c2 = counts({ b5: 36, c25: 0 });
-  assert.equal(sumCounts(c2), 18000);
-  const plan2 = planCashout({ counts: c2, extras: [], rolls: rolls2 });
-  assert.equal(plan2.ok, true);
-  assert.equal(plan2.loanCents, 2000);
-  assert.deepEqual(qtyMap(plan2.loan), { c25: 1 });
-  assert.equal(plan2.removalCents, 0);
-  assertEquation(plan2);
-});
-
-test("extras not in 5¢ steps are refused", () => {
-  const plan = planCashout({
-    counts: counts({ b5: 40 }),
-    extras: [103],
-  });
-  assert.equal(plan.ok, false);
-  assert.equal(plan.reason, "extras-step");
-  assert.deepEqual(plan.badExtras, [103]);
-  assert.equal(plan.loan, undefined);
-});
-
-test("impossible when nothing on hand makes the gap", () => {
-  const plan = planCashout({
-    counts: counts({ b5: 3 }),
-    extras: [19900],
-  });
-  assert.equal(plan.ok, false);
-  assert.equal(plan.reason, "impossible");
-});
-
-test("alternatives are distinct exact plans", () => {
-  const c = counts({ b5: 30, c25: 3, c10: 1 });
-  const plan = planCashout({ counts: c, extras: [] });
-  assert.ok(plan.alternatives.length >= 1 && plan.alternatives.length <= 2);
-  const primary = JSON.stringify(qtyMap(plan.loan)) + JSON.stringify(qtyMap(plan.removal));
-  for (const alt of plan.alternatives) {
-    const check = plan.countedCents + plan.extrasCents - alt.removalCents + alt.loanCents;
-    assert.equal(check, TARGET_CENTS);
-    const key = JSON.stringify(qtyMap(alt.loan)) + JSON.stringify(qtyMap(alt.removal));
-    assert.notEqual(key, primary);
-    for (const it of alt.loan) {
-      const value = it.id === "b5" ? 500 : DEFAULT_ROLLS[it.id];
-      assert.equal(it.cents, it.qty * value);
-      assert.equal(it.cents % value, 0);
-    }
+test("randomized drops are the smallest loose-first amount that balances", () => {
+  const rng = mulberry32(99);
+  let checked = 0;
+  for (let i = 0; i < 800 && checked < 250; i++) {
+    const counts = loose({
+      b5: Math.floor(rng() * 20),
+      c200: Math.floor(rng() * 16),
+      c100: Math.floor(rng() * 16),
+      c25: Math.floor(rng() * 20),
+      c10: Math.floor(rng() * 20),
+      c5: Math.floor(rng() * 20),
+    });
+    const unopened = sealed({
+      c200: rng() < 0.15 ? 1 : 0,
+      c100: rng() < 0.15 ? 1 : 0,
+      c25: rng() < 0.15 ? 1 : 0,
+      c10: rng() < 0.15 ? 1 : 0,
+      c5: rng() < 0.15 ? 1 : 0,
+    });
+    const plan = planCashout({ counts, unopened });
+    if (!plan.ok || plan.status === "exact") continue;
+    assertOptimalDrop(plan);
+    assertInvariant(plan);
+    checked++;
   }
+  assert.ok(checked >= 200, `checked ${checked}`);
 });
 
 function mulberry32(seed) {
@@ -458,228 +581,3 @@ function mulberry32(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-
-function randomCase(rng, rolls) {
-  const c = counts({
-    b5: Math.floor(rng() * 31),
-    c200: Math.floor(rng() * 26),
-    c100: Math.floor(rng() * 26),
-    c25: Math.floor(rng() * 41),
-    c10: Math.floor(rng() * 51),
-    c5: Math.floor(rng() * 41),
-  });
-  const chips = [5000, 2500, 1000, 500, 200];
-  const extras = [];
-  const n = Math.floor(rng() * 4);
-  for (let i = 0; i < n; i++) {
-    if (rng() < 0.15) extras.push(5 * (1 + Math.floor(rng() * 400)));
-    else extras.push(chips[Math.floor(rng() * chips.length)]);
-  }
-  if (rng() < 0.02) extras.push(1 + Math.floor(rng() * 4));
-  return { counts: c, extras, rolls };
-}
-
-function verifyProperties(plan, input, loanable) {
-  const C = sumCounts(input.counts);
-  const E = input.extras.reduce((s, n) => s + n, 0);
-  if (input.extras.some((n) => n % 5 !== 0)) {
-    assert.equal(plan.ok, false);
-    assert.equal(plan.reason, "extras-step");
-    return;
-  }
-  const S = TARGET_CENTS - C - E;
-  if (!plan.ok) {
-    if (S > 0) {
-      const can = canRemoveUpTo(C, input.counts);
-      for (const r of can) {
-        const loan = S + r;
-        assert.ok(loan > TARGET_CENTS || !loanable[loan], "claimed impossible but a removal exists");
-      }
-    } else if (S < 0) {
-      const need = -S;
-      if (need <= C) {
-        const can = canRemoveUpTo(need, input.counts);
-        assert.equal(can.has(need), false);
-      }
-    } else {
-      assert.fail("exact total should be ok");
-    }
-    return;
-  }
-  assert.equal(plan.countedCents, C);
-  assert.equal(plan.extrasCents, E);
-  assertEquation(plan);
-  assertWithinCounts(plan, input.counts);
-  for (const it of plan.loan) {
-    assert.ok(["b5", "c200", "c100", "c25", "c10", "c5"].includes(it.id));
-    assert.equal(Number.isInteger(it.qty) && it.qty > 0, true);
-    const unit = it.id === "b5" ? 500 : input.rolls[it.id];
-    assert.ok(unit > 0);
-    assert.equal(it.cents, it.qty * unit);
-  }
-  const lowOn = input.low && DENOMS.some((d) => input.low[d.id]);
-  if (S === 0) {
-    assert.equal(plan.removalCents, 0);
-    assert.equal(plan.loanCents, 0);
-  } else if (S < 0) {
-    assert.equal(plan.removalCents, -S);
-    assert.equal(plan.loanCents, 0);
-    assert.equal(plan.status, "over");
-  } else {
-    assert.equal(plan.status, "short");
-    assert.equal(plan.loanCents, S + plan.removalCents);
-    if (!lowOn) {
-      const can = canRemoveUpTo(plan.removalCents, input.counts);
-      for (const r of can) {
-        if (r >= plan.removalCents) continue;
-        const loan = S + r;
-        assert.ok(loan > TARGET_CENTS || !loanable[loan], "removal is not minimal, smaller " + r);
-      }
-    } else {
-      assert.equal(plan.lowPriority, true);
-      const greedy = greedyOffice(S, input.low, input.rolls);
-      let lowCents = 0;
-      let fiveCents = 0;
-      for (const it of plan.loan) {
-        if (it.id === "b5") fiveCents += it.cents;
-        else if (input.low[it.id]) lowCents += it.cents;
-      }
-      assert.ok(lowCents >= greedy.lowCents, `low rolls ${lowCents} < ${greedy.lowCents}`);
-      assert.ok(fiveCents >= greedy.fiveCents, `fives ${fiveCents} < ${greedy.fiveCents}`);
-    }
-  }
-  if (plan.ok && lowOn && plan.removalCents > 0 && plan.removal.some((it) => input.low[it.id])) {
-    const blocked = { ...input.counts };
-    for (const d of DENOMS) if (input.low[d.id]) blocked[d.id] = 0;
-    const can = canRemoveUpTo(plan.removalCents, blocked);
-    assert.equal(can.has(plan.removalCents), false, "took out a low denomination when another way exists");
-  }
-}
-
-function greedyOffice(shortfall, low, rolls) {
-  let remain = shortfall;
-  let lowCents = 0;
-  const ids = ["c200", "c100", "c25", "c10", "c5"]
-    .filter((id) => low[id])
-    .sort((a, b) => rolls[b] - rolls[a] || CENT[b] - CENT[a]);
-  for (const id of ids) {
-    const qty = Math.floor(remain / rolls[id]);
-    lowCents += qty * rolls[id];
-    remain -= qty * rolls[id];
-  }
-  return { lowCents, fiveCents: Math.floor(remain / 500) * 500 };
-}
-
-test("50k random tills hit $200 with a minimal removal", () => {
-  const rng = mulberry32(0x5a17);
-  const rolls = { ...DEFAULT_ROLLS };
-  const loanable = cacheLoanable(rolls, new Map());
-  const N = 50000;
-  let ok = 0;
-  let refused = 0;
-  let badStep = 0;
-  let lowCases = 0;
-  let multiLow = 0;
-  const t0 = Date.now();
-  for (let i = 0; i < N; i++) {
-    const input = randomCase(rng, rolls);
-    input.rolls = rolls;
-    input.low = {};
-    let marks = 0;
-    for (const d of DENOMS) {
-      input.low[d.id] = rng() < 0.4;
-      if (input.low[d.id]) marks++;
-    }
-    if (marks > 0) lowCases++;
-    if (marks > 1) multiLow++;
-    const plan = planCashout(input, { alternatives: false });
-    if (input.extras.some((n) => n % 5 !== 0)) badStep++;
-    else if (plan.ok) ok++;
-    else refused++;
-    verifyProperties(plan, input, loanable);
-  }
-  const ms = Date.now() - t0;
-  console.log(`STRESS ${N} in ${ms}ms  ok=${ok} impossible=${refused} bad-step=${badStep} low=${lowCases} multi=${multiLow}`);
-  assert.ok(ok > 40000, "expected most random tills to have a plan, got " + ok);
-  assert.ok(multiLow > 10000, "expected many multi-select low-on cases, got " + multiLow);
-});
-
-test("low-on marks fill those rolls first, then $5 bills", () => {
-  const till = counts({ b5: 20, c200: 10, c100: 10, c25: 20, c10: 20, c5: 25 });
-  assert.equal(sumCounts(till), 13825);
-  const low = { b5: false, c200: false, c100: true, c25: false, c10: true, c5: false };
-  const plan = planCashout({ counts: till, extras: [2500], low });
-  assert.equal(plan.ok, true);
-  assert.equal(plan.status, "short");
-  assert.equal(plan.countedCents + plan.extrasCents, 16325);
-  assert.deepEqual(plan.prioritizing, ["$1", "10¢"]);
-  assert.deepEqual(qtyMap(plan.loan), { c100: 1, c10: 2, c5: 1 });
-  assert.deepEqual(qtyMap(plan.removal), { c5: 5 });
-  assert.equal(plan.lowPriority, true);
-  assert.ok(plan.steps.some((step) => step.id === "low"));
-  assert.ok(plan.steps.some((step) => step.id === "trim"));
-  assertEquation(plan);
-
-  const multi = { b5: true, c200: false, c100: true, c25: false, c10: false, c5: true };
-  const several = planCashout({ counts: till, extras: [2500], low: multi });
-  assert.equal(several.ok, true);
-  assert.deepEqual(several.prioritizing, ["$5", "$1", "5¢"]);
-  assert.deepEqual(qtyMap(several.loan), { c100: 1, c5: 6 });
-  assert.deepEqual(qtyMap(several.removal), { c25: 1 });
-  assertEquation(several);
-
-  const billsOnly = counts({ b5: 24 });
-  const paired = planCashout({
-    counts: billsOnly,
-    low: { b5: false, c200: true, c100: true, c25: false, c10: false, c5: false },
-  });
-  assert.equal(paired.ok, true);
-  assert.deepEqual(paired.prioritizing, ["$2", "$1"]);
-  assert.deepEqual(qtyMap(paired.loan), { c200: 1, c100: 1, b5: 1 });
-  assert.deepEqual(qtyMap(paired.removal), {});
-  assert.ok(paired.steps.some((step) => step.id === "fives"));
-  assertEquation(paired);
-});
-
-test("over plans leave low denominations in the till when they can", () => {
-  const canSpareQuarters = counts({ b5: 39, c200: 2, c25: 4, c5: 20 });
-  assert.equal(sumCounts(canSpareQuarters), 20100);
-  const spare = planCashout({
-    counts: canSpareQuarters,
-    low: { b5: false, c200: false, c100: false, c25: false, c10: false, c5: true },
-  });
-  assert.equal(spare.ok, true);
-  assert.equal(spare.status, "over");
-  assert.deepEqual(qtyMap(spare.removal), { c25: 4 });
-  assert.equal(spare.prioritizing.join(", "), "5¢");
-  assertEquation(spare);
-
-  const onlyNickel = counts({ b5: 40, c5: 1 });
-  const forced = planCashout({
-    counts: onlyNickel,
-    low: { b5: false, c200: false, c100: false, c25: false, c10: false, c5: true },
-  });
-  assert.equal(forced.ok, true);
-  assert.deepEqual(qtyMap(forced.removal), { c5: 1 });
-  assertEquation(forced);
-});
-
-test("sample of plans agrees with an independent loan solver", () => {
-  const rng = mulberry32(99);
-  const rolls = { ...DEFAULT_ROLLS };
-  for (let i = 0; i < 40; i++) {
-    const input = randomCase(rng, rolls);
-    input.extras = input.extras.filter((n) => n % 5 === 0);
-    input.rolls = rolls;
-    const plan = planCashout(input, { alternatives: false });
-    if (!plan.ok || plan.status !== "short") continue;
-    const w = keptWeights(input.counts, plan.removal);
-    const brute = bruteBestLoan(plan.loanCents, rolls, w);
-    assert.ok(brute, "brute found nothing");
-    assert.deepEqual(qtyMap(plan.loan), qtyMap(brute), "loan mismatch at " + plan.loanCents);
-    if (plan.removalCents > 0 && plan.removalCents <= 600) {
-      const few = removalPieces(plan.removalCents, input.counts);
-      assert.deepEqual(qtyMap(plan.removal), few.qty);
-    }
-  }
-});
