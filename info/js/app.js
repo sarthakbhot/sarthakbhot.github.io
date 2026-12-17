@@ -238,14 +238,290 @@
     paint();
   }
 
+  const SPELL = {
+    SDLC: "S D L C", TCP: "T C P", UDP: "U D P", CPU: "C P U", GPU: "G P U", API: "A P I",
+    CSV: "C S V", HTML: "H T M L", CSS: "C S S", SQL: "S Q L", RGBA: "R G B A", IDE: "I D E",
+    OOP: "O O P", USB: "U S B", OS: "operating system", AI: "A I", PR: "pull request", CAD: "Canadian dollars"
+  };
+  const player = new Audio();
+  player.preload = "none";
+  let voiceRate = 1;
+  try {
+    const saved = Number(localStorage.getItem("info15514-voice-rate"));
+    if (saved === 1 || saved === 1.25 || saved === 1.5) voiceRate = saved;
+  } catch (e) {}
+  player.playbackRate = voiceRate;
+
+  function cleanSpeech(text) {
+    let s = String(text || "");
+    s = s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, "").replace(/[\u2014\u2013]/g, ", ");
+    s = s.replace(/\u2026/g, ", ").replace(/\u2212/g, "-");
+    s = s.replace(/<=/g, " at most ").replace(/>=/g, " at least ");
+    s = s.replace(/→/g, ", then ").replace(/->/g, ", then ");
+    s = s.replace(/&/g, " and ").replace(/true\/false/g, "true or false").replace(/and\/or/g, "and or");
+    s = s.replace(/\bCAD\s+(\d+(?:\.\d+)?)/g, "$1 Canadian dollars");
+    s = s.replace(/\b([A-Za-z]):\\+/g, "$1 drive ");
+    s = s.replace(/\\/g, " ").replace(/%/g, " percent").replace(/~/g, " the home shortcut ");
+    s = s.replace(/#/g, " number ").replace(/`/g, "").replace(/\//g, " slash ");
+    s = s.replace(/(^|[^\w.])-(\d+(?:\.\d+)?)/g, "$1negative $2");
+    s = s.replace(/--([A-Za-z0-9-]+)/g, "dash dash $1");
+    s = s.replace(/(^|[^\w])-([A-Za-z])\b/g, "$1dash $2");
+    s = s.replace(/\s*=\s*/g, " equals ").replace(/\s*\+\s*/g, " plus ");
+    s = s.replace(/\(\)/g, "").replace(/([a-z])([A-Z])/g, "$1 $2");
+    s = s.replace(/\b(SDLC|TCP|UDP|CPU|GPU|API|CSV|HTML|CSS|SQL|RGBA|IDE|OOP|USB|OS|AI|PR|CAD)\b/g, function (word) {
+      return SPELL[word] || word;
+    });
+    return s.replace(/\s+/g, " ").trim();
+  }
+
+  function spokenAnswer(q) {
+    if (q.type === "mcq") return cleanSpeech(q.answer || "");
+    if (q.type === "order") {
+      const items = q.correct || q.items || [];
+      const leads = ["First", "Next", "Then", "Finally"];
+      return items.map(function (item, i) {
+        return (leads[i] || "Then") + ", " + cleanSpeech(item);
+      }).join(". ");
+    }
+    if (q.type === "match") {
+      if (q.pairs) return q.pairs.map(function (pair) { return cleanSpeech(pair[0]) + " goes with " + cleanSpeech(pair[1]); }).join(". ");
+      const correct = q.correct || {};
+      return Object.keys(correct).map(function (key) { return cleanSpeech(key) + " goes with " + cleanSpeech(correct[key]); }).join(". ");
+    }
+    return "";
+  }
+
+  function finishSentence(s) {
+    if (!s) return "";
+    return /[.!?]$/.test(s) ? s : s + ".";
+  }
+
+  function tutorScript(q) {
+    const parts = [];
+    const answer = spokenAnswer(q);
+    const why = cleanSpeech(q.why || "");
+    const rule = cleanSpeech(q.rule || "");
+    const example = cleanSpeech(q.example || "");
+    if (answer) parts.push("The right answer is " + answer + ".");
+    if (why) parts.push(finishSentence(why));
+    if (rule) parts.push("The rule is " + finishSentence(rule));
+    if (example) {
+      parts.push(example.toLowerCase().indexOf("for example") === 0 ? finishSentence(example) : finishSentence("For example, " + example));
+    }
+    return parts.join(" ");
+  }
+
+  function walkScript(name, steps) {
+    let body = steps.map(cleanSpeech).join(" ");
+    body = finishSentence(body);
+    return "Let me walk through " + cleanSpeech(name) + ". " + body;
+  }
+
+  let voiceKind = "";
+  let voiceToken = 0;
+  let speechOn = false;
+  let speechPaused = false;
+  let scrubbing = false;
+  let voiceAnchor = "";
+
+  function voiceControls(audioId, text) {
+    const speeds = [1, 1.25, 1.5].map(function (rate) {
+      return '<button type="button" class="tiny speed' + (rate === voiceRate ? " on" : "") + '" data-action="rate" data-rate="' + rate + '">' + rate + "x</button>";
+    }).join("");
+    return '<div class="voice no-print" data-voice="' + esc(audioId) + '">' +
+      '<button class="btn" type="button" data-action="speak" data-audio="' + esc(audioId) + '" data-text="' + esc(text) + '">Hear the explanation</button>' +
+      '<button class="btn voice-toggle" type="button" data-action="voice-pause" data-audio="' + esc(audioId) + '" disabled>Pause</button>' +
+      '<button class="btn ghost voice-stop" type="button" data-action="voice-stop" data-audio="' + esc(audioId) + '" disabled>Stop</button>' +
+      '<span class="speeds">' + speeds + "</span>" +
+      '<input class="scrub" type="range" min="0" max="1000" value="0" step="1" data-action="scrub" data-audio="' + esc(audioId) + '" aria-label="Move through this explanation" disabled>' +
+      "</div>";
+  }
+
+  function clipState(id) {
+    if (!id || player.dataset.id !== id || !voiceKind) return "idle";
+    if (voiceKind === "mp3") {
+      if (!player.paused && !player.ended) return "play";
+      if (player.currentTime > 0 && player.currentTime < (player.duration || Infinity)) return "pause";
+      return "idle";
+    }
+    if (voiceKind === "speech" && speechOn) return speechPaused ? "pause" : "play";
+    return "idle";
+  }
+
+  function syncVoiceButtons() {
+    document.querySelectorAll(".voice").forEach(function (box) {
+      const id = box.getAttribute("data-voice");
+      const state = clipState(id);
+      const toggle = box.querySelector("[data-action='voice-pause']");
+      const stop = box.querySelector("[data-action='voice-stop']");
+      const bar = box.querySelector(".scrub");
+      if (toggle) {
+        toggle.disabled = state === "idle";
+        toggle.textContent = state === "pause" ? "Resume" : "Pause";
+        toggle.classList.toggle("on", state !== "idle");
+        toggle.setAttribute("aria-pressed", state === "play" ? "true" : "false");
+      }
+      if (stop) stop.disabled = state === "idle";
+      if (bar) bar.disabled = !(state !== "idle" && voiceKind === "mp3" && player.dataset.id === id);
+    });
+    document.querySelectorAll("[data-action='rate']").forEach(function (btn) {
+      btn.classList.toggle("on", Number(btn.getAttribute("data-rate")) === voiceRate);
+    });
+  }
+
+  function stopVoice() {
+    voiceToken += 1;
+    voiceKind = "";
+    speechOn = false;
+    speechPaused = false;
+    scrubbing = false;
+    try { player.pause(); } catch (e) {}
+    try { player.currentTime = 0; } catch (e2) {}
+    player.removeAttribute("src");
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    document.querySelectorAll(".scrub").forEach(function (bar) { bar.value = "0"; bar.disabled = true; });
+    syncVoiceButtons();
+  }
+
+  function togglePause() {
+    const state = clipState(player.dataset.id);
+    if (state === "play") {
+      if (voiceKind === "mp3") {
+        player.pause();
+        syncVoiceButtons();
+      }
+      else if (window.speechSynthesis) {
+        window.speechSynthesis.pause();
+        speechPaused = true;
+        syncVoiceButtons();
+      }
+      return;
+    }
+    if (state === "pause") {
+      if (voiceKind === "mp3") {
+        player.playbackRate = voiceRate;
+        player.play().catch(function () {});
+      } else if (window.speechSynthesis) {
+        window.speechSynthesis.resume();
+        speechPaused = false;
+        syncVoiceButtons();
+      }
+    }
+  }
+
+  function naturalVoice() {
+    const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+    const en = voices.filter(function (v) { return /en(-|_)US/i.test(v.lang) || /^en/i.test(v.lang); });
+    const prefs = [/Natural/i, /Neural/i, /Google US English/i, /Samantha/i, /Ava/i, /Andrew/i];
+    let voice = null;
+    prefs.some(function (re) {
+      voice = en.filter(function (v) { return re.test(v.name); })[0];
+      return !!voice;
+    });
+    return voice || en[0] || null;
+  }
+
+  function startSpeech(id, text, token) {
+    if (!window.speechSynthesis || !text) {
+      if (token === voiceToken) { voiceKind = ""; syncVoiceButtons(); }
+      return;
+    }
+    try { player.pause(); player.removeAttribute("src"); } catch (e) {}
+    window.speechSynthesis.cancel();
+    voiceKind = "speech";
+    speechOn = true;
+    speechPaused = false;
+    player.dataset.id = id;
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "en-US";
+    utter.rate = Math.min(1.5, voiceRate);
+    try {
+      const picked = naturalVoice();
+      if (picked) utter.voice = picked;
+    } catch (e) {}
+    utter.onboundary = function (ev) {
+      if (token !== voiceToken || scrubbing || !text.length) return;
+      const bar = document.querySelector('.scrub[data-audio="' + id + '"]');
+      if (bar) bar.value = String(Math.round(Math.min(1, (ev.charIndex || 0) / text.length) * 1000));
+    };
+    const done = function () {
+      if (token !== voiceToken) return;
+      speechOn = false;
+      speechPaused = false;
+      voiceKind = "";
+      syncVoiceButtons();
+    };
+    utter.onend = done;
+    utter.onerror = done;
+    try {
+      window.speechSynthesis.speak(utter);
+    } catch (e) {
+      done();
+      return;
+    }
+    syncVoiceButtons();
+  }
+
+  function playVoice(id, text) {
+    stopVoice();
+    const token = voiceToken;
+    voiceKind = "mp3";
+    player.dataset.id = id;
+    player.dataset.fallback = text || "";
+    player.src = "audio/" + encodeURIComponent(id) + ".mp3";
+    player.playbackRate = voiceRate;
+    let settled = false;
+    const fail = function () {
+      if (settled || token !== voiceToken) return;
+      settled = true;
+      player.removeEventListener("error", fail);
+      startSpeech(id, text, token);
+    };
+    const ready = function () {
+      if (settled || token !== voiceToken) return;
+      settled = true;
+      player.removeEventListener("error", fail);
+      player.removeEventListener("loadeddata", ready);
+      syncVoiceButtons();
+    };
+    player.addEventListener("error", fail);
+    player.addEventListener("loadeddata", ready);
+    player.play().catch(fail);
+  }
+
+  function releaseIfQuestionChanged() {
+    const r = route();
+    if (r.name !== "run" || !live || live.done || !current()) {
+      if (voiceKind && r.name !== "scenarios") stopVoice();
+      if (r.name !== "run") voiceAnchor = "";
+      return;
+    }
+    const id = current().id;
+    if (voiceAnchor && id !== voiceAnchor && voiceKind) stopVoice();
+    voiceAnchor = id;
+  }
+
+  player.addEventListener("play", syncVoiceButtons);
+  player.addEventListener("pause", syncVoiceButtons);
+  player.addEventListener("timeupdate", function () {
+    if (scrubbing || voiceKind !== "mp3" || !player.duration) return;
+    const bar = document.querySelector('.scrub[data-audio="' + player.dataset.id + '"]');
+    if (bar) bar.value = String(Math.round(player.currentTime / player.duration * 1000));
+  });
+  player.addEventListener("ended", function () {
+    voiceKind = "";
+    try { player.currentTime = 0; } catch (e) {}
+    syncVoiceButtons();
+  });
+
   function explain(q, result) {
     let html = '<div class="explain"><div class="rule"><b>Deciding rule. </b>' + esc(q.rule) + "</div>";
     html += "<p>" + esc(q.why) + "</p>";
     if (q.example) html += "<p><b>Worked example. </b>" + esc(q.example) + "</p>";
     html += '<p class="source">' + esc(q.source) + "</p>";
     if (q.diagram && window.INFODiagrams.has(q.diagram)) html += window.INFODiagrams.render(q.diagram);
-    const spoken = "The deciding rule. " + q.rule + " " + q.why + (q.example ? " For example. " + q.example : "");
-    html += '<div class="btn-row no-print"><button class="btn ghost" type="button" data-action="speak" data-text="' + esc(spoken) + '">Hear the explanation</button></div>';
+    const spoken = tutorScript(q);
+    html += voiceControls(q.baseId || q.id, spoken);
     if (result) html += "<p class=\"note\">This item: " + marks(result.earned) + " / " + marks(result.max) + ".</p>";
     html += "</div>";
     return html;
@@ -813,7 +1089,9 @@
     page.scenes.forEach(function (scene) {
       html += '<section class="card"><h2>' + esc(scene.name) + "</h2><ol>";
       scene.steps.forEach(function (step) { html += "<li>" + esc(step) + "</li>"; });
-      html += '</ol><p class="source">' + esc(scene.source) + "</p></section>";
+      html += '</ol><p class="source">' + esc(scene.source) + "</p>";
+      html += voiceControls("walk-" + id + "-" + page.scenes.indexOf(scene), walkScript(scene.name, scene.steps));
+      html += "</section>";
     });
     html += '<section class="card"><h2>Where each idea shows up</h2><table><tr><th>Idea</th><th>In this scenario</th></tr>';
     page.rows.forEach(function (row) {
@@ -833,6 +1111,7 @@
   }
 
   function paint() {
+    releaseIfQuestionChanged();
     window.clearInterval(timerId);
     document.body.classList.remove("sheet-mode");
     const r = route();
@@ -869,6 +1148,7 @@
     else if (r.name === "scenarios") html = r.arg ? scenarioWeek(r.arg) : scenarioHome();
     else html = home();
     main.innerHTML = html;
+    syncVoiceButtons();
     const titles = { home: "INFO Test 2 Prep", quiz: "Quiz · INFO Test 2 Prep", mock: "Mock · INFO Test 2 Prep", scenarios: "Scenarios · INFO Test 2 Prep", progress: "Progress · INFO Test 2 Prep", study: "Study · INFO Test 2 Prep", run: (live && live.title ? live.title + " · " : "") + "INFO Test 2 Prep" };
     document.title = titles[r.name] || "INFO Test 2 Prep";
     if (r.name === "home" || (r.name === "run" && live && live.deadline && !live.done)) {
@@ -920,17 +1200,38 @@
     if (!btn) return;
     const action = btn.getAttribute("data-action");
     if (action === "speak") {
-      speak(btn.getAttribute("data-text"));
+      playVoice(btn.getAttribute("data-audio"), btn.getAttribute("data-text"));
+      return;
+    }
+    if (action === "rate") {
+      voiceRate = Number(btn.getAttribute("data-rate")) || 1;
+      player.playbackRate = voiceRate;
+      try { localStorage.setItem("info15514-voice-rate", String(voiceRate)); } catch (e) {}
+      syncVoiceButtons();
+      return;
+    }
+    if (action === "voice-pause") {
+      if (btn.getAttribute("data-audio") === player.dataset.id) togglePause();
+      return;
+    }
+    if (action === "voice-stop") {
+      if (btn.getAttribute("data-audio") === player.dataset.id) stopVoice();
       return;
     }
     if (action === "why") {
       const box = document.getElementById("why");
-      if (box) box.hidden = !box.hidden;
+      if (box) {
+        if (!box.hidden) stopVoice();
+        box.hidden = !box.hidden;
+      }
       return;
     }
     if (action === "toggle-why") {
       const box = document.getElementById("why-" + btn.getAttribute("data-id"));
-      if (box) box.hidden = !box.hidden;
+      if (box) {
+        if (!box.hidden) stopVoice();
+        box.hidden = !box.hidden;
+      }
       return;
     }
     if (action === "choose") {
@@ -1073,6 +1374,16 @@
     }
   });
 
+  document.body.addEventListener("input", function (e) {
+    const t = e.target;
+    if (!t || t.getAttribute("data-action") !== "scrub") return;
+    if (voiceKind !== "mp3" || !player.duration || !isFinite(player.duration)) return;
+    if (t.getAttribute("data-audio") !== player.dataset.id) return;
+    scrubbing = true;
+    player.currentTime = (Number(t.value) / 1000) * player.duration;
+  });
+  document.body.addEventListener("pointerup", function () { scrubbing = false; });
+
   document.body.addEventListener("change", function (e) {
     const t = e.target;
     if (t.getAttribute("data-action") === "plan") {
@@ -1138,6 +1449,12 @@
   });
 
   document.addEventListener("keydown", function (e) {
+    if ((e.key === " " || e.code === "Space") && clipState(player.dataset.id) !== "idle") {
+      if (e.target.closest("input, textarea, select")) return;
+      e.preventDefault();
+      togglePause();
+      return;
+    }
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.closest("input, select, textarea")) return;
     const r = route();
@@ -1161,6 +1478,7 @@
         saveLive();
         paint();
       } else if (live.index < live.items.length - 1) {
+        stopVoice();
         live.index += 1;
         saveLive();
         paint();
@@ -1172,18 +1490,6 @@
     }
   });
 
-  function speak(text) {
-    if (!window.speechSynthesis) return;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = "en-US";
-    utter.rate = 0.95;
-    const voices = window.speechSynthesis.getVoices();
-    const voice = voices.filter(function (v) { return /en-US/i.test(v.lang) && /Andrew|Guy|Christopher|Eric|David|Daniel|Alex|Aaron|Fred/i.test(v.name); })[0]
-      || voices.filter(function (v) { return /en-US/i.test(v.lang); })[0];
-    if (voice) utter.voice = voice;
-    window.speechSynthesis.speak(utter);
-  }
   if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = function () { window.speechSynthesis.getVoices(); };
 
   document.getElementById("themeBtn").addEventListener("click", function () {
@@ -1196,7 +1502,7 @@
 
   window.addEventListener("hashchange", function () {
     if (route().name !== "cards") cardQueue = [];
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    stopVoice();
     paint();
   });
   paint();

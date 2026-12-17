@@ -139,7 +139,13 @@ h3 { font-size: 1.15rem; margin: 0 0 6px; }
 }
 .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
 .btn.bad { background: var(--bad); color: white; }
-.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btn-row, .voice { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.voice-toggle { min-height: 52px; min-width: 132px; font-size: 1.05rem; }
+.voice-toggle.on { box-shadow: 0 0 0 3px var(--accent-soft); }
+.voice-stop { min-height: 52px; min-width: 88px; }
+.speeds { display: inline-flex; gap: 4px; }
+.speed.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.scrub { width: min(240px, 100%); height: 28px; accent-color: var(--accent); }
 .q-prompt { font-family: var(--serif); font-size: 1.35rem; margin: 0 0 14px; }
 .opt, .choice {
   width: 100%; text-align: left; border: 1px solid var(--line); background: var(--bg);
