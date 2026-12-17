@@ -1,7 +1,7 @@
 {
   "name": "Cashout",
   "short_name": "Cashout",
-  "description": "Count a till float so it comes out to exactly $200.00.",
+  "description": "Count a Farm Boy till in pieces and land the float on exactly $200.00.",
   "start_url": "/cashout/",
   "scope": "/cashout/",
   "display": "standalone",
