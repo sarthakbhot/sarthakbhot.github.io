@@ -29,6 +29,14 @@ questions = ns["QUESTIONS"]
 new_questions = questions[before_extra:]
 for j, q in enumerate(new_questions, 1):
     q["id"] = f"{q['week']}-{q['type']}-n{j:03d}"
+before_batch2 = len(ns["QUESTIONS"])
+exec((ROOT / "extra2.py").read_text(), ns)
+questions = ns["QUESTIONS"]
+batch2 = questions[before_batch2:]
+for j, q in enumerate(batch2, 1):
+    q["id"] = f"{q['week']}-{q['type']}-b{j:03d}"
+if len(batch2) < 200:
+    raise SystemExit("Need at least 200 questions in extra2, have " + str(len(batch2)))
 
 MEDIUM_BITS = (
     "mkdir -p", "tilde", "ps and top", "WinGet", "apk or dnf",
