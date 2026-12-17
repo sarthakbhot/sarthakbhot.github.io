@@ -17397,6 +17397,2837 @@
     "priority": "high",
     "id": "w13-mcq-b208",
     "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w8",
+    "topic": "os-services",
+    "type": "mcq",
+    "prompt": "The editor asks for notes.txt. The path names a real file, and the reply is permission denied. Which step of his file-read story failed?",
+    "options": [
+      "The access check, after the path was interpreted",
+      "The driver, which already returned the bytes",
+      "The scheduler, which refused a runnable thread",
+      "apt update, which had not refreshed"
+    ],
+    "answer": "The access check, after the path was interpreted",
+    "rule": "A correct path does not grant access. Permission denied is the access check.",
+    "why": "A missing file and a disconnected device are different failures, and both also stop the request before data returns.",
+    "source": "Prof study notes, W8 p.2",
+    "example": "Retyping the same path does not change the permission decision.",
+    "diagram": "file-read",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w8-mcq-s001",
+    "subtopic": "os-services"
+  },
+  {
+    "week": "w8",
+    "topic": "os-services",
+    "type": "mcq",
+    "prompt": "The editor asks for notes.txt, the path is interpreted, and there is no such file. What should the editor receive?",
+    "options": [
+      "An error, with no file contents",
+      "The bytes, because the path was interpreted",
+      "A new empty file created by the driver",
+      "The music player's open handles"
+    ],
+    "answer": "An error, with no file contents",
+    "rule": "A missing file fails before data can return.",
+    "why": "The driver is not asked to retrieve bytes that are not there.",
+    "source": "Prof study notes, W8 p.2",
+    "example": "Permission denied and a disconnected device are the other two failures in that paragraph.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w8-mcq-s002",
+    "subtopic": "os-services"
+  },
+  {
+    "week": "w8",
+    "topic": "os-services",
+    "type": "mcq",
+    "prompt": "Permission for notes.txt has already passed, and the disk is then unplugged. Which failure is that in the notes?",
+    "options": [
+      "A disconnected device",
+      "A missing path",
+      "A waiting process",
+      "A second copy of the editor"
+    ],
+    "answer": "A disconnected device",
+    "rule": "The notes list a missing file, denied access, and a disconnected device as different failures.",
+    "why": "The request has to succeed at the relevant check before data returns.",
+    "source": "Prof study notes, W8 p.2",
+    "example": "The driver is how the operating system reaches the device. It cannot return bytes from a device that is gone.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w8-mcq-s003",
+    "subtopic": "os-services"
+  },
+  {
+    "week": "w8",
+    "topic": "processes",
+    "type": "mcq",
+    "prompt": "A music player is runnable. The editor is waiting for the next keypress. There is one CPU core. Who can receive the next turn?",
+    "options": [
+      "The music player, because the scheduler chooses a runnable thread",
+      "The editor, because waiting threads are served first",
+      "Both at the same instant, because one core can do that",
+      "Neither, until apt install finishes"
+    ],
+    "answer": "The music player, because the scheduler chooses a runnable thread",
+    "rule": "Waiting work need not occupy the CPU. The scheduler gives time to runnable work.",
+    "why": "On one core those turns are short. They are not simultaneous.",
+    "source": "Prof study notes, W8 p.2",
+    "example": "Starting the editor twice would be a different fact: two processes.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w8-mcq-s004",
+    "subtopic": "processes"
+  },
+  {
+    "week": "w8",
+    "topic": "processes",
+    "type": "mcq",
+    "prompt": "The same editor and music player are both runnable, and the machine has two cores. What can happen that cannot happen on one core?",
+    "options": [
+      "Their threads can run at the same time",
+      "The waiting state disappears",
+      "The two programs become one process",
+      "The file permission is skipped"
+    ],
+    "answer": "Their threads can run at the same time",
+    "rule": "Multiple cores can run threads at the same time. One core gives short turns.",
+    "why": "The scheduler still chooses among runnable work.",
+    "source": "Prof study notes, W8 p.2",
+    "example": "An editor waiting for a key still need not occupy a core.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w8-mcq-s005",
+    "subtopic": "processes"
+  },
+  {
+    "week": "w8",
+    "topic": "processes",
+    "type": "mcq",
+    "prompt": "The student launches the editor, then launches it again while the first one is still open. In the notes, what exists now?",
+    "options": [
+      "Two processes from one program",
+      "One process with two address spaces",
+      "A program that is no longer stored",
+      "A driver for each window"
+    ],
+    "answer": "Two processes from one program",
+    "rule": "A program is the stored instructions. Each launch can be its own process.",
+    "why": "Each process has its own id, address space, and open handles.",
+    "source": "Prof study notes, W8 p.2",
+    "example": "Closing both would leave the program installed.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w8-mcq-s006",
+    "subtopic": "processes"
+  },
+  {
+    "week": "w8",
+    "topic": "os-services",
+    "type": "mcq",
+    "prompt": "Word has prepared a page and the student presses Print. In the Nov 4 picture, who sends the job to the printer?",
+    "options": [
+      "The operating system, using the printer driver",
+      "Word, directly to the printer hardware",
+      "The scheduler, because printing is a time slice",
+      "The editor that is waiting for a key"
+    ],
+    "answer": "The operating system, using the printer driver",
+    "rule": "The application prepares the work. The operating system assigns the hardware.",
+    "why": "The printer is hardware. The driver is software the operating system uses.",
+    "source": "Lecture Nov 4",
+    "example": "He called the operating system the government of the computer for this reason.",
+    "diagram": "os-layers",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w8-mcq-s007",
+    "subtopic": "os-services"
+  },
+  {
+    "week": "w8",
+    "topic": "paths",
+    "type": "mcq",
+    "prompt": "The student runs cp of notes.txt into the backup folder and the terminal prints nothing. What do the notes say that silence means?",
+    "options": [
+      "Nothing by itself. Check the copy with ls and cat",
+      "The copy failed",
+      "The source was deleted",
+      "The shell is root"
+    ],
+    "answer": "Nothing by itself. Check the copy with ls and cat",
+    "rule": "No success message from cp does not by itself indicate failure.",
+    "why": "ls checks the location. cat checks the text.",
+    "source": "Prof study notes, W8 p.3",
+    "example": "The source is still in place after a successful cp.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w8-mcq-s008",
+    "subtopic": "paths"
+  },
+  {
+    "week": "w8",
+    "topic": "paths",
+    "type": "mcq",
+    "prompt": "The practice file already contains one line. The student runs printf of a new line through > into that same notes.txt. The next cat shows:",
+    "options": [
+      "Only the new line, because > overwrote the file",
+      "Both lines, because > always appends",
+      "The old line, because > refuses to replace a file",
+      "Nothing, because cat copies rather than displays"
+    ],
+    "answer": "Only the new line, because > overwrote the file",
+    "rule": "The greater-than redirection creates the file or overwrites it.",
+    "why": "cat is how you see the text that is there now.",
+    "source": "Prof study notes, W8 p.3",
+    "example": "cp is a different command. It leaves the source in place.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w8-mcq-s009",
+    "subtopic": "paths"
+  },
+  {
+    "week": "w8",
+    "topic": "packages",
+    "type": "mcq",
+    "prompt": "The shell prints 0 for id -u. The student then types sudo apt install tree, and sudo is not a command. What went wrong in the install story?",
+    "options": [
+      "The shell is already root, so sudo should have been left off",
+      "apt install was the wrong step after apt update",
+      "tree --version had to come before apt update",
+      "The editor was waiting, so apt cannot run"
+    ],
+    "answer": "The shell is already root, so sudo should have been left off",
+    "rule": "id -u printing 0 means the shell is already root. sudo can be omitted.",
+    "why": "The install order is still update, show, install, then tree --version.",
+    "source": "Prof study notes, W8 p.3",
+    "example": "apt update still only refreshes metadata.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w8-mcq-s010",
+    "subtopic": "packages"
+  },
+  {
+    "week": "w8",
+    "topic": "packages",
+    "type": "mcq",
+    "prompt": "The student has run sudo apt update and nothing else. The next thing they want is tree on the machine. Which command in the notes actually installs it?",
+    "options": [
+      "sudo apt install tree",
+      "sudo apt update, run a second time",
+      "apt show tree",
+      "tree --version"
+    ],
+    "answer": "sudo apt install tree",
+    "rule": "apt update refreshes metadata. apt install installs the named package.",
+    "why": "apt show only displays package information. tree --version is the check after the install.",
+    "source": "Prof study notes, W8 p.3",
+    "example": "If id -u is 0, drop sudo and keep that same order.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w8-mcq-s011",
+    "subtopic": "packages"
+  },
+  {
+    "week": "w8",
+    "topic": "os-services",
+    "type": "order",
+    "prompt": "The editor opens notes.txt and the read succeeds. Put his four steps in order.",
+    "items": [
+      "The editor asks the operating system to open the file",
+      "The operating system interprets the path and checks read permission",
+      "The filesystem and the device driver retrieve the stored data",
+      "The operating system returns the contents to the editor"
+    ],
+    "rule": "The application asks. The operating system checks. The driver retrieves. The contents come back last.",
+    "why": "Any failed check stops the story before the contents return.",
+    "source": "Prof study notes, W8 p.2",
+    "example": "Word's print uses the same split: the application prepares, the operating system reaches the device.",
+    "diagram": "file-read",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w8-order-s012",
+    "subtopic": "os-services"
+  },
+  {
+    "week": "w8",
+    "topic": "processes",
+    "type": "order",
+    "prompt": "The editor is waiting for a key and the music player is runnable on one core. Put the scheduling story in order.",
+    "items": [
+      "The editor is waiting, so it need not hold the CPU",
+      "The music player is runnable",
+      "The scheduler gives that runnable thread a short turn",
+      "Both applications can still feel responsive"
+    ],
+    "rule": "Waiting frees the CPU. The scheduler spends the turn on runnable work.",
+    "why": "Two cores would allow simultaneous threads. This story has one core.",
+    "source": "Prof study notes, W8 p.2",
+    "example": "A finished process is not a candidate for the next turn.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w8-order-s013",
+    "subtopic": "processes"
+  },
+  {
+    "week": "w8",
+    "topic": "packages",
+    "type": "order",
+    "prompt": "tree is not on the machine, and id -u is not 0. Put the notes' install in order.",
+    "items": [
+      "sudo apt update",
+      "apt show tree",
+      "sudo apt install tree",
+      "tree --version"
+    ],
+    "rule": "Refresh metadata, inspect, install, then prove the command launches.",
+    "why": "apt update does not install. tree --version does not install.",
+    "source": "Prof study notes, W8 p.3",
+    "example": "If id -u prints 0, omit sudo and keep this order.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w8-order-s014",
+    "subtopic": "packages"
+  },
+  {
+    "week": "w8",
+    "topic": "paths",
+    "type": "order",
+    "prompt": "The student is about to delete the practice notes.txt with rm -i. Put the safe story in order.",
+    "items": [
+      "Print the current directory with pwd",
+      "List the target so the exact name is visible",
+      "Run rm -i and read the question it asks",
+      "Confirm the file is gone, knowing regular rm has no desktop recycle bin"
+    ],
+    "rule": "You name the exact file before a delete that cannot be undone from a recycle bin.",
+    "why": "cp would be the wrong command here. cp leaves the source in place.",
+    "source": "Prof study notes, W8 p.3",
+    "example": "A second cp onto the same destination can overwrite that destination. Inspect first.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w8-order-s015",
+    "subtopic": "paths"
+  },
+  {
+    "week": "w8",
+    "topic": "os-services",
+    "type": "match",
+    "prompt": "The editor is mid-request for notes.txt. Match the symptom to the failed check.",
+    "pairs": [
+      [
+        "The name is correct and the reply is permission denied",
+        "The access check refused this user"
+      ],
+      [
+        "The path is interpreted and no file has that name",
+        "A missing file, before any bytes are read"
+      ],
+      [
+        "Permission passed and the disk is unplugged",
+        "A disconnected device"
+      ],
+      [
+        "The contents appear in the editor",
+        "Every check passed and the driver retrieved the data"
+      ]
+    ],
+    "rule": "Three failures stop the return. One success completes it.",
+    "why": "The scheduler is not one of these four outcomes.",
+    "source": "Prof study notes, W8 p.2",
+    "example": "Retyping a correct path does not fix permission denied.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w8-match-s016",
+    "subtopic": "os-services"
+  },
+  {
+    "week": "w8",
+    "topic": "processes",
+    "type": "match",
+    "prompt": "Match the moment to the word in the editor and music-player story.",
+    "pairs": [
+      [
+        "The editor is installed and not running",
+        "A program"
+      ],
+      [
+        "The editor has been launched once",
+        "A process, with its own address space"
+      ],
+      [
+        "The editor is paused for the next key",
+        "Waiting, so it need not hold the CPU"
+      ],
+      [
+        "The music player is ready for a turn",
+        "Runnable, so the scheduler may choose it"
+      ]
+    ],
+    "rule": "Stored instructions, one running instance, waiting, and runnable are four different states.",
+    "why": "A driver is not a process state.",
+    "source": "Prof study notes, W8 p.2",
+    "example": "Launching the editor a second time usually adds a second process.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w8-match-s017",
+    "subtopic": "processes"
+  },
+  {
+    "week": "w8",
+    "topic": "packages",
+    "type": "match",
+    "prompt": "Match the command in the tree story to what it does.",
+    "pairs": [
+      [
+        "sudo apt update",
+        "Refreshes package metadata and does not install tree"
+      ],
+      [
+        "apt show tree",
+        "Displays information about the package"
+      ],
+      [
+        "sudo apt install tree",
+        "Installs the named package"
+      ],
+      [
+        "tree --version",
+        "Shows that the command launches"
+      ]
+    ],
+    "rule": "Refresh, inspect, install, and verify are four steps.",
+    "why": "cp is not a package command. id -u only tells you whether sudo is required.",
+    "source": "Prof study notes, W8 p.3",
+    "example": "WinGet's refresh on Windows is winget source update, not apt update.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w8-match-s018",
+    "subtopic": "packages"
+  },
+  {
+    "week": "w9",
+    "topic": "domain-objects",
+    "type": "mcq",
+    "prompt": "A student wants the Saturday welcome desk, 10 to 11. Four volunteers are already on a shift whose capacity is 6. What is the human goal, as he separated it from the rule?",
+    "options": [
+      "Reserve a place if the shift has room",
+      "Keep the volunteer count under or equal to capacity",
+      "Choose JavaScript because the page has a button",
+      "Average the sensor readings"
+    ],
+    "answer": "Reserve a place if the shift has room",
+    "rule": "The human goal is the user's aim. The program rule is the check that protects the count.",
+    "why": "availableSpots() on this shift is 2, so the human goal can still be met.",
+    "source": "Lecture Nov 13",
+    "example": "Favourite music is not part of either the goal or the rule.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w9-mcq-s019",
+    "subtopic": "domain-objects"
+  },
+  {
+    "week": "w9",
+    "topic": "domain-objects",
+    "type": "mcq",
+    "prompt": "S24 has capacity 6 and 4 volunteers. Two more students are accepted. A fifth new student then submits. What must the stored count be?",
+    "options": [
+      "6. The extra sign-up is refused",
+      "7, because the click arrived",
+      "4, because later sign-ups are ignored entirely",
+      "2, which is the old number of open places"
+    ],
+    "answer": "6. The extra sign-up is refused",
+    "rule": "Two accepted sign-ups fill a shift that had 2 places. A further sign-up leaves the count at capacity.",
+    "why": "The invariant is volunteer count less than or equal to capacity.",
+    "source": "Prof study notes, W9 p.5",
+    "example": "availableSpots() was 2 before those two sign-ups.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w9-mcq-s020",
+    "subtopic": "domain-objects"
+  },
+  {
+    "week": "w9",
+    "topic": "domain-objects",
+    "type": "mcq",
+    "prompt": "The sign-up form also asks for favourite music. The only rule is whether the shift has room. Abstraction says to:",
+    "options": [
+      "Leave the music out of the Shift model",
+      "Store it as the invariant",
+      "Use it instead of capacity",
+      "Treat the button as the domain object"
+    ],
+    "answer": "Leave the music out of the Shift model",
+    "rule": "Abstraction keeps the details the task uses. Capacity matters. Favourite music does not.",
+    "why": "A screen or a button is a weaker domain object than the Shift whose state enforces the rule.",
+    "source": "Prof study notes, W9 p.5",
+    "example": "The sensor's casing colour is the same kind of unused detail in the CSV task.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w9-mcq-s021",
+    "subtopic": "domain-objects"
+  },
+  {
+    "week": "w9",
+    "topic": "lang-choice",
+    "type": "mcq",
+    "prompt": "The shift page must react when the student clicks Sign up and then change the number of open places. Which fit do the notes give that part?",
+    "options": [
+      "JavaScript",
+      "Python, because a click is a CSV row",
+      "Swift, because the page is in a browser",
+      "C#, because the count is an integer"
+    ],
+    "answer": "JavaScript",
+    "rule": "Browser interaction that responds to events and updates the page is the JavaScript fit.",
+    "why": "HTML would be the structure of that page. CSS would be the presentation.",
+    "source": "Prof study notes, W9 p.4",
+    "example": "A local CSV summary of the same volunteers would be the Python fit instead.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w9-mcq-s022",
+    "subtopic": "lang-choice"
+  },
+  {
+    "week": "w9",
+    "topic": "lang-choice",
+    "type": "mcq",
+    "prompt": "The same club later wants a script on one computer that reads a volunteer CSV and writes a summary. The notes' primary fit is:",
+    "options": [
+      "Python",
+      "JavaScript, because a file is an event",
+      "Swift, because the file is on a phone",
+      "SQL, because the script has a loop"
+    ],
+    "answer": "Python",
+    "rule": "Local CSV processing is the Python example: read the file and repeat the workflow.",
+    "why": "The language still has to be tied to where that part runs. This part is not the browser.",
+    "source": "Prof study notes, W9 p.4",
+    "example": "A native iPhone version of the sign-up would be the Swift fit.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w9-mcq-s023",
+    "subtopic": "lang-choice"
+  },
+  {
+    "week": "w9",
+    "topic": "lang-choice",
+    "type": "mcq",
+    "prompt": "The welcome desk is a Windows desktop kiosk, not a web page. Which primary fit do the notes name?",
+    "options": [
+      "C#, using the .NET desktop ecosystem",
+      "JavaScript, because every kiosk is a browser",
+      "Python, because a kiosk reads CSV files",
+      "Swift, because Windows is an Apple platform"
+    ],
+    "answer": "C#, using the .NET desktop ecosystem",
+    "rule": "The Windows desktop kiosk is the C# example.",
+    "why": "These fits are for the stated part. They are not universal rules.",
+    "source": "Prof study notes, W9 p.4",
+    "example": "The browser version of the same desk would point back to JavaScript.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w9-mcq-s024",
+    "subtopic": "lang-choice"
+  },
+  {
+    "week": "w9",
+    "topic": "paradigms",
+    "type": "mcq",
+    "prompt": "The CSV summary is written as one function after another: open the file, drop bad rows, average, save. Which paradigm is that organization?",
+    "options": [
+      "Procedural",
+      "Declarative",
+      "A class with no methods",
+      "Functional, because the file is unchanged by definition"
+    ],
+    "answer": "Procedural",
+    "rule": "A sequence of operations and reusable functions is the procedural picture.",
+    "why": "A SQL query that only names the wanted rows would be declarative.",
+    "source": "Prof study notes, W9 p.5",
+    "example": "The Shift, with state and availableSpots(), is the object-oriented picture of the same week.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w9-mcq-s025",
+    "subtopic": "paradigms"
+  },
+  {
+    "week": "w9",
+    "topic": "paradigms",
+    "type": "mcq",
+    "prompt": "Someone writes a SQL query that asks for each sensor's monthly average and does not spell out the loop. The notes call that:",
+    "options": [
+      "Declarative",
+      "Procedural, because SQL runs on a CPU",
+      "Object-oriented, because a table is a class",
+      "A quality requirement"
+    ],
+    "answer": "Declarative",
+    "rule": "Declarative code states the wanted result rather than every control step.",
+    "why": "The file-processing functions are the contrasting procedural example.",
+    "source": "Prof study notes, W9 p.5",
+    "example": "One language can still support more than one paradigm. The organization decides.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w9-mcq-s026",
+    "subtopic": "paradigms"
+  },
+  {
+    "week": "w9",
+    "topic": "domain-objects",
+    "type": "mcq",
+    "prompt": "One sensor's rows are 6, blank, −3, and 18. The notes' monthly average uses:",
+    "options": [
+      "6 and 18 only, so the average is 12",
+      "All four numbers, treating blank and −3 as zero, so the average is 6",
+      "18 only",
+      "6, −3, and 18, so the average is 7"
+    ],
+    "answer": "6 and 18 only, so the average is 12",
+    "rule": "Missing and negative readings are rejected. They are not counted as zero.",
+    "why": "Another sensor's rows stay in a separate group.",
+    "source": "Prof study notes, W9 p.5",
+    "example": "The Shift's favourite-music rule is the same idea: drop what the task does not use.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w9-mcq-s027",
+    "subtopic": "domain-objects"
+  },
+  {
+    "week": "w9",
+    "topic": "lang-concepts",
+    "type": "mcq",
+    "prompt": "The student says “let people sign up” and stops. The notes say that request still needs:",
+    "options": [
+      "Design decisions, such as the capacity rule and the data to store",
+      "No further work, because the sentence is already source code",
+      "A printer driver",
+      "The storyboard"
+    ],
+    "answer": "Design decisions, such as the capacity rule and the data to store",
+    "rule": "A natural-language request still needs design decisions.",
+    "why": "The design here includes the rule that checks capacity before adding a volunteer.",
+    "source": "Prof study notes, W9 p.4",
+    "example": "Source code comes after that design, in a language chosen for where the part runs.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w9-mcq-s028",
+    "subtopic": "lang-concepts"
+  },
+  {
+    "week": "w9",
+    "topic": "lang-concepts",
+    "type": "mcq",
+    "prompt": "He said a street-by-street route from Toronto to Guelph was hard to reuse, and “go west” was not. In the sign-up app, which detail is the street-name kind of detail?",
+    "options": [
+      "Favourite music",
+      "Capacity",
+      "The volunteer count",
+      "availableSpots()"
+    ],
+    "answer": "Favourite music",
+    "rule": "Abstraction hides detail the problem does not need, so the useful part can be reused.",
+    "why": "Capacity and the count are the direction: they decide every sign-up.",
+    "source": "Lecture Nov 13",
+    "example": "“Go west” was reusable from more than one starting point. The named streets were not.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w9-mcq-s029",
+    "subtopic": "lang-concepts"
+  },
+  {
+    "week": "w9",
+    "topic": "domain-objects",
+    "type": "order",
+    "prompt": "S24 starts with capacity 6 and 4 volunteers. Put the sign-up story in order.",
+    "items": [
+      "availableSpots() is 2",
+      "Two students are accepted and the shift is full",
+      "Another student submits",
+      "The count stays 6"
+    ],
+    "rule": "Open places are filled first. The invariant then refuses the extra person.",
+    "why": "The human goal was to reserve a place if there was room. There is no longer room.",
+    "source": "Prof study notes, W9 p.5",
+    "example": "Favourite music never enters this sequence.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w9-order-s030",
+    "subtopic": "domain-objects"
+  },
+  {
+    "week": "w9",
+    "topic": "lang-choice",
+    "type": "order",
+    "prompt": "A campus tool needs four parts. Put each part with the fit the notes give it, in this order: page structure, click handling, a local CSV summary, a native iPhone screen.",
+    "items": [
+      "HTML for the page structure",
+      "JavaScript for the click and the update",
+      "Python for the local CSV summary",
+      "Swift for the native iPhone screen"
+    ],
+    "rule": "Each fit follows where that part runs and what it has to do.",
+    "why": "CSS would be the presentation, which this four-step list does not ask for.",
+    "source": "Prof study notes, W9 p.4",
+    "example": "C# would replace Swift if the screen were a Windows desktop kiosk.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w9-order-s031",
+    "subtopic": "lang-choice"
+  },
+  {
+    "week": "w9",
+    "topic": "domain-objects",
+    "type": "order",
+    "prompt": "Put the sensor month in the order the notes describe.",
+    "items": [
+      "Read rows of sensor id, date, and reading",
+      "Reject the blank and the negative reading",
+      "Average the accepted readings for that sensor-month",
+      "Keep a different sensor-month in its own result"
+    ],
+    "rule": "Bad readings leave before the average. Groups are not mixed.",
+    "why": "6 and 18 average to 12. Blank and −3 are not zeros.",
+    "source": "Prof study notes, W9 p.5",
+    "example": "A SQL statement of the same average would be declarative rather than a sequence of functions.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w9-order-s032",
+    "subtopic": "domain-objects"
+  },
+  {
+    "week": "w9",
+    "topic": "paradigms",
+    "type": "order",
+    "prompt": "The club has one sign-up app. Put these four organizations in the order the notes introduce the ideas: the Shift, the file functions, the SQL average, a function that returns a new total without changing the stored count.",
+    "items": [
+      "Object-oriented: Shift holds the count and availableSpots()",
+      "Procedural: a sequence of file functions",
+      "Declarative: a SQL query names the average",
+      "Functional: a function returns a new value and leaves the original count alone"
+    ],
+    "rule": "The paradigm is the organization, not the product name.",
+    "why": "One language can hold more than one of these.",
+    "source": "Prof study notes, W9 p.5",
+    "example": "Functional here means transforming a value and often avoiding a change to the original data.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w9-order-s033",
+    "subtopic": "paradigms"
+  },
+  {
+    "week": "w9",
+    "topic": "domain-objects",
+    "type": "match",
+    "prompt": "Match the sign-up piece to the role in S24.",
+    "pairs": [
+      [
+        "Shift",
+        "The class"
+      ],
+      [
+        "S24 with capacity 6 and 4 volunteers",
+        "One object"
+      ],
+      [
+        "availableSpots() returning 2",
+        "A method using that object's state"
+      ],
+      [
+        "Volunteer count stays at or below 6",
+        "The invariant"
+      ]
+    ],
+    "rule": "Kind, instance, behaviour, and the rule that must stay true are different.",
+    "why": "Favourite music is not a fifth role in this model.",
+    "source": "Prof study notes, W9 p.5",
+    "example": "Two further accepted sign-ups make availableSpots() return 0.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w9-match-s034",
+    "subtopic": "domain-objects"
+  },
+  {
+    "week": "w9",
+    "topic": "lang-choice",
+    "type": "match",
+    "prompt": "Match the part of the campus tool to the primary fit.",
+    "pairs": [
+      [
+        "The button updates the open-place count in the browser",
+        "JavaScript"
+      ],
+      [
+        "A script on one computer reads a CSV and writes a summary",
+        "Python"
+      ],
+      [
+        "A Windows desktop kiosk",
+        "C#"
+      ],
+      [
+        "A native iPhone app",
+        "Swift"
+      ]
+    ],
+    "rule": "The fit follows the platform of that part.",
+    "why": "HTML is the page structure, not one of these four jobs.",
+    "source": "Prof study notes, W9 p.4",
+    "example": "A complete product may still use more than one of these languages.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w9-match-s035",
+    "subtopic": "lang-choice"
+  },
+  {
+    "week": "w9",
+    "topic": "paradigms",
+    "type": "match",
+    "prompt": "Match the sentence from the week's examples to the paradigm.",
+    "pairs": [
+      [
+        "Shift stores the count and exposes availableSpots()",
+        "Object-oriented"
+      ],
+      [
+        "Open the file, drop bad rows, average, save",
+        "Procedural"
+      ],
+      [
+        "A SQL query asks for the monthly average",
+        "Declarative"
+      ],
+      [
+        "A function returns a new total and does not change the stored count",
+        "Functional"
+      ]
+    ],
+    "rule": "Look at how the solution is organized.",
+    "why": "The language name alone does not decide, because one language can support several of these.",
+    "source": "Prof study notes, W9 p.5",
+    "example": "The human goal, reserve a place, is not a paradigm.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w9-match-s036",
+    "subtopic": "paradigms"
+  },
+  {
+    "week": "w10",
+    "topic": "sdlc",
+    "type": "mcq",
+    "prompt": "A student cannot tell which loaner laptops are free before travelling to campus. In his loan-app story, that sentence is:",
+    "options": [
+      "The problem",
+      "The pull request",
+      "The Definition of Done",
+      "The retrospective"
+    ],
+    "answer": "The problem",
+    "rule": "Problem identification names who is stuck and what outcome matters.",
+    "why": "The functional requirement is the later sentence: the student can see which laptops are free.",
+    "source": "Lecture Nov 20",
+    "example": "Staff confirmation can be a later slice. It is not this sentence.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-mcq-s037",
+    "subtopic": "sdlc"
+  },
+  {
+    "week": "w10",
+    "topic": "requirements",
+    "type": "mcq",
+    "prompt": "The loan page must show Unavailable and block the request when stock is zero. Which sentence is the acceptance criterion?",
+    "options": [
+      "Given stock is 0, when the page opens, then the request is blocked",
+      "As a student, I want to see available laptops so I can choose one",
+      "The screens should be accessible",
+      "Merge the branch"
+    ],
+    "answer": "Given stock is 0, when the page opens, then the request is blocked",
+    "rule": "The criterion is the checkable condition. The As-a sentence is the user story.",
+    "why": "Accessible screens are a quality requirement, not this behaviour check.",
+    "source": "Prof study notes, W10 p.6",
+    "example": "A rejection must not pretend the stock changed.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-mcq-s038",
+    "subtopic": "requirements"
+  },
+  {
+    "week": "w10",
+    "topic": "requirements",
+    "type": "mcq",
+    "prompt": "The loan app must keep student data protected, and the student must be able to request an available laptop. Which is the quality requirement?",
+    "options": [
+      "Student data stays protected",
+      "The student can request an available laptop",
+      "As a student, I want a laptop",
+      "The Issue is open"
+    ],
+    "answer": "Student data stays protected",
+    "rule": "A quality requirement constrains how well. A functional requirement is observable behaviour.",
+    "why": "Both still need a check.",
+    "source": "Prof study notes, W10 p.6",
+    "example": "Accessible screens are the other quality example on that slide.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-mcq-s039",
+    "subtopic": "requirements"
+  },
+  {
+    "week": "w10",
+    "topic": "sdlc",
+    "type": "mcq",
+    "prompt": "Two laptop spreadsheets disagree. He and the notes say to do what before designing a new record?",
+    "options": [
+      "Find which existing record is authoritative, and how it is updated",
+      "Open a pull request",
+      "Publish the whole app once",
+      "Skip analysis because Agile has no analysis"
+    ],
+    "answer": "Find which existing record is authoritative, and how it is updated",
+    "rule": "Analysis discovers what already exists. Design chooses a structure after that.",
+    "why": "Both waterfall and Agile still need that design.",
+    "source": "Prof study notes, W10 p.6",
+    "example": "Implementation is the build that follows the design.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-mcq-s040",
+    "subtopic": "sdlc"
+  },
+  {
+    "week": "w10",
+    "topic": "sdlc",
+    "type": "mcq",
+    "prompt": "The team already knows the full loan rules and can wait until every screen is finished. He said that situation is:",
+    "options": [
+      "Waterfall: build the functions, the forms, and the database, then publish once",
+      "Agile: ship the stock page this week because the information is missing",
+      "A pull request",
+      "A retrospective"
+    ],
+    "answer": "Waterfall: build the functions, the forms, and the database, then publish once",
+    "rule": "Waterfall publishes once, when you have the information and you can wait.",
+    "why": "The truck and the sedan were his picture that the two approaches have different uses.",
+    "source": "Lecture Nov 20",
+    "example": "Agile is the other case: you do not yet know enough, so you finish a usable part.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-mcq-s041",
+    "subtopic": "sdlc"
+  },
+  {
+    "week": "w10",
+    "topic": "sdlc",
+    "type": "mcq",
+    "prompt": "The team does not yet know how staff will confirm a loan. He told them to finish “students can see stock” first. That first slice is:",
+    "options": [
+      "An Agile increment",
+      "A waterfall release of the whole app",
+      "The Definition of Done for every later feature",
+      "A commit"
+    ],
+    "answer": "An Agile increment",
+    "rule": "Each iteration finishes a usable part. Seeing stock is the first one he named.",
+    "why": "The request is the next slice. Staff confirmation is the one after that.",
+    "source": "Lecture Nov 20",
+    "example": "Requirements, design, test, and release still happen, on that slice rather than once for everything.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-mcq-s042",
+    "subtopic": "sdlc"
+  },
+  {
+    "week": "w10",
+    "topic": "scrum",
+    "type": "mcq",
+    "prompt": "During the loan sprint the inventory feed goes down. Who helps with that impediment?",
+    "options": [
+      "The Scrum Master",
+      "The Product Owner, by rewriting the form",
+      "The pull-request author, by approving it",
+      "The scheduler"
+    ],
+    "answer": "The Scrum Master",
+    "rule": "The Scrum Master helps Scrum work and addresses impediments.",
+    "why": "A new feature's priority belongs to the Product Owner. How the form is built belongs to the Developers.",
+    "source": "Prof study notes, W10 p.7",
+    "example": "Make the blocker visible. Do not call the feature Done while the check fails.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-mcq-s043",
+    "subtopic": "scrum"
+  },
+  {
+    "week": "w10",
+    "topic": "scrum",
+    "type": "mcq",
+    "prompt": "A student tries the stock page and says the label is confusing. Which event is that feedback for?",
+    "options": [
+      "The Sprint Review",
+      "The Daily Scrum, because a label is a blocker",
+      "The Retrospective, because the label is teamwork",
+      "The merge, because a label is a commit"
+    ],
+    "answer": "The Sprint Review",
+    "rule": "The Review inspects the increment with stakeholders.",
+    "why": "The Retrospective would be the team deciding to ask for review earlier next time.",
+    "source": "Prof study notes, W10 p.7",
+    "example": "The Daily Scrum inspects progress toward the Sprint Goal during the sprint.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-mcq-s044",
+    "subtopic": "scrum"
+  },
+  {
+    "week": "w10",
+    "topic": "github",
+    "type": "mcq",
+    "prompt": "The loan stock page is on a branch. The author opens a pull request and approves it. What rule did that break?",
+    "options": [
+      "The author cannot approve their own pull request",
+      "A branch is not allowed for a new feature",
+      "Opening a pull request already means Done",
+      "GitHub replaces the Product Owner"
+    ],
+    "answer": "The author cannot approve their own pull request",
+    "rule": "The pull request is the review before the merge. The author is not the reviewer of their own change.",
+    "why": "Opening the pull request does not mean the work is approved or Done.",
+    "source": "Software engineering study notes, section 7",
+    "example": "Done still needs the acceptance criteria and the Definition of Done.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-mcq-s045",
+    "subtopic": "github"
+  },
+  {
+    "week": "w10",
+    "topic": "github",
+    "type": "mcq",
+    "prompt": "The stock-page pull request is merged. The Project card does not move. What do the notes say to do?",
+    "options": [
+      "Check the board yourself. A merge does not move every card",
+      "Treat the card as Done because the merge succeeded",
+      "Delete the acceptance criterion",
+      "Reinstall apt"
+    ],
+    "answer": "Check the board yourself. A merge does not move every card",
+    "rule": "Merging combines the change. It does not guarantee that every Project card moves to Done.",
+    "why": "Done is the acceptance criteria plus the Definition of Done.",
+    "source": "Prof study notes, W10 p.7",
+    "example": "He also said GitHub is a tool, not a formal Scrum requirement.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-mcq-s046",
+    "subtopic": "github"
+  },
+  {
+    "week": "w10",
+    "topic": "github",
+    "type": "mcq",
+    "prompt": "Version 2 of the loan app runs for a day and crashes. Version 1 worked. He said the team can:",
+    "options": [
+      "Return to version 1, because the versions were kept, and then fix version 2",
+      "Delete version 1, because version 2 is newer",
+      "Call version 2 Done",
+      "Skip the pull request on the fix"
+    ],
+    "answer": "Return to version 1, because the versions were kept, and then fix version 2",
+    "rule": "He called that versioning. GitHub is the tool he named for keeping the versions.",
+    "why": "A branch is how you try the fix without editing the working version in place.",
+    "source": "Lecture Nov 20",
+    "example": "Going back is not the same as marking the crashed version Done.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-mcq-s047",
+    "subtopic": "github"
+  },
+  {
+    "week": "w10",
+    "topic": "requirements",
+    "type": "mcq",
+    "prompt": "A workshop in the same notes is fully booked. Another student registers. The criterion says the count is unchanged. Why is the unchanged count part of the test?",
+    "options": [
+      "A rejection must not pretend the booking grew",
+      "The count is a colour constraint",
+      "The sentence is a commit message",
+      "The sentence chooses waterfall"
+    ],
+    "answer": "A rejection must not pretend the booking grew",
+    "rule": "The criterion states the observable result, including what must not change.",
+    "why": "The zero-stock laptop page is the same shape.",
+    "source": "Prof study notes, W10 p.6",
+    "example": "The user story would still be the wish to register. This sentence is the check.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-mcq-s048",
+    "subtopic": "requirements"
+  },
+  {
+    "week": "w10",
+    "topic": "scrum",
+    "type": "mcq",
+    "prompt": "The Product Owner wants students to see stock before they can request a laptop. Developers want to build the request form first. Who sets that order?",
+    "options": [
+      "The Product Owner",
+      "The Developers, because they build the increment",
+      "The Scrum Master, because order is an impediment",
+      "Whoever merges the pull request"
+    ],
+    "answer": "The Product Owner",
+    "rule": "The Product Owner orders the Product Backlog to maximize value.",
+    "why": "Developers decide how to build the selected work.",
+    "source": "Prof study notes, W10 p.7",
+    "example": "The Sprint Backlog is the goal, the selected items, and the plan for this sprint only.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-mcq-s049",
+    "subtopic": "scrum"
+  },
+  {
+    "week": "w10",
+    "topic": "sdlc",
+    "type": "mcq",
+    "prompt": "The pilot is in students' hands. A saved laptop shows as free. Which lifecycle activity is the fix?",
+    "options": [
+      "Maintenance, and the correction is retested",
+      "Problem identification, as if the app had never shipped",
+      "A new waterfall of every feature",
+      "Deleting the Definition of Done"
+    ],
+    "answer": "Maintenance, and the correction is retested",
+    "rule": "Maintenance is the care after release, including fixes.",
+    "why": "Record the bug and test the correction. Do not skip the check because the pilot already shipped.",
+    "source": "Software engineering study notes, section 2",
+    "example": "He ended the lifecycle story by asking users what still fails.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-mcq-s050",
+    "subtopic": "sdlc"
+  },
+  {
+    "week": "w10",
+    "topic": "sdlc",
+    "type": "order",
+    "prompt": "The team does not yet know the staff rules. Put his Agile loan story in order.",
+    "items": [
+      "Ship a slice where a student can see which laptops are free",
+      "Next slice: the student can request an available laptop",
+      "Next slice: staff confirm, and errors are clearer",
+      "Use what users say to choose the work after that"
+    ],
+    "rule": "Each slice is usable. Feedback then changes what is next.",
+    "why": "Waterfall would hold the release until the whole set was finished, if the information was already known.",
+    "source": "Lecture Nov 20",
+    "example": "Design, test, and release still happen on each slice.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-order-s051",
+    "subtopic": "sdlc"
+  },
+  {
+    "week": "w10",
+    "topic": "requirements",
+    "type": "order",
+    "prompt": "Put a zero-stock laptop through to Done.",
+    "items": [
+      "Write the behaviour: the student sees availability",
+      "Write Given stock is 0, When the page opens, Then the request is blocked",
+      "Test that criterion",
+      "Call it Done only when that check and the Definition of Done pass"
+    ],
+    "rule": "The criterion is the check. Done uses the check.",
+    "why": "A branch is not the criterion, and an open pull request is not Done.",
+    "source": "Prof study notes, W10 p.6",
+    "example": "Protected student data would be a separate quality check.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-order-s052",
+    "subtopic": "requirements"
+  },
+  {
+    "week": "w10",
+    "topic": "github",
+    "type": "order",
+    "prompt": "Put the stock-page change through GitHub in his order.",
+    "items": [
+      "Keep the current loan feature and do the new work on a branch",
+      "Open a pull request so someone other than the author can review it",
+      "Merge after that review",
+      "Check the board, because the merge may not have moved the card to Done"
+    ],
+    "rule": "The branch isolates the new work. The review comes before the merge. Done is checked after.",
+    "why": "The author cannot approve the pull request.",
+    "source": "Lecture Nov 25",
+    "example": "GitHub remains a tool. It does not replace the Product Owner.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-order-s053",
+    "subtopic": "github"
+  },
+  {
+    "week": "w10",
+    "topic": "scrum",
+    "type": "order",
+    "prompt": "Put one loan sprint's accountabilities in order.",
+    "items": [
+      "The Product Owner puts “students can see stock” ahead of later requests",
+      "Planning selects that work and how to build it",
+      "Developers build the increment",
+      "The Review shows the page to the people who will use it"
+    ],
+    "rule": "Value and order come before the build. The Review looks at the result.",
+    "why": "A down inventory feed during the build is the Scrum Master's impediment.",
+    "source": "Lecture Nov 20",
+    "example": "The Retrospective, after the Review, would look at how the team worked.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-order-s054",
+    "subtopic": "scrum"
+  },
+  {
+    "week": "w10",
+    "topic": "sdlc",
+    "type": "match",
+    "prompt": "Match the loan moment to the activity.",
+    "pairs": [
+      [
+        "Students cannot see free laptops before they travel",
+        "Problem"
+      ],
+      [
+        "The page must show stock and block a request when stock is 0",
+        "Requirement"
+      ],
+      [
+        "The team decides the records only after finding the authoritative spreadsheet",
+        "Design, after analysis"
+      ],
+      [
+        "A wrong “free” label is fixed after the pilot",
+        "Maintenance"
+      ]
+    ],
+    "rule": "The stuck user, the required behaviour, the chosen records, and the later fix are different.",
+    "why": "A pull request is not one of these four activities.",
+    "source": "Prof study notes, W10 p.6",
+    "example": "Testing asks whether the behaviour meets the criterion. Deployment is how a tested version reaches users.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-match-s055",
+    "subtopic": "sdlc"
+  },
+  {
+    "week": "w10",
+    "topic": "scrum",
+    "type": "match",
+    "prompt": "Match the loan decision to the accountability or event.",
+    "pairs": [
+      [
+        "Stock is more important than staff confirmation this sprint",
+        "Product Owner"
+      ],
+      [
+        "The inventory feed is down",
+        "Scrum Master"
+      ],
+      [
+        "How the form is built",
+        "Developers"
+      ],
+      [
+        "A student finds a confusing label on the working page",
+        "Sprint Review"
+      ]
+    ],
+    "rule": "Order, impediment, implementation, and product feedback are different.",
+    "why": "The Retrospective would be a decision about how the team works, such as asking for review earlier.",
+    "source": "Prof study notes, W10 p.7",
+    "example": "The Sprint Backlog holds the goal, the selected items, and the plan.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-match-s056",
+    "subtopic": "scrum"
+  },
+  {
+    "week": "w10",
+    "topic": "github",
+    "type": "match",
+    "prompt": "Match the loan-app GitHub moment to what it means.",
+    "pairs": [
+      [
+        "A branch for the stock page",
+        "The current feature stays while the new work is tried"
+      ],
+      [
+        "The pull request",
+        "Review and tests before a merge"
+      ],
+      [
+        "The author clicks Approve",
+        "Not allowed"
+      ],
+      [
+        "The merge succeeded and the card did not move",
+        "Look at the board. Done is not automatic"
+      ]
+    ],
+    "rule": "Isolation, review, a forbidden self-approval, and the board check are four different facts.",
+    "why": "GitHub is still not a Scrum role.",
+    "source": "Lecture Nov 25",
+    "example": "Version 2 crashing is why he wanted the older version kept.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-match-s057",
+    "subtopic": "github"
+  },
+  {
+    "week": "w10",
+    "topic": "requirements",
+    "type": "match",
+    "prompt": "Match each loan-app sentence to the kind of requirement language it is.",
+    "pairs": [
+      [
+        "As a student, I want to see available laptops so I can choose one",
+        "User story"
+      ],
+      [
+        "Given stock is 0, when the page opens, then the request is blocked",
+        "Acceptance criterion"
+      ],
+      [
+        "A student can request an available laptop",
+        "Functional requirement"
+      ],
+      [
+        "Student data stays protected",
+        "Quality requirement"
+      ]
+    ],
+    "rule": "The story, the check, the behaviour, and the constraint are different sentences.",
+    "why": "The workshop example is the same shape: a full class rejects the next student and the count stays put.",
+    "source": "Prof study notes, W10 p.6",
+    "example": "Done uses the criterion. It is not a fifth kind of requirement.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w10-match-s058",
+    "subtopic": "requirements"
+  },
+  {
+    "week": "w11",
+    "topic": "oop-model",
+    "type": "mcq",
+    "prompt": "Dave opens the charger app, sees C12, and presses submit. He said the requirement is which part of that story?",
+    "options": [
+      "What Dave should observe",
+      "The Python syntax of loanOut()",
+      "The order of the if statements",
+      "The Project column"
+    ],
+    "answer": "What Dave should observe",
+    "rule": "A requirement describes what the user should observe.",
+    "why": "The algorithm is the ordered decision that produces that observation.",
+    "source": "Lecture Nov 27",
+    "example": "Seeing an approval only when C12 is available and charged enough is the observable result.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-mcq-s059",
+    "subtopic": "oop-model"
+  },
+  {
+    "week": "w11",
+    "topic": "oop-model",
+    "type": "mcq",
+    "prompt": "The charger rule is written as steps with no Python syntax: find C12, test Available and the battery, then update. He called that writing:",
+    "options": [
+      "Pseudocode, which does not run",
+      "A passing test",
+      "The requirement, because the user can read it",
+      "A commit"
+    ],
+    "answer": "Pseudocode, which does not run",
+    "rule": "Pseudocode describes the logic without one language's syntax.",
+    "why": "Source code is what implements the plan and what a test can execute.",
+    "source": "Lecture Nov 27",
+    "example": "The algorithm is those ordered decisions. The requirement is what Dave should see.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-mcq-s060",
+    "subtopic": "oop-model"
+  },
+  {
+    "week": "w11",
+    "topic": "trace-rules",
+    "type": "mcq",
+    "prompt": "C12 is Available at 80%. Dave's request is approved. What is stored, and when is it due?",
+    "options": [
+      "A loan exists, C12 is On Loan, and the due time is two hours after the start",
+      "C12 stays Available and no loan is stored",
+      "A loan exists and C12 stays Available",
+      "The battery is set to 50% and no loan is stored"
+    ],
+    "answer": "A loan exists, C12 is On Loan, and the due time is two hours after the start",
+    "rule": "Success creates the loan and marks the charger On Loan together.",
+    "why": "A rejection would have stored neither change.",
+    "source": "OOP study notes, section 3",
+    "example": "The museum success creates a LendingRecord and sets In Use. Do not mix the two results.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-mcq-s061",
+    "subtopic": "trace-rules"
+  },
+  {
+    "week": "w11",
+    "topic": "trace-rules",
+    "type": "mcq",
+    "prompt": "C14 is Available at exactly 50%. Dave submits. What happens?",
+    "options": [
+      "Approve. At least 50% includes 50",
+      "Reject. 50% is below the rule",
+      "Approve, but leave C14 Available",
+      "Reject, because 50% is the museum rule"
+    ],
+    "answer": "Approve. At least 50% includes 50",
+    "rule": "The word at least includes the boundary.",
+    "why": "49% on an available charger is the rejection.",
+    "source": "OOP lecture, slides 14 and 19",
+    "example": "The museum boundary is 60%, not 50%.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-mcq-s062",
+    "subtopic": "trace-rules"
+  },
+  {
+    "week": "w11",
+    "topic": "trace-rules",
+    "type": "mcq",
+    "prompt": "C12 is Available at 49%. Dave submits. What is stored afterward?",
+    "options": [
+      "No loan, and the status stays Available",
+      "A loan, because 49 is close to 50",
+      "No loan, and the status becomes On Loan",
+      "A loan, and the battery is raised to 50"
+    ],
+    "answer": "No loan, and the status stays Available",
+    "rule": "A failed condition changes nothing stored.",
+    "why": "At least 50% does not include 49.",
+    "source": "OOP study notes, section 6",
+    "example": "Write that expected result before you run the test.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-mcq-s063",
+    "subtopic": "trace-rules"
+  },
+  {
+    "week": "w11",
+    "topic": "trace-rules",
+    "type": "mcq",
+    "prompt": "C12 is On Loan at 80%. A second student submits. Which condition fails?",
+    "options": [
+      "Availability. The charge does not override an active loan",
+      "The charge, because 80% is too high",
+      "The past history, which must be deleted",
+      "The price"
+    ],
+    "answer": "Availability. The charge does not override an active loan",
+    "rule": "One charger cannot have two active loans.",
+    "why": "A rejection changes neither the loan records nor the status.",
+    "source": "Prof study notes, W11 p.8",
+    "example": "If no loan is active and the charger is Available at 80%, the charge rule passes.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-mcq-s064",
+    "subtopic": "trace-rules"
+  },
+  {
+    "week": "w11",
+    "topic": "oop-model",
+    "type": "mcq",
+    "prompt": "loanOut() sets C12 to On Loan and never looks at Available or the battery. Which idea failed?",
+    "options": [
+      "Encapsulation",
+      "Abstraction of the sticker",
+      "The Sprint Review",
+      "Texture filtering"
+    ],
+    "answer": "Encapsulation",
+    "rule": "Encapsulation keeps the rule with the state it protects.",
+    "why": "Abstraction is the separate choice to omit the sticker unless a requirement uses it.",
+    "source": "Prof study notes, W11 p.9",
+    "example": "The loan object stores the charger id. It does not replace this check.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-mcq-s065",
+    "subtopic": "oop-model"
+  },
+  {
+    "week": "w11",
+    "topic": "testing",
+    "type": "mcq",
+    "prompt": "isReady() passes for C12 at 80%, but the loan is stored while C12 stays Available. Which further test does the story need?",
+    "options": [
+      "An integration test that the loan and On Loan happen together",
+      "Another call of isReady() only",
+      "A storyboard",
+      "apt install"
+    ],
+    "answer": "An integration test that the loan and On Loan happen together",
+    "rule": "A unit test sees one method. An integration test sees the cooperating parts.",
+    "why": "Success is both changes, or neither.",
+    "source": "Prof study notes, W11 p.9",
+    "example": "Passing the unit test is evidence for that method, not for the paired update.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-mcq-s066",
+    "subtopic": "testing"
+  },
+  {
+    "week": "w11",
+    "topic": "testing",
+    "type": "mcq",
+    "prompt": "The charger test fails. The student edits the expected result so it matches the bug. What has been hidden?",
+    "options": [
+      "The defect",
+      "The class name",
+      "The sprint goal",
+      "The storyboard"
+    ],
+    "answer": "The defect",
+    "rule": "A defect is a mismatch with the requirement. Moving the expected result erases the mismatch.",
+    "why": "Write the expected result before the run.",
+    "source": "Prof study notes, W11 p.9",
+    "example": "After a real repair, repeat the original case. That rerun is the regression test.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-mcq-s067",
+    "subtopic": "testing"
+  },
+  {
+    "week": "w11",
+    "topic": "trace-rules",
+    "type": "mcq",
+    "prompt": "Guide M8 is available at 59%. This is the museum rule, not the charger rule. What happens?",
+    "options": [
+      "Reject. No LendingRecord, and M8 stays available",
+      "Approve, because 59 is close to 60",
+      "Approve, using the charger rule of 50%",
+      "Reject, and set M8 to In Use anyway"
+    ],
+    "answer": "Reject. No LendingRecord, and M8 stays available",
+    "rule": "The museum threshold is at least 60%. A failure changes nothing stored.",
+    "why": "60% on an available guide can approve. 50% is the charger number.",
+    "source": "Prof study notes, W11 p.8",
+    "example": "In Use at a high charge would fail for availability, which is a different condition.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-mcq-s068",
+    "subtopic": "trace-rules"
+  },
+  {
+    "week": "w11",
+    "topic": "trace-rules",
+    "type": "mcq",
+    "prompt": "M8 is available at 60%, and every other condition holds. What is stored?",
+    "options": [
+      "A LendingRecord, and M8 is In Use",
+      "Nothing, because 60% is only the boundary",
+      "A charger loan due in two hours",
+      "A LendingRecord, and M8 stays available"
+    ],
+    "answer": "A LendingRecord, and M8 is In Use",
+    "rule": "At least 60% includes 60 when the guide is available.",
+    "why": "The two updates happen together.",
+    "source": "Prof study notes, W11 p.8",
+    "example": "Do not create a two-hour charger loan for a museum guide.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-mcq-s069",
+    "subtopic": "trace-rules"
+  },
+  {
+    "week": "w11",
+    "topic": "history-price",
+    "type": "mcq",
+    "prompt": "The cart checked the folders when the line was added. Before checkout, someone else buys the last folder. Checkout must:",
+    "options": [
+      "Fail the whole cart, with no order and no stock change",
+      "Trust the earlier check",
+      "Order the other lines",
+      "Let stock go negative"
+    ],
+    "answer": "Fail the whole cart, with no order and no stock change",
+    "rule": "Adding a line does not reserve stock. Checkout is all-or-nothing.",
+    "why": "The stationery request uses the same rule at completion.",
+    "source": "OOP study notes, section 7",
+    "example": "A successful checkout stores the price at that later moment.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-mcq-s070",
+    "subtopic": "history-price"
+  },
+  {
+    "week": "w11",
+    "topic": "history-price",
+    "type": "mcq",
+    "prompt": "Three folders were bought at CAD 4. The catalogue later shows CAD 5. What does the completed purchase show?",
+    "options": [
+      "CAD 4 each, CAD 12 in total",
+      "CAD 5 each, because the catalogue is the historical record",
+      "CAD 4 on the catalogue and CAD 5 on the purchase",
+      "No price, because payment is in scope and missing"
+    ],
+    "answer": "CAD 4 each, CAD 12 in total",
+    "rule": "The purchase keeps the unit price at completion.",
+    "why": "SupplyItem may show the new current price. PurchaseEntry does not follow it.",
+    "source": "Prof study notes, W11 p.10",
+    "example": "Payment and delivery are out of scope. Do not invent a shipping rule.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-mcq-s071",
+    "subtopic": "history-price"
+  },
+  {
+    "week": "w11",
+    "topic": "oop-model",
+    "type": "mcq",
+    "prompt": "He described himself as an object: name, PhD, and courses taught were state. Which of these did he call a method?",
+    "options": [
+      "Conduct office hours",
+      "The name El Sayed",
+      "The degree PhD",
+      "The course title"
+    ],
+    "answer": "Conduct office hours",
+    "rule": "State is information. A method is something the object can do.",
+    "why": "Teach and grade were the other methods he named.",
+    "source": "Lecture Nov 27",
+    "example": "Dave's email would be state on a student object, not a method.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-mcq-s072",
+    "subtopic": "oop-model"
+  },
+  {
+    "week": "w11",
+    "topic": "testing",
+    "type": "mcq",
+    "prompt": "You hold the guide available and try 59, then 60, then a high charge. Then you set it In Use at that high charge. Why is the last case its own case?",
+    "options": [
+      "So a failure is blamed on availability, not on the charge",
+      "Because a high charge is illegal",
+      "Because integration tests cannot use a high charge",
+      "Because the first three already proved every rule"
+    ],
+    "answer": "So a failure is blamed on availability, not on the charge",
+    "rule": "Change one condition at a time.",
+    "why": "59, 60, and a high value are the charge boundary. In Use is the other condition.",
+    "source": "Prof study notes, W11 p.8",
+    "example": "A failed case changes nothing stored.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-mcq-s073",
+    "subtopic": "testing"
+  },
+  {
+    "week": "w11",
+    "topic": "oop-model",
+    "type": "order",
+    "prompt": "Put Dave's approved loan of C12 in the safe order.",
+    "items": [
+      "The requirement says he should see an approval only if C12 is available and at least 50%",
+      "The algorithm checks Available and the battery before any write",
+      "Pseudocode records that order without Python syntax",
+      "Source code implements it, and a test compares the observed result with the requirement"
+    ],
+    "rule": "What he should see comes first. The checks come before the write. The test uses the requirement.",
+    "why": "Pseudocode does not run, so it cannot be the test.",
+    "source": "Lecture Nov 27",
+    "example": "C12 Available at 80% is the case that should store a loan and On Loan together.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-order-s074",
+    "subtopic": "oop-model"
+  },
+  {
+    "week": "w11",
+    "topic": "trace-rules",
+    "type": "order",
+    "prompt": "C12 is Available at 49%. Put the trace in order.",
+    "items": [
+      "Record the start: Available, 49%",
+      "The at-least-50% check fails",
+      "Do not create a loan",
+      "Leave the status Available"
+    ],
+    "rule": "A failed condition stops before any stored change.",
+    "why": "50% with the same availability would pass and then update both.",
+    "source": "OOP study notes, section 6",
+    "example": "On Loan at 80% would fail a different condition and still change nothing.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-order-s075",
+    "subtopic": "trace-rules"
+  },
+  {
+    "week": "w11",
+    "topic": "history-price",
+    "type": "order",
+    "prompt": "Put the CAD 4 folder purchase in order.",
+    "items": [
+      "The line is added. Stock is checked and not reserved",
+      "Completion checks every line again",
+      "All lines pass, so the purchase records CAD 4 and stock falls together",
+      "The catalogue later becomes CAD 5 and the purchase still shows CAD 4"
+    ],
+    "rule": "The historical price is written at completion and is not rewritten by the catalogue.",
+    "why": "One failed line would have stopped both the purchase and the stock change.",
+    "source": "Prof study notes, W11 p.10",
+    "example": "3 times 4 is 12.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-order-s076",
+    "subtopic": "history-price"
+  },
+  {
+    "week": "w11",
+    "topic": "testing",
+    "type": "order",
+    "prompt": "The loan record was stored while C12 stayed Available. Put the repair evidence in order.",
+    "items": [
+      "The expected result was already written: loan and On Loan together",
+      "The run shows only the loan, so this is a defect against the requirement",
+      "Repair the paired update",
+      "Run that same case again"
+    ],
+    "rule": "The expected result comes first, or the defect is not visible.",
+    "why": "The rerun is regression evidence for that case only.",
+    "source": "Prof study notes, W11 p.9",
+    "example": "Changing the expected result to match the bug would hide the defect.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-order-s077",
+    "subtopic": "testing"
+  },
+  {
+    "week": "w11",
+    "topic": "trace-rules",
+    "type": "match",
+    "prompt": "Match the charger Dave submits to the stored result.",
+    "pairs": [
+      [
+        "Available at 80%",
+        "A loan exists and the status is On Loan"
+      ],
+      [
+        "Available at 50%",
+        "Also approved, because at least 50% includes the boundary"
+      ],
+      [
+        "Available at 49%",
+        "No loan, and the status stays Available"
+      ],
+      [
+        "On Loan at 80%",
+        "No new loan. The charge does not override an active loan"
+      ]
+    ],
+    "rule": "Read the status and the number. Success updates both facts. Failure updates neither.",
+    "why": "The due time on a success is two hours.",
+    "source": "Prof study notes, W11 pp.8–9",
+    "example": "A museum guide uses 60% and a LendingRecord, not this table.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-match-s078",
+    "subtopic": "trace-rules"
+  },
+  {
+    "week": "w11",
+    "topic": "oop-model",
+    "type": "match",
+    "prompt": "Match the piece of Dave's loan to the idea.",
+    "pairs": [
+      [
+        "Charger, not C12",
+        "The class"
+      ],
+      [
+        "C12 at 80% and Available",
+        "The object"
+      ],
+      [
+        "loanOut() checks before it changes status",
+        "Encapsulation"
+      ],
+      [
+        "The sticker is omitted",
+        "Abstraction"
+      ]
+    ],
+    "rule": "Kind, instance, protecting state, and dropping unused detail are different.",
+    "why": "The loan stores C12's id. That link is collaboration, not the sticker.",
+    "source": "Lecture Nov 27",
+    "example": "batteryPercent is the attribute. It is not a second class.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-match-s079",
+    "subtopic": "oop-model"
+  },
+  {
+    "week": "w11",
+    "topic": "testing",
+    "type": "match",
+    "prompt": "Match the charger test to what it can show.",
+    "pairs": [
+      [
+        "Call isReady() alone",
+        "Unit evidence for that method"
+      ],
+      [
+        "49%, 50%, and 80% while the charger stays available",
+        "The charge boundary"
+      ],
+      [
+        "The loan and On Loan are written together",
+        "Integration of the two updates"
+      ],
+      [
+        "The old failure is run again after the repair",
+        "Regression evidence for that case"
+      ]
+    ],
+    "rule": "Each test answers a different question.",
+    "why": "None of them proves every other input.",
+    "source": "Prof study notes, W11 p.9",
+    "example": "Writing the expected result after you see the bug hides the defect.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-match-s080",
+    "subtopic": "testing"
+  },
+  {
+    "week": "w11",
+    "topic": "trace-rules",
+    "type": "match",
+    "prompt": "Match the museum moment to the result. Do not use the charger numbers.",
+    "pairs": [
+      [
+        "Available at 59%",
+        "No LendingRecord, and the guide is unchanged"
+      ],
+      [
+        "Available at 60%, other conditions valid",
+        "A LendingRecord exists and the guide is In Use"
+      ],
+      [
+        "In Use at 90%",
+        "Rejected because it is already out, not because of the charge"
+      ],
+      [
+        "A past loan, and no loan is active",
+        "The past loan does not by itself block a new one"
+      ]
+    ],
+    "rule": "The museum threshold is 60%. Failure changes nothing. Success updates both.",
+    "why": "Two hours is the charger loan's due time, not this result.",
+    "source": "Prof study notes, W11 p.8",
+    "example": "Keep the other conditions valid while you test one number.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-match-s081",
+    "subtopic": "trace-rules"
+  },
+  {
+    "week": "w11",
+    "topic": "history-price",
+    "type": "match",
+    "prompt": "Match the stationery moment to what is stored.",
+    "pairs": [
+      [
+        "Add a line while stock is enough",
+        "Checked, not reserved"
+      ],
+      [
+        "One line fails at completion",
+        "No purchase and no stock change"
+      ],
+      [
+        "Three folders complete at CAD 4",
+        "The purchase records CAD 4"
+      ],
+      [
+        "The catalogue later shows CAD 5",
+        "SupplyItem changes. The purchase still shows CAD 4"
+      ]
+    ],
+    "rule": "The pending line, the failed completion, the snapshot, and the later catalogue are different.",
+    "why": "Payment and delivery are out of scope.",
+    "source": "Prof study notes, W11 p.10",
+    "example": "Campus Cart checkout is the same all-or-nothing rule.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w11-match-s082",
+    "subtopic": "history-price"
+  },
+  {
+    "week": "w12",
+    "topic": "geometry",
+    "type": "mcq",
+    "prompt": "He puts a cube at the origin and asks where that origin is.",
+    "options": [
+      "x = 0, y = 0, and z = 0",
+      "x = 1, y = 1, and z = 1",
+      "The top-left pixel",
+      "The first key frame"
+    ],
+    "answer": "x = 0, y = 0, and z = 0",
+    "rule": "Positions on the cube are measured from that origin.",
+    "why": "On the axes he showed, x points right, y points up, and z is the depth.",
+    "source": "Lecture Dec 4",
+    "example": "A normal is a direction from a face, not a second origin.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w12-mcq-s083",
+    "subtopic": "geometry"
+  },
+  {
+    "week": "w12",
+    "topic": "geometry",
+    "type": "mcq",
+    "prompt": "On his cube, four vertices are grouped and he asks what they define.",
+    "options": [
+      "One face, and the normal says which way that face points",
+      "One pixel",
+      "One key frame",
+      "The storyboard"
+    ],
+    "answer": "One face, and the normal says which way that face points",
+    "rule": "Four vertices make one face. The cube has 8 vertices and 6 faces.",
+    "why": "On his diagram, 4, 5, 0, and 1 were the front face.",
+    "source": "Lecture Dec 4",
+    "example": "The wood or metal look of that face is the texture, not another vertex.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w12-mcq-s084",
+    "subtopic": "geometry"
+  },
+  {
+    "week": "w12",
+    "topic": "geometry",
+    "type": "mcq",
+    "prompt": "The cube's front face is wood. He said that material is:",
+    "options": [
+      "A texture, using a colour or an image",
+      "A fourth coordinate beside x, y, and z",
+      "The storyboard",
+      "The scheduler"
+    ],
+    "answer": "A texture, using a colour or an image",
+    "rule": "Geometry is the vertices and the faces. Material is the texture.",
+    "why": "Wrapping repeats that image. Filtering resizes it.",
+    "source": "Lecture Dec 4",
+    "example": "Alpha in RGBA is transparency, not the wood grain.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w12-mcq-s085",
+    "subtopic": "geometry"
+  },
+  {
+    "week": "w12",
+    "topic": "pipeline",
+    "type": "mcq",
+    "prompt": "The cube has been built. Nothing has decided the pixel colours. Which step is still ahead?",
+    "options": [
+      "Rendering",
+      "Modeling, a second time",
+      "The storyboard",
+      "apt install"
+    ],
+    "answer": "Rendering",
+    "rule": "Modeling constructs the scene. Rendering determines the pixel colours.",
+    "why": "Displaying shows or stores the rendered image. It does not colour it.",
+    "source": "Prof study notes, W12 p.11",
+    "example": "He told the class to pay attention to the rendering explanation.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w12-mcq-s086",
+    "subtopic": "pipeline"
+  },
+  {
+    "week": "w12",
+    "topic": "pipeline",
+    "type": "mcq",
+    "prompt": "The textured cube is in fragment processing. The image repeats across the face, and it is also too large on screen. Which pair of operations is that?",
+    "options": [
+      "Wrapping repeats it. Filtering resizes it",
+      "Wrapping does both",
+      "Filtering repeats it. Wrapping resizes it",
+      "Output merging does both, before any fragment exists"
+    ],
+    "answer": "Wrapping repeats it. Filtering resizes it",
+    "rule": "Wrapping and filtering are the two texture adjustments.",
+    "why": "Both happen while fragments are processed, before output merging writes pixels.",
+    "source": "Prof study notes, W12 p.11",
+    "example": "A fragment is not yet a pixel.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w12-mcq-s087",
+    "subtopic": "pipeline"
+  },
+  {
+    "week": "w12",
+    "topic": "animation",
+    "type": "mcq",
+    "prompt": "The animator sets the arm's starting pose and ending pose, then fills the frames between them. The notes' names for those two jobs are:",
+    "options": [
+      "Key frames, then in-betweening",
+      "A storyboard, then dynamics",
+      "Fragments, then pixels",
+      "A normal, then a texture"
+    ],
+    "answer": "Key frames, then in-betweening",
+    "rule": "A key frame is a selected moment. In-betweening creates the frames between those moments.",
+    "why": "The storyboard is the plan of the whole animation, not one of the two poses.",
+    "source": "Prof study notes, W12 p.12",
+    "example": "If the arm then drops a parcel, the parcel's path is dynamics.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w12-mcq-s088",
+    "subtopic": "animation"
+  },
+  {
+    "week": "w12",
+    "topic": "animation",
+    "type": "mcq",
+    "prompt": "The arm has placed the parcel and let go. The question is where the parcel lands. Which approach do the notes use?",
+    "options": [
+      "Dynamics",
+      "In-betweening",
+      "The storyboard",
+      "Texture wrapping"
+    ],
+    "answer": "Dynamics",
+    "rule": "Dynamics uses physical laws. The falling parcel is the example.",
+    "why": "Kinematics would name how the arm's joints made the pose.",
+    "source": "Prof study notes, W12 p.12",
+    "example": "Avars and motion capture stay with kinematics.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w12-mcq-s089",
+    "subtopic": "animation"
+  },
+  {
+    "week": "w12",
+    "topic": "light",
+    "type": "mcq",
+    "prompt": "Light hits the cube and scatters. A second sentence says light passes into the surface. Which pair is that?",
+    "options": [
+      "Diffuse reflection, then refraction",
+      "Specular reflection, then a key frame",
+      "Refraction, then diffuse reflection",
+      "Ambient light, then a vertex"
+    ],
+    "answer": "Diffuse reflection, then refraction",
+    "rule": "A scattered bounce is diffuse reflection. Light that passes into the surface is refraction.",
+    "why": "A smooth bounce is specular reflection.",
+    "source": "Prof study notes, W12 p.12",
+    "example": "Use the Phong “like the sun” wording only when the question says Phong.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w12-mcq-s090",
+    "subtopic": "light"
+  },
+  {
+    "week": "w12",
+    "topic": "geometry",
+    "type": "mcq",
+    "prompt": "The cube's face has a normal pointing up, and a position at a particular x, y, z. A student swaps the two words. Which correction matches the lecture?",
+    "options": [
+      "The normal is the direction. The position is the location",
+      "They are the same attribute",
+      "The normal is the RGBA alpha",
+      "The position is the storyboard"
+    ],
+    "answer": "The normal is the direction. The position is the location",
+    "rule": "He listed position, colour, normal, and texture as different vertex attributes.",
+    "why": "Alpha is inside the colour. It is not the normal.",
+    "source": "Lecture Dec 4",
+    "example": "Four vertices with those attributes can define one face.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w12-mcq-s091",
+    "subtopic": "geometry"
+  },
+  {
+    "week": "w12",
+    "topic": "pipeline",
+    "type": "mcq",
+    "prompt": "Rasterization has produced fragments of the cube. The screen is still blank. What has not happened?",
+    "options": [
+      "Output merging has not produced the pixels",
+      "Vertex processing has not run, so fragments cannot exist",
+      "The origin has moved",
+      "The storyboard has become the mesh"
+    ],
+    "answer": "Output merging has not produced the pixels",
+    "rule": "A fragment is a 3D projection of a pixel. The pixel is the screen point after output merging.",
+    "why": "Fragment processing, including texture, sits between rasterization and that merge.",
+    "source": "Prof study notes, W12 p.11",
+    "example": "Modeling was the step that built the cube, before this pipeline.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w12-mcq-s092",
+    "subtopic": "pipeline"
+  },
+  {
+    "week": "w12",
+    "topic": "pipeline",
+    "type": "order",
+    "prompt": "Put the wooden cube through the pipeline.",
+    "items": [
+      "Vertex processing works on the eight vertices",
+      "Rasterization makes fragments",
+      "Fragment processing applies the wood texture",
+      "Output merging writes the pixels"
+    ],
+    "rule": "Texture waits for fragment processing. Pixels wait for the merge.",
+    "why": "A fragment is not yet a pixel.",
+    "source": "Prof study notes, W12 p.11",
+    "example": "Wrapping or filtering can happen in that texture step.",
+    "diagram": "pipeline",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w12-order-s093",
+    "subtopic": "pipeline"
+  },
+  {
+    "week": "w12",
+    "topic": "animation",
+    "type": "order",
+    "prompt": "The arm moves, then the parcel drops. Put the names in order.",
+    "items": [
+      "Sketch the storyboard",
+      "Set the arm's starting and ending key frames",
+      "Fill the in-between frames",
+      "Use dynamics for the parcel's fall"
+    ],
+    "rule": "The animation plan is finished as frames before the separate physics question.",
+    "why": "Kinematics would be the name if the question asked how the joints posed the arm.",
+    "source": "Prof study notes, W12 p.12",
+    "example": "Viewing the frame sequence is part of the plan, not the physics.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w12-order-s094",
+    "subtopic": "animation"
+  },
+  {
+    "week": "w12",
+    "topic": "geometry",
+    "type": "order",
+    "prompt": "Put the wooden cube, from the origin to its material, in his order.",
+    "items": [
+      "Start from the origin at 0, 0, 0",
+      "Place vertices where edges meet",
+      "Group four vertices into a face",
+      "Give that face a normal for its direction and a texture for its material"
+    ],
+    "rule": "The origin comes first, then points, then faces, then direction and material.",
+    "why": "The cube has 8 vertices and 6 faces.",
+    "source": "Lecture Dec 4",
+    "example": "x is right, y is up, and z is the depth.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w12-order-s095",
+    "subtopic": "geometry"
+  },
+  {
+    "week": "w12",
+    "topic": "geometry",
+    "type": "match",
+    "prompt": "Match the cube fact to what he said it is.",
+    "pairs": [
+      [
+        "x = 0, y = 0, z = 0",
+        "The origin"
+      ],
+      [
+        "8",
+        "The number of vertices"
+      ],
+      [
+        "4 vertices",
+        "One face"
+      ],
+      [
+        "Wood",
+        "A texture, not another vertex"
+      ]
+    ],
+    "rule": "The origin, the counts, and the material are different facts.",
+    "why": "A normal is a direction, not a count.",
+    "source": "Lecture Dec 4",
+    "example": "6 is the number of faces, which is not one of these four answers.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w12-match-s096",
+    "subtopic": "geometry"
+  },
+  {
+    "week": "w12",
+    "topic": "animation",
+    "type": "match",
+    "prompt": "Match the job in the arm-and-parcel piece to the name.",
+    "pairs": [
+      [
+        "Sketches of the whole animation",
+        "Storyboard"
+      ],
+      [
+        "The starting pose and the ending pose",
+        "Key frames"
+      ],
+      [
+        "Frames filled between those poses",
+        "In-betweening"
+      ],
+      [
+        "Where the released parcel goes",
+        "Dynamics"
+      ]
+    ],
+    "rule": "Plan, chosen moments, fill, and physics are different.",
+    "why": "Kinematics would be the arm's joints, not the parcel.",
+    "source": "Prof study notes, W12 p.12",
+    "example": "The storyboard is not the final set of rendered frames.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w12-match-s097",
+    "subtopic": "animation"
+  },
+  {
+    "week": "w12",
+    "topic": "light",
+    "type": "match",
+    "prompt": "The cube is in a lit scene. Match the sentence to the term in the notes.",
+    "pairs": [
+      [
+        "Light bounces off",
+        "Reflection"
+      ],
+      [
+        "The bounce is smooth",
+        "Specular reflection"
+      ],
+      [
+        "The bounce scatters",
+        "Diffuse reflection"
+      ],
+      [
+        "Light passes into the surface",
+        "Refraction"
+      ]
+    ],
+    "rule": "Read bounce versus pass-through first, then what kind of bounce.",
+    "why": "Ambient and emissive are scene light and object light, not this surface split.",
+    "source": "Prof study notes, W12 p.12",
+    "example": "Phong diffuse means a distant light like the sun. That is a different list.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w12-match-s098",
+    "subtopic": "light"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "mcq",
+    "prompt": "The console shows O, F, and a hash boundary. He said a high-quality game replaces O and F with:",
+    "options": [
+      "Images of a snake and a piece of fruit",
+      "More letters",
+      "A pull request",
+      "An apt package"
+    ],
+    "answer": "Images of a snake and a piece of fruit",
+    "rule": "Letters were enough only because a console can print a character at x and y.",
+    "why": "Pictures are a reason to use a rendering component, and an engine.",
+    "source": "Lecture Dec 11",
+    "example": "The hash is the boundary. fruitX and fruitY are where the fruit is.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w13-mcq-s099",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "mcq",
+    "prompt": "The fruit is eaten. Which module in his Snake split places a new one at random?",
+    "options": [
+      "Logic",
+      "Draw",
+      "The design document",
+      "Audio"
+    ],
+    "answer": "Logic",
+    "rule": "Logic updates the game, including a new fruit after one is eaten.",
+    "why": "Draw shows the screen. Input changes the direction.",
+    "source": "Lecture Dec 9",
+    "example": "He compared the modules to parts of a car so each job has a place.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w13-mcq-s100",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "mcq",
+    "prompt": "Snake runs on one machine, made of letters, and nothing falls. He gave those limits as reasons to add:",
+    "options": [
+      "Networking, rendering, and mathematics and physics",
+      "A second copy of the letter O",
+      "A retrospective",
+      "A vertex normal"
+    ],
+    "answer": "Networking, rendering, and mathematics and physics",
+    "rule": "Online play needs networking. Images need rendering. A fall needs mathematics and physics.",
+    "why": "Memory management is the component that owns the memory the game uses.",
+    "source": "Lecture Dec 11",
+    "example": "The design document still says what the game is, before those components implement it.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w13-mcq-s101",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "graphics-net",
+    "type": "mcq",
+    "prompt": "A chess move must arrive, in order. A race position changes every moment. He said you choose by:",
+    "options": [
+      "Whether this game needs trusted delivery or speed",
+      "Whichever protocol has the larger name",
+      "The font in the design document",
+      "The number of triangles"
+    ],
+    "answer": "Whether this game needs trusted delivery or speed",
+    "rule": "TCP is reliable and ordered, and slower. UDP does not guarantee arrival or order, and favours speed.",
+    "why": "Chess fits TCP. A race fits UDP. A game may use more than one.",
+    "source": "Lecture Dec 11",
+    "example": "His pictures were a signature for TCP and leaving the package for UDP.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w13-mcq-s102",
+    "subtopic": "graphics-net"
+  },
+  {
+    "week": "w13",
+    "topic": "graphics-net",
+    "type": "mcq",
+    "prompt": "The race uses UDP. A packet never arrives. What did UDP fail to promise?",
+    "options": [
+      "That the data arrives, or arrives in order",
+      "That a race may prefer it",
+      "That it is connectionless",
+      "That the design document can mention it"
+    ],
+    "answer": "That the data arrives, or arrives in order",
+    "rule": "UDP is connectionless and does not guarantee arrival or order.",
+    "why": "TCP does check, and is slower.",
+    "source": "Lecture Dec 11",
+    "example": "Do not answer this race with TCP unless the question changes to trusted, ordered moves.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w13-mcq-s103",
+    "subtopic": "graphics-net"
+  },
+  {
+    "week": "w13",
+    "topic": "game-ai",
+    "type": "mcq",
+    "prompt": "The agent picks the wrong cover and then follows that route correctly. Which role failed?",
+    "options": [
+      "Decision making",
+      "Steering",
+      "Locomotion",
+      "Scene management"
+    ],
+    "answer": "Decision making",
+    "rule": "Choosing the action is decision making. Following the route is steering.",
+    "why": "A bad running animation would be locomotion.",
+    "source": "Prof study notes, W13 p.14",
+    "example": "Too many triangles would be scene management, not an AI role.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w13-mcq-s104",
+    "subtopic": "game-ai"
+  },
+  {
+    "week": "w13",
+    "topic": "game-ai",
+    "type": "mcq",
+    "prompt": "The agent chose the right cover and the route walks through a wall. The run animation is fine. Which role failed?",
+    "options": [
+      "Steering",
+      "Decision making",
+      "Audio",
+      "The design document"
+    ],
+    "answer": "Steering",
+    "rule": "Steering is how the agent gets from one point to another.",
+    "why": "The choice of cover was already correct.",
+    "source": "Prof study notes, W13 p.14",
+    "example": "Path planning is listed with steering.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w13-mcq-s105",
+    "subtopic": "game-ai"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "mcq",
+    "prompt": "The design document lists the story, the levels, and the cut scenes. It does not list the company's tax records. Why is that the distinction he wants?",
+    "options": [
+      "The document describes the game the team will build",
+      "Tax records are a rendering API",
+      "A design document replaces the engine",
+      "Cut scenes are source code"
+    ],
+    "answer": "The document describes the game the team will build",
+    "rule": "It is the shared description: story, play, levels, interface, animation, effects, sound, and cut scenes.",
+    "why": "Implementation comes after that description.",
+    "source": "Prof study notes, W13 p.13",
+    "example": "Weapons are on the lecture list too. Tax records are not.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w13-mcq-s106",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "graphics-net",
+    "type": "mcq",
+    "prompt": "The character is still a polygon with many sides. The hardware has not drawn it. The lecture says the next conversion is into:",
+    "options": [
+      "Triangles",
+      "A storyboard",
+      "A TCP packet",
+      "Letters O and F"
+    ],
+    "answer": "Triangles",
+    "rule": "Triangles are the building blocks. A polygon is converted into them.",
+    "why": "The image then appears as pixels. OpenGL or Direct3D is the API for that render.",
+    "source": "Prof study notes, W13 p.13",
+    "example": "A 2D character could instead be sequential pictures.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w13-mcq-s107",
+    "subtopic": "graphics-net"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "mcq",
+    "prompt": "The team calls OpenGL from their own program, and they also run and publish the game inside Unity. Which of those is the engine?",
+    "options": [
+      "Unity, because the game is built, run, and published there",
+      "OpenGL, because an API is the whole engine",
+      "The letter O",
+      "The design document"
+    ],
+    "answer": "Unity, because the game is built, run, and published there",
+    "rule": "A library is something the program calls. An engine is also where the game runs.",
+    "why": "OpenGL and Direct3D are graphics APIs, not the whole engine.",
+    "source": "Lecture Dec 11",
+    "example": "Unreal is the other commercial engine. Irrlicht and Ogre3D are the free ones.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w13-mcq-s108",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "order",
+    "prompt": "Put one pass of the console Snake in order.",
+    "items": [
+      "Set up O, F, the hash boundary, and the starting x and y",
+      "Read input and change x and y",
+      "Run the logic, including a new random fruit after one is eaten",
+      "Draw, then loop"
+    ],
+    "rule": "Setup happens before the repeating input, logic, and draw.",
+    "why": "A high-quality game replaces those characters with images.",
+    "source": "Lecture Dec 11",
+    "example": "fruitX and fruitY are the fruit's position, not the snake's.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w13-order-s109",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "graphics-net",
+    "type": "order",
+    "prompt": "A new game needs a protocol. Put his choice in order.",
+    "items": [
+      "Ask whether this game needs trusted, ordered messages or speed",
+      "If it needs trust, choose TCP",
+      "If the state changes constantly, choose UDP",
+      "Do not claim that UDP guarantees arrival, or that every game uses only one protocol"
+    ],
+    "rule": "The need comes before the name.",
+    "why": "Chess fits TCP. A race fits UDP.",
+    "source": "Lecture Dec 11",
+    "example": "The signature and the package left at the door are the same choice.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w13-order-s110",
+    "subtopic": "graphics-net"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "order",
+    "prompt": "The letter Snake is finished. Put the reasons for an engine in the order he gave the limits.",
+    "items": [
+      "The console game is local and made of letters",
+      "Images and motion need rendering",
+      "Shared online play needs networking",
+      "Falls and collisions need mathematics and physics"
+    ],
+    "rule": "Each limit of the letter game is a reason for a component.",
+    "why": "Many triangles at about 48 frames a second are why the render gets heavy.",
+    "source": "Lecture Dec 11",
+    "example": "Memory management is the component that owns the memory, which this four-step list does not ask for.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w13-order-s111",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "match",
+    "prompt": "Match each piece of the console Snake to the job he gave it.",
+    "pairs": [
+      [
+        "Letter O",
+        "Head"
+      ],
+      [
+        "Letter F",
+        "Fruit"
+      ],
+      [
+        "Hash character",
+        "Boundary"
+      ],
+      [
+        "The code that runs after the fruit is eaten",
+        "Logic, which places a new fruit"
+      ]
+    ],
+    "rule": "Two characters, the wall, and the update are different.",
+    "why": "Draw only shows the result. Input only changes direction.",
+    "source": "Lecture Dec 11",
+    "example": "x and y without the fruit prefix are the snake's position.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w13-match-s112",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "game-ai",
+    "type": "match",
+    "prompt": "Match the symptom in his agent story to the role.",
+    "pairs": [
+      [
+        "Picks the wrong cover, and the route was correct",
+        "Decision making"
+      ],
+      [
+        "Picks the right cover, and the route hits a wall",
+        "Steering"
+      ],
+      [
+        "The route is right, and the run animation is wrong",
+        "Locomotion"
+      ],
+      [
+        "The scene has too many triangles",
+        "Scene management, not an AI role"
+      ]
+    ],
+    "rule": "Choice, route, body, and render efficiency are different.",
+    "why": "Missing sound would be audio.",
+    "source": "Prof study notes, W13 p.14",
+    "example": "Neural networks, genetic algorithms, and rules are decision-making techniques, not locomotion.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w13-match-s113",
+    "subtopic": "game-ai"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "match",
+    "prompt": "Match the need to the component or the protocol.",
+    "pairs": [
+      [
+        "Two players share one online session",
+        "Networking"
+      ],
+      [
+        "A chess move must arrive in order",
+        "TCP"
+      ],
+      [
+        "A race position changes every moment",
+        "UDP"
+      ],
+      [
+        "The snake must be a picture rather than the letter O",
+        "Rendering"
+      ]
+    ],
+    "rule": "Online play, trusted play, fast play, and pictures are four needs.",
+    "why": "Memory management would answer “who owns the game's memory.”",
+    "source": "Lecture Dec 11",
+    "example": "Scene management is what keeps a huge triangle count efficient.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "scenario": true,
+    "id": "w13-match-s114",
+    "subtopic": "gdd-engine"
   }
 ];
   if (typeof module !== 'undefined' && module.exports) module.exports = root.INFO_QUESTIONS;

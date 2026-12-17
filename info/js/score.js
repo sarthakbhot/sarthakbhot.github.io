@@ -169,7 +169,7 @@
     if (q.type === "mcq") {
       const options = shuffle(q.options, rnd);
       return {
-        id: q.id, week: q.week, topic: q.topic, subtopic: q.subtopic || q.topic, priority: q.priority || "high", type: "mcq", pair: q.pair || "",
+        id: q.id, week: q.week, topic: q.topic, subtopic: q.subtopic || q.topic, priority: q.priority || "high", type: "mcq", scenario: !!q.scenario, pair: q.pair || "",
         prompt: q.prompt, options: options, answer: q.answer,
         rule: q.rule, why: q.why, source: q.source, example: q.example || "", diagram: q.diagram || ""
       };
@@ -183,14 +183,14 @@
         items[1] = tmp;
       }
       return {
-        id: q.id, week: q.week, topic: q.topic, subtopic: q.subtopic || q.topic, priority: q.priority || "high", type: "order", pair: q.pair || "",
+        id: q.id, week: q.week, topic: q.topic, subtopic: q.subtopic || q.topic, priority: q.priority || "high", type: "order", scenario: !!q.scenario, pair: q.pair || "",
         prompt: q.prompt, items: items.slice(), correct: q.items.slice(),
         rule: q.rule, why: q.why, source: q.source, example: q.example || "", diagram: q.diagram || ""
       };
     }
     const rights = shuffle(q.pairs.map(function (p) { return p[1]; }), rnd);
     return {
-      id: q.id, week: q.week, topic: q.topic, subtopic: q.subtopic || q.topic, priority: q.priority || "high", type: "match", pair: q.pair || "",
+      id: q.id, week: q.week, topic: q.topic, subtopic: q.subtopic || q.topic, priority: q.priority || "high", type: "match", scenario: !!q.scenario, pair: q.pair || "",
       prompt: q.prompt,
       lefts: q.pairs.map(function (p) { return p[0]; }),
       rights: rights,

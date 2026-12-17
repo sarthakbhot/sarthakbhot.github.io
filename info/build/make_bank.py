@@ -37,6 +37,19 @@ for j, q in enumerate(batch2, 1):
     q["id"] = f"{q['week']}-{q['type']}-b{j:03d}"
 if len(batch2) < 200:
     raise SystemExit("Need at least 200 questions in extra2, have " + str(len(batch2)))
+before_scenarios = len(ns["QUESTIONS"])
+exec((ROOT / "scenarios.py").read_text(), ns)
+questions = ns["QUESTIONS"]
+scenario_batch = questions[before_scenarios:]
+for j, q in enumerate(scenario_batch, 1):
+    q["id"] = f"{q['week']}-{q['type']}-s{j:03d}"
+    if not q.get("scenario"):
+        raise SystemExit("Scenario question missing flag: " + q["prompt"][:60])
+from collections import Counter
+scenario_counts = Counter(q["week"] for q in scenario_batch)
+for week, minimum in (("w8", 16), ("w9", 16), ("w10", 20), ("w11", 22), ("w12", 15), ("w13", 15)):
+    if scenario_counts[week] < minimum:
+        raise SystemExit(week + " scenarios " + str(scenario_counts[week]) + " < " + str(minimum))
 
 MEDIUM_BITS = (
     "mkdir -p", "tilde", "ps and top", "WinGet", "apk or dnf",
