@@ -15,7 +15,7 @@ const COINS = DENOMS.filter((d) => d.rollCents);
 const LOOSE_CAP = 999;
 const ROLL_CAP = 40;
 const BIG_CAP = 200;
-const LOAN_CAP = 20;
+const LOAN_CAP = 1;
 
 const state = loadState();
 const looseInputs = {};
@@ -435,7 +435,7 @@ function loanStep(plan) {
   return stepCard(
     2,
     "Loan sheet",
-    "Low coins get one roll when the drop stays small. Tap + or − to change any roll.",
+    "Low coins get one roll when the drop stays small. Tap a coin to turn that roll on or off.",
     "loan",
     kids
   );
@@ -444,20 +444,21 @@ function loanStep(plan) {
 function loanChip(row) {
   const d = DENOMS.find((x) => x.id === row.id);
   const on = row.qty > 0;
-  const minus = stepButton(-1, `One fewer ${d.name} roll`);
-  const plus = stepButton(1, `One more ${d.name} roll`);
-  minus.classList.toggle("is-zero", row.qty === 0);
-  plus.classList.toggle("is-zero", row.qty >= LOAN_CAP);
-  const change = (delta) => {
-    const next = Math.max(0, Math.min(LOAN_CAP, row.qty + delta));
-    if (next === row.qty) return;
-    state.locks[row.id] = next;
-    renderPlan({ keepScroll: true });
-  };
-  for (const btn of [minus, plus]) {
-    btn.addEventListener("pointerdown", (e) => e.preventDefault());
-    btn.addEventListener("click", () => change(Number(btn.dataset.step)));
-  }
+  const toggle = h("button", {
+    type: "button",
+    class: `roll-toggle${on ? " is-on" : ""}`,
+    "data-loan-toggle": row.id,
+    "aria-pressed": on ? "true" : "false",
+    "aria-label": `${d.name} roll ${on ? "on" : "off"}`,
+    onclick: () => {
+      state.locks[row.id] = on ? 0 : 1;
+      renderPlan({ keepScroll: true });
+    },
+  }, [
+    h("span", { text: on ? "On" : "Off" }),
+    h("span", { class: "loan-qty", text: on ? "1" : "0" }),
+  ]);
+  toggle.addEventListener("pointerdown", (e) => e.preventDefault());
   const note = row.locked
     ? h("button", {
       type: "button",
@@ -487,11 +488,7 @@ function loanChip(row) {
       ]),
       h("div", { class: `line-value${on ? " on" : ""}`, text: formatMoney(row.cents) }),
     ]),
-    h("div", { class: "stepper compact" }, [
-      minus,
-      h("div", { class: "loan-qty", text: String(row.qty) }),
-      plus,
-    ]),
+    toggle,
     note,
   ]);
 }

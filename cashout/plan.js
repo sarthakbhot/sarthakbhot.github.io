@@ -6,11 +6,12 @@
  * count toward the float and stay sealed unless nothing else can make the drop.
  *
  * Under $200, the loan may contain only $5 bills and standard coin rolls
- * (5¢ $2, 10¢ $5, 25¢ $10, $1 $25, $2 $50). A coin is low when it has no
- * sealed roll and fewer than 15 loose coins. Low coins are considered one
- * roll at a time, neediest count first, as long as that roll does not add
- * more than $10 to the drop. $1 and $2 rolls also have to fit the shortfall
- * with at most a $10 overshoot. $5 bills fill whatever is left.
+ * (5¢ $2, 10¢ $5, 25¢ $10, $1 $25, $2 $50). Each coin is at most one roll.
+ * A coin is low when it has no sealed roll and fewer than 15 loose coins.
+ * Low coins are considered one roll at a time, neediest count first, as long
+ * as that roll does not add more than $10 to the drop. $1 and $2 rolls also
+ * have to fit the shortfall with at most a $10 overshoot. $5 bills fill
+ * whatever is left. A second roll of the same coin is never used.
  *
  * The drop is the smallest amount of till cash that makes
  * till − drop + loan = $200.00. Plenty of loose coins are pulled before
@@ -44,7 +45,7 @@ const COIN_IDS = ["c5", "c10", "c25", "c100", "c200"];
 const SMALL_ROLL = new Set(["c5", "c10", "c25"]);
 const LOOSE_CAP = 999;
 const ROLL_CAP = 40;
-const LOAN_CAP = 20;
+const LOAN_CAP = 1;
 const BIG_CAP = 200;
 
 const DENOM_BY_ID = Object.fromEntries(DENOMS.map((d) => [d.id, d]));
@@ -197,7 +198,7 @@ function impossible(base, status, loanQty = zeroRolls(), locks = null) {
 function chooseLoanRolls(counts, unopened, shortfall, locks, lowIds, reach) {
   const qty = zeroRolls();
   for (const id of COIN_IDS) {
-    if (locks[id]) qty[id] = locks[id].qty;
+    if (locks[id]) qty[id] = locks[id].qty > 0 ? 1 : 0;
   }
   let rollCents = loanRollCents(qty);
   let prevDrop = bestDrop(shortfall, rollCents, reach);

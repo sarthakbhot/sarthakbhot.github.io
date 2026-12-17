@@ -64,7 +64,7 @@ function assertWithinTill(plan) {
     assert.ok(COIN_IDS.includes(it.id));
     assert.equal(it.cents, it.qty * ROLL[it.id]);
     rollCents += it.cents;
-    assert.equal(it.qty >= 0, true);
+    assert.ok(it.qty === 0 || it.qty === 1, `${it.id} roll qty ${it.qty}`);
   }
   assert.equal(plan.loanBills.cents, plan.loanBills.qty * 500);
   assert.equal(plan.loanCents, rollCents + plan.loanBills.cents);
@@ -290,7 +290,7 @@ test("a sealed roll suppresses the low flag and still counts in the float", () =
   assertInvariant(plan);
 });
 
-test("manual roll locks add, remove, and stack rolls", () => {
+test("manual roll locks turn one roll on or off, never a second roll", () => {
   const counts = loose({ b5: 26, c200: 15, c100: 15, c25: 32, c10: 20, c5: 0 });
   const off = planCashout({ counts, loanRolls: { c5: 0 } });
   assert.deepEqual(loanMap(off), {});
@@ -300,14 +300,21 @@ test("manual roll locks add, remove, and stack rolls", () => {
   assert.equal(off.loanCents, 1500);
   assertInvariant(off);
 
-  const doubled = planCashout({ counts, loanRolls: { c5: 2 } });
-  assert.deepEqual(loanMap(doubled), { c5: 2 });
-  assert.equal(doubled.loanRolls.find((r) => r.id === "c5").auto, false);
-  assert.equal(doubled.dropCents, 400);
-  assert.equal(doubled.loanBills.qty, 3);
-  assert.equal(doubled.loanCents, 1900);
-  assertInvariant(doubled);
-  assertWithinTill(doubled);
+  const capped = planCashout({ counts, loanRolls: { c5: 2 } });
+  assert.deepEqual(loanMap(capped), { c5: 1 });
+  assert.equal(capped.loanRolls.find((r) => r.id === "c5").locked, true);
+  assert.equal(capped.loanRolls.find((r) => r.id === "c5").qty, 1);
+  assert.equal(capped.dropCents, 200);
+  assert.equal(capped.loanBills.qty, 3);
+  assert.equal(capped.loanCents, 1700);
+  assertInvariant(capped);
+  assertWithinTill(capped);
+
+  const piled = planCashout({ counts, loanRolls: { c5: 9, c10: 4 } });
+  for (const row of piled.loanRolls) assert.ok(row.qty <= 1);
+  assert.equal(piled.loanRolls.find((r) => r.id === "c5").qty, 1);
+  assert.equal(piled.loanRolls.find((r) => r.id === "c10").qty, 1);
+  assertInvariant(piled);
 
   const forced = planCashout({ counts: loose({ b5: 31, c200: 4, c100: 19, c25: 15, c10: 15, c5: 15 }), loanRolls: { c200: 1 } });
   assert.equal(forced.ok, true);
@@ -503,6 +510,9 @@ test("randomized tills keep till − drop + loan on $200.00", () => {
     assert.deepEqual(plan.lowIds, lowCoinIds(counts, unopened));
     if (plan.lowIds.length) low++;
     if (plan.lowIds.length > 1) multi++;
+    for (const row of plan.loanRolls) {
+      assert.ok(row.qty === 0 || row.qty === 1, `${row.id} qty ${row.qty}`);
+    }
     if (!plan.ok) {
       impossible++;
       assert.equal(plan.reason, "impossible");
@@ -519,9 +529,9 @@ test("randomized tills keep till − drop + loan on $200.00", () => {
       assert.deepEqual(loanMap(plan), {});
     } else {
       for (const row of plan.loanRolls) {
-        if (!row.locked) assert.ok(row.qty <= 1);
+        assert.ok(row.qty === 0 || row.qty === 1);
         if (row.auto) assert.equal(row.low, true);
-        if (row.locked) assert.equal(loanRolls[row.id], row.qty);
+        if (row.locked) assert.equal(row.qty, loanRolls[row.id] > 0 ? 1 : 0);
       }
     }
     assert.equal(equationText(plan).endsWith("$200.00 ✓"), true);

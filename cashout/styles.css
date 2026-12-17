@@ -384,15 +384,31 @@ h2 {
   font-weight: 740;
 }
 
+.roll-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 10px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #101612;
+  color: var(--muted);
+  font-size: 17px;
+  font-weight: 780;
+}
+
+.roll-toggle.is-on {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--accent-ink);
+}
+
 .loan-qty {
-  flex: 1;
-  min-width: 0;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-  font-weight: 760;
   font-variant-numeric: tabular-nums;
+  font-weight: 780;
 }
 
 .check {

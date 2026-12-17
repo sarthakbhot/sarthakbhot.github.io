@@ -118,6 +118,9 @@ test("count, low badges, plan, roll override, big bills, and reset", async ({ pa
   await expect(page.locator('[data-loan="c25"] .loan-qty')).toHaveText("0");
   await expect(page.locator('[data-loan="c100"] .loan-qty')).toHaveText("0");
   await expect(page.locator('[data-loan="c200"] .loan-qty')).toHaveText("0");
+  await expect(page.locator('[data-loan="c5"] [data-loan-toggle]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('[data-loan="c200"] [data-loan-toggle]')).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator("[data-loan] [data-step]")).toHaveCount(0);
   await expect(page.locator('[data-loan="c5"] .badge')).toHaveText("Low");
   await expect(page.locator('[data-loan="c10"] .badge')).toHaveText("Low");
   await expect(page.locator("#stepLoan")).toContainText("2 × $5 bills");
@@ -133,8 +136,9 @@ test("count, low badges, plan, roll override, big bills, and reset", async ({ pa
     await page.screenshot({ path: "/opt/cursor/artifacts/cashout-plan-iphone.png", fullPage: true });
   }
 
-  await page.locator('[data-loan="c200"] [data-step="1"]').click();
+  await page.locator('[data-loan="c200"] [data-loan-toggle]').click();
   await expect(page.locator('[data-loan="c200"] .loan-qty')).toHaveText("1");
+  await expect(page.locator('[data-loan="c200"] [data-loan-toggle]')).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#checkLine")).toHaveText(
     "Till $186.35 − Drop $43.35 + Loan $57.00 = $200.00 ✓"
   );
