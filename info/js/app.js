@@ -86,8 +86,8 @@
     return Math.max(0.05, score);
   }
 
-  function sampleTier(data, tier, count) {
-    let pool = Qs.filter(function (q) { return (q.priority || "high") === tier; });
+  function sampleWeighted(data, pool, count) {
+    pool = pool.slice();
     const chosen = [];
     while (chosen.length < count && pool.length) {
       let total = 0;
@@ -108,6 +108,14 @@
       chosen.push(pool.splice(index, 1)[0]);
     }
     return chosen;
+  }
+
+  function sampleTier(data, tier, count) {
+    return sampleWeighted(data, Qs.filter(function (q) { return (q.priority || "high") === tier; }), count);
+  }
+
+  function scenarioMix(count) {
+    return sampleWeighted(Store.load(), Qs.filter(function (q) { return q.scenario; }), count);
   }
 
   function adaptiveList() {
@@ -173,7 +181,7 @@
   }
 
   function adaptAfter(q, result) {
-    if (!live || live.mode !== "adaptive" || !result) return;
+    if (!live || (live.mode !== "adaptive" && live.mode !== "scenario-mix") || !result) return;
     const bank = byId(q.baseId || q.id);
     if (!bank) return;
     const used = {};
@@ -246,7 +254,7 @@
   function questionBody(q) {
     const revealed = !!(live.revealed[q.id] || live.done);
     const result = revealed ? S.scoreQuestion(q, live.responses[q.id]) : null;
-    let html = '<p class="note">' + esc(live.title) + " · " + esc(M.week(q.week).num) + " · " + esc(q.type === "mcq" ? "Multiple choice · 1 mark" : "Partial credit · 0.5 each, 2 marks") + "</p>";
+    let html = '<p class="note">' + esc(live.title) + " · " + esc(M.week(q.week).num) + (q.scenario ? " · Scenario" : "") + " · " + esc(q.type === "mcq" ? "Multiple choice · 1 mark" : "Partial credit · 0.5 each, 2 marks") + "</p>";
     html += '<h2 class="q-prompt">' + esc(q.prompt) + "</h2>";
     if (q.type === "mcq") {
       q.options.forEach(function (opt, i) {
@@ -463,6 +471,7 @@
       html += "<li>" + esc(t.num) + " " + esc(t.name) + " — " + (t.acc == null ? "not tried" : pct(t.acc) + " on " + t.distinct) + "</li>";
     });
     html += "</ul></div>";
+    html += '<div class="card"><h2>Scenarios</h2><p>The running example for each week, then exam-style questions on that example.</p><a class="btn" href="#/scenarios">Open scenarios</a></div>';
     html += '<div class="card"><h2>Minimum to pass</h2><p>About <b>36%</b> on Test 2 is the pass line used here: about <b>40 / 110</b>. Comfort target: <b>60%</b>, 66 / 110.</p>';
     if (hold == null) html += "<p>Answer a week quiz and this estimate will use your accuracy.</p>";
     else {
@@ -537,6 +546,7 @@
       '<a class="card" href="#/pairs"><h3>Confusable pairs</h3><p>Program vs process, TCP vs UDP, and the other lookalikes.</p></a>' +
       '<a class="card" href="#/cards"><h3>Flashcards</h3><p>Missed cards come back sooner.</p></a>' +
       '<a class="card" href="#/sheet"><h3>Cheat sheets</h3><p>One page per week, for Friday 7 AM.</p></a>' +
+      '<a class="card" href="#/scenarios"><h3>Scenarios</h3><p>The loan app, the charger, Snake, and the other running examples.</p></a>' +
       '<a class="card" href="#/weak"><h3>Weak-spot drill</h3><p>Ten questions from the topics you miss most.</p></a>' +
       '<a class="card" href="#/check"><h3>Checklist</h3><p>LockDown Browser, webcam, charger, ID.</p></a></div>';
   }
@@ -759,11 +769,81 @@
     return html;
   }
 
+  function scenarioStat(data, weekId) {
+    let total = 0, distinct = 0, earned = 0, max = 0;
+    Qs.forEach(function (q) {
+      if (!q.scenario || q.week !== weekId) return;
+      total += 1;
+      const row = data.questions[q.id];
+      if (!row || !row.seen) return;
+      distinct += 1;
+      earned += row.earnedHalves;
+      max += row.maxHalves;
+    });
+    return { total: total, distinct: distinct, acc: max ? earned / max : null };
+  }
+
+  function scenarioHome() {
+    const data = Store.load();
+    const pages = window.INFOScenarios.WEEKS;
+    let html = "<h1>Scenarios</h1>";
+    html += "<p class=\"lede\">Test 2 asks you to apply a rule to a situation. Each week below is the example the professor kept using, then the words that tell you which rule the question wants.</p>";
+    html += '<div class="card"><h2>Scenario mix</h2><p>Sixteen scenario questions from all six weeks. Missed subtopics are more likely to appear, and a miss comes back after a few other questions.</p>';
+    html += '<button class="btn" type="button" data-action="start-scenario-mix">Start scenario mix</button></div>';
+    html += '<div class="week-list">';
+    M.STUDY_ORDER.forEach(function (id) {
+      const page = pages.find(function (item) { return item.week === id; });
+      const w = M.week(id);
+      const st = scenarioStat(data, id);
+      html += '<a class="card week" href="#/scenarios/' + id + '"><span class="badge">' + esc(w.num) + '</span><span><b>' + esc(page.title) + '</b><br><span class="muted">' + esc(w.name) + " · " + st.total + " scenario questions" + (st.acc == null ? "" : " · " + pct(st.acc)) + "</span></span><span>Open</span></a>";
+    });
+    html += "</div>";
+    return html;
+  }
+
+  function scenarioWeek(id) {
+    const page = window.INFOScenarios.week(id);
+    const week = M.week(id);
+    if (!page || !week) return "<p>No scenario for that week.</p>";
+    const data = Store.load();
+    const st = scenarioStat(data, id);
+    let html = '<p class="eyebrow">' + esc(week.num) + " · " + esc(week.name) + '</p><h1>' + esc(page.title) + "</h1>";
+    html += '<p class="lede">' + esc(page.lead) + "</p>";
+    html += '<p><a href="#/scenarios">All scenarios</a></p>';
+    page.scenes.forEach(function (scene) {
+      html += '<section class="card"><h2>' + esc(scene.name) + "</h2><ol>";
+      scene.steps.forEach(function (step) { html += "<li>" + esc(step) + "</li>"; });
+      html += '</ol><p class="source">' + esc(scene.source) + "</p></section>";
+    });
+    html += '<section class="card"><h2>Where each idea shows up</h2><table><tr><th>Idea</th><th>In this scenario</th></tr>';
+    page.rows.forEach(function (row) {
+      html += "<tr><th>" + esc(row[0]) + "</th><td>" + esc(row[1]) + "</td></tr>";
+    });
+    html += "</table>";
+    if (page.diagram && window.INFODiagrams.has(page.diagram)) html += window.INFODiagrams.render(page.diagram);
+    html += "</section>";
+    html += '<section class="card"><h2>How to attack scenario questions</h2><p>Find the clue, then name the concept before you look at the choices.</p><table><tr><th>If you see</th><th>It points to</th></tr>';
+    page.clues.forEach(function (row) {
+      html += "<tr><td>" + esc(row[0]) + "</td><td>" + esc(row[1]) + "</td></tr>";
+    });
+    html += "</table></section>";
+    html += '<section class="card"><h2>Practice this scenario</h2><p>' + st.total + " questions, high priority, mixed multiple choice, ordering, and matching." + (st.acc == null ? "" : " Your accuracy on the ones you have tried: " + pct(st.acc) + ".") + "</p>";
+    html += '<button class="btn" type="button" data-action="start-scenario" data-week="' + esc(id) + '">Start ' + esc(week.num) + " scenarios</button></section>";
+    return html;
+  }
+
   function paint() {
     window.clearInterval(timerId);
     document.body.classList.remove("sheet-mode");
     const r = route();
-    const tab = r.name === "run" ? (live && live.mode === "mock" ? "mock" : "quiz") : (r.name === "home" ? "home" : (["quiz", "mock", "progress"].indexOf(r.name) >= 0 ? r.name : "study"));
+    let tab = "study";
+    if (r.name === "run") {
+      if (live && (live.mode === "scenario" || live.mode === "scenario-mix")) tab = "scenarios";
+      else if (live && live.mode === "mock") tab = "mock";
+      else tab = "quiz";
+    } else if (r.name === "home") tab = "home";
+    else if (r.name === "scenarios") tab = "scenarios";
+    else if (["quiz", "mock", "progress"].indexOf(r.name) >= 0) tab = r.name;
     document.querySelectorAll("[data-tab]").forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-tab") === tab); });
     document.querySelectorAll(".desk-nav a").forEach(function (a) {
       const href = a.getAttribute("href");
@@ -786,9 +866,10 @@
         '<button class="btn" type="button" data-action="start-weak">Start</button>';
     }     else if (r.name === "run") html = runner();
     else if (r.name === "progress") html = progress();
+    else if (r.name === "scenarios") html = r.arg ? scenarioWeek(r.arg) : scenarioHome();
     else html = home();
     main.innerHTML = html;
-    const titles = { home: "INFO Test 2 Prep", quiz: "Quiz · INFO Test 2 Prep", mock: "Mock · INFO Test 2 Prep", progress: "Progress · INFO Test 2 Prep", study: "Study · INFO Test 2 Prep", run: (live && live.title ? live.title + " · " : "") + "INFO Test 2 Prep" };
+    const titles = { home: "INFO Test 2 Prep", quiz: "Quiz · INFO Test 2 Prep", mock: "Mock · INFO Test 2 Prep", scenarios: "Scenarios · INFO Test 2 Prep", progress: "Progress · INFO Test 2 Prep", study: "Study · INFO Test 2 Prep", run: (live && live.title ? live.title + " · " : "") + "INFO Test 2 Prep" };
     document.title = titles[r.name] || "INFO Test 2 Prep";
     if (r.name === "home" || (r.name === "run" && live && live.deadline && !live.done)) {
       timerId = window.setInterval(tick, 250);
@@ -913,6 +994,17 @@
     }
     if (action === "start-adaptive") {
       startSession({ mode: "adaptive", tutor: true, title: "Adaptive practice", questions: adaptiveList() });
+      return;
+    }
+    if (action === "start-scenario") {
+      const week = btn.getAttribute("data-week");
+      const list = Qs.filter(function (q) { return q.scenario && q.week === week; });
+      if (!list.length) return;
+      startSession({ mode: "scenario", tutor: true, title: M.week(week).name + " scenarios", week: week, questions: list });
+      return;
+    }
+    if (action === "start-scenario-mix") {
+      startSession({ mode: "scenario-mix", tutor: true, title: "Scenario mix", questions: scenarioMix(16) });
       return;
     }
     if (action === "start-missed") {

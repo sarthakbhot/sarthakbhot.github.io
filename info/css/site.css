@@ -89,7 +89,7 @@ main { padding: 28px 0 32px; }
 body { padding-bottom: var(--tab); }
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-  display: grid; grid-template-columns: repeat(5, 1fr);
+  display: grid; grid-template-columns: repeat(6, 1fr);
   background: color-mix(in srgb, var(--bg-elev) 92%, transparent);
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--line);
@@ -97,7 +97,7 @@ body { padding-bottom: var(--tab); }
 }
 .tabbar a {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-decoration: none; color: var(--muted); font-size: 0.75rem; gap: 2px; padding: 8px 0;
+  text-decoration: none; color: var(--muted); font-size: 0.68rem; gap: 2px; padding: 8px 2px; text-align: center;
 }
 .tabbar a.active { color: var(--accent); font-weight: 650; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 560; letter-spacing: -0.03em; line-height: 1.15; }
