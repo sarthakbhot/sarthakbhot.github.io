@@ -78,6 +78,43 @@
       };
     }).sort(function (a, b) { return b.yield - a.yield; });
   }
+  function weakness(data, q) {
+    const row = data.questions[q.id];
+    if (!row || !row.maxHalves) return 0.7;
+    let score = 1 - (row.earnedHalves / row.maxHalves);
+    if (row.lastWrong) score += 0.45;
+    return Math.max(0.05, score);
+  }
+
+  function sampleTier(data, tier, count) {
+    let pool = Qs.filter(function (q) { return (q.priority || "high") === tier; });
+    const chosen = [];
+    while (chosen.length < count && pool.length) {
+      let total = 0;
+      const weights = pool.map(function (q) {
+        const topic = M.topic(q.topic);
+        const week = M.week(q.week);
+        const weight = (week ? week.weight : 0.15) * (topic ? topic.share : 0.25) * weakness(data, q);
+        total += weight;
+        return weight;
+      });
+      let roll = Math.random() * total;
+      let index = 0;
+      for (; index < pool.length; index++) {
+        roll -= weights[index];
+        if (roll <= 0) break;
+      }
+      if (index >= pool.length) index = pool.length - 1;
+      chosen.push(pool.splice(index, 1)[0]);
+    }
+    return chosen;
+  }
+
+  function adaptiveList() {
+    const data = Store.load();
+    return sampleTier(data, "high", 9).concat(sampleTier(data, "medium", 3));
+  }
+
   function shuffle(list) {
     return S.shuffle(list, S.mulberry32(S.hashSeed(String(Date.now()) + Math.random())));
   }
@@ -86,7 +123,8 @@
   function startSession(opts) {
     const seed = opts.seed || Date.now().toString(36);
     const rnd = S.mulberry32(S.hashSeed(seed));
-    const items = opts.questions.map(function (q) { return S.prepareQuestion(q, rnd); });
+    const ordered = S.orderByPriority(opts.questions, rnd);
+    const items = ordered.map(function (q) { return S.prepareQuestion(q, rnd); });
     const responses = {};
     items.forEach(function (q) {
       if (q.type === "order") responses[q.id] = q.items.slice();
@@ -106,13 +144,51 @@
 
   function current() { return live && live.items[live.index]; }
 
+  function storedQuestion(q) {
+    if (!q || !q.baseId) return q;
+    const copy = {};
+    Object.keys(q).forEach(function (k) { copy[k] = q[k]; });
+    copy.id = q.baseId;
+    return copy;
+  }
+
   function scoreCurrentInto(data) {
     const q = current();
-    if (!q || live.scored[q.id]) return;
+    if (!q || live.scored[q.id]) return null;
     const result = S.scoreQuestion(q, live.responses[q.id]);
-    Store.recordQuestion(data, q, live.responses[q.id], result);
+    Store.recordQuestion(data, storedQuestion(q), live.responses[q.id], result);
     live.scored[q.id] = true;
     Store.save(data);
+    return result;
+  }
+
+  function insertFollowUp(bankQ, gap) {
+    const fresh = S.prepareQuestion(bankQ, S.mulberry32(S.hashSeed(String(Date.now()) + bankQ.id + live.items.length)));
+    fresh.baseId = bankQ.id;
+    fresh.id = bankQ.id + "~" + live.items.length;
+    if (fresh.type === "order") live.responses[fresh.id] = fresh.items.slice();
+    if (fresh.type === "match") live.responses[fresh.id] = {};
+    const at = Math.min(live.items.length, live.index + gap);
+    live.items.splice(at, 0, fresh);
+  }
+
+  function adaptAfter(q, result) {
+    if (!live || live.mode !== "adaptive" || !result) return;
+    const bank = byId(q.baseId || q.id);
+    if (!bank) return;
+    const used = {};
+    live.items.forEach(function (item) { used[item.baseId || item.id] = true; });
+    if (result.earned < result.max) {
+      insertFollowUp(bank, 4);
+      return;
+    }
+    const related = Qs.filter(function (item) {
+      return item.topic === bank.topic && !used[item.id] && item.priority !== "low";
+    });
+    related.sort(function (a, b) {
+      return (a.priority === "high" ? 0 : 1) - (b.priority === "high" ? 0 : 1);
+    });
+    if (related.length) insertFollowUp(related[0], 2);
   }
 
   function finishSession() {
@@ -121,7 +197,7 @@
     const detail = live.items.map(function (q) {
       const result = S.scoreQuestion(q, live.responses[q.id]);
       if (!live.scored[q.id]) {
-        Store.recordQuestion(data, q, live.responses[q.id], result);
+        Store.recordQuestion(data, storedQuestion(q), live.responses[q.id], result);
         live.scored[q.id] = true;
       }
       return { id: q.id, week: q.week, earned: result.earned, max: result.max };
@@ -373,7 +449,21 @@
       weight += w.marks;
     });
     const hold = weight ? (practiced / weight) * 110 : null;
-    let html = '<div class="card"><h2>Minimum to pass</h2><p>About <b>36%</b> on Test 2 is the pass line used here: about <b>40 / 110</b>. Comfort target: <b>60%</b>, 66 / 110.</p>';
+    const ranked = yields(data);
+    const next = ranked[0];
+    let html = '<div class="card"><h2>Adaptive practice</h2><p>This is the default session. High-priority questions come first. It leans on the subtopics you miss, brings a miss back after a few other questions, and adds a related question when you get one right.</p>';
+    html += "<p><b>Focus next:</b> " + esc(next.num) + " · " + esc(next.name) + (next.acc == null ? " — not tried yet." : " — " + pct(next.acc) + " so far.") + "</p>";
+    html += '<button class="btn" type="button" data-action="start-adaptive">Start adaptive practice</button>';
+    html += "<h3>Weakest topics</h3><ul>";
+    M.STUDY_ORDER.forEach(function (id) {
+      const st = weekStat(data, id);
+      html += "<li><b>" + esc(M.week(id).num) + "</b> " + (st.acc == null ? "not tried" : pct(st.acc)) + "</li>";
+    });
+    ranked.slice(0, 5).forEach(function (t) {
+      html += "<li>" + esc(t.num) + " " + esc(t.name) + " — " + (t.acc == null ? "not tried" : pct(t.acc) + " on " + t.distinct) + "</li>";
+    });
+    html += "</ul></div>";
+    html += '<div class="card"><h2>Minimum to pass</h2><p>About <b>36%</b> on Test 2 is the pass line used here: about <b>40 / 110</b>. Comfort target: <b>60%</b>, 66 / 110.</p>';
     if (hold == null) html += "<p>Answer a week quiz and this estimate will use your accuracy.</p>";
     else {
       html += "<p>If every unpracticed week scored zero: <b>" + marks(floor) + " / 110</b>.</p>";
@@ -775,8 +865,9 @@
     if (action === "check") {
       const q = current();
       if (!q) return;
-      scoreCurrentInto(Store.load());
+      const result = scoreCurrentInto(Store.load());
       live.revealed[q.id] = true;
+      if (result) adaptAfter(q, result);
       saveLive();
       paint();
       return;
@@ -814,10 +905,14 @@
     }
     if (action === "start-week") {
       const week = btn.getAttribute("data-week");
-      let list = shuffle(Qs.filter(function (q) { return q.week === week; }));
+      let list = S.orderByPriority(Qs.filter(function (q) { return q.week === week; }), S.mulberry32(Date.now()));
       const count = btn.getAttribute("data-count");
       if (count !== "all") list = list.slice(0, Number(count));
       startSession({ mode: "quiz", tutor: true, title: M.week(week).name, week: week, questions: list });
+      return;
+    }
+    if (action === "start-adaptive") {
+      startSession({ mode: "adaptive", tutor: true, title: "Adaptive practice", questions: adaptiveList() });
       return;
     }
     if (action === "start-missed") {
@@ -968,8 +1063,9 @@
     } else if (e.key === "Enter") {
       e.preventDefault();
       if (live.tutor && !live.revealed[q.id]) {
-        scoreCurrentInto(Store.load());
+        const result = scoreCurrentInto(Store.load());
         live.revealed[q.id] = true;
+        if (result) adaptAfter(q, result);
         saveLive();
         paint();
       } else if (live.index < live.items.length - 1) {

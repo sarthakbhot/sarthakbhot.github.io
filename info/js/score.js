@@ -134,23 +134,42 @@
       const k = q.week + ":" + q.type;
       (by[k] = by[k] || []).push(q);
     });
+    function tier(q) {
+      return q.priority === "low" ? "low" : (q.priority === "medium" ? "medium" : "high");
+    }
+    function takePreferred(bag, need) {
+      const high = shuffle(bag.filter(function (q) { return tier(q) === "high"; }), rnd);
+      const medium = shuffle(bag.filter(function (q) { return tier(q) === "medium"; }), rnd);
+      const low = shuffle(bag.filter(function (q) { return tier(q) === "low"; }), rnd);
+      return high.concat(medium, low).slice(0, need);
+    }
     const picked = [];
     WEEK_IDS.forEach(function (w) {
       ["mcq", "order", "match"].forEach(function (t) {
         const need = quota[w][t];
-        const bag = shuffle(by[w + ":" + t] || [], rnd);
+        const bag = by[w + ":" + t] || [];
         if (bag.length < need) throw new Error("Draw failed for " + w + " " + t);
-        for (let i = 0; i < need; i++) picked.push(bag[i]);
+        takePreferred(bag, need).forEach(function (q) { picked.push(q); });
       });
     });
-    return { questions: shuffle(picked, rnd), quota: quota, seed: seed };
+    return { questions: orderByPriority(picked, rnd), quota: quota, seed: seed };
+  }
+
+  function orderByPriority(list, rnd) {
+    const random = rnd || mulberry32(hashSeed(String(Date.now())));
+    const tiers = { high: [], medium: [], low: [] };
+    list.forEach(function (q) {
+      const key = q.priority === "low" ? "low" : (q.priority === "medium" ? "medium" : "high");
+      tiers[key].push(q);
+    });
+    return shuffle(tiers.high, random).concat(shuffle(tiers.medium, random), shuffle(tiers.low, random));
   }
 
   function prepareQuestion(q, rnd) {
     if (q.type === "mcq") {
       const options = shuffle(q.options, rnd);
       return {
-        id: q.id, week: q.week, topic: q.topic, type: "mcq", pair: q.pair || "",
+        id: q.id, week: q.week, topic: q.topic, subtopic: q.subtopic || q.topic, priority: q.priority || "high", type: "mcq", pair: q.pair || "",
         prompt: q.prompt, options: options, answer: q.answer,
         rule: q.rule, why: q.why, source: q.source, example: q.example || "", diagram: q.diagram || ""
       };
@@ -164,14 +183,14 @@
         items[1] = tmp;
       }
       return {
-        id: q.id, week: q.week, topic: q.topic, type: "order", pair: q.pair || "",
+        id: q.id, week: q.week, topic: q.topic, subtopic: q.subtopic || q.topic, priority: q.priority || "high", type: "order", pair: q.pair || "",
         prompt: q.prompt, items: items.slice(), correct: q.items.slice(),
         rule: q.rule, why: q.why, source: q.source, example: q.example || "", diagram: q.diagram || ""
       };
     }
     const rights = shuffle(q.pairs.map(function (p) { return p[1]; }), rnd);
     return {
-      id: q.id, week: q.week, topic: q.topic, type: "match", pair: q.pair || "",
+      id: q.id, week: q.week, topic: q.topic, subtopic: q.subtopic || q.topic, priority: q.priority || "high", type: "match", pair: q.pair || "",
       prompt: q.prompt,
       lefts: q.pairs.map(function (p) { return p[0]; }),
       rights: rights,
@@ -216,6 +235,7 @@
     hashSeed: hashSeed,
     shuffle: shuffle,
     drawMock: drawMock,
+    orderByPriority: orderByPriority,
     prepareQuestion: prepareQuestion,
     marksFor: marksFor,
     BASE_QUOTA: BASE_QUOTA,

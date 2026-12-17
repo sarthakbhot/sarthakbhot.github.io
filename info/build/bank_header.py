@@ -10,6 +10,7 @@ def M(week, topic, prompt, options, answer, rule, why, source, example="", diagr
         "week": week, "topic": topic, "type": "mcq", "prompt": prompt,
         "options": options, "answer": answer, "rule": rule, "why": why,
         "source": source, "example": example, "diagram": diagram, "pair": pair,
+        "priority": "high",
     })
 
 def O(week, topic, prompt, items, rule, why, source, example="", diagram="", pair=""):
@@ -19,6 +20,7 @@ def O(week, topic, prompt, items, rule, why, source, example="", diagram="", pai
         "week": week, "topic": topic, "type": "order", "prompt": prompt,
         "items": items, "rule": rule, "why": why, "source": source,
         "example": example, "diagram": diagram, "pair": pair,
+        "priority": "high",
     })
 
 def P(week, topic, prompt, pairs, rule, why, source, example="", diagram="", pair=""):
@@ -32,7 +34,12 @@ def P(week, topic, prompt, pairs, rule, why, source, example="", diagram="", pai
         "week": week, "topic": topic, "type": "match", "prompt": prompt,
         "pairs": pairs, "rule": rule, "why": why, "source": source,
         "example": example, "diagram": diagram, "pair": pair,
+        "priority": "high",
     })
+
+def pri(level):
+    QUESTIONS[-1]["priority"] = level
+    QUESTIONS[-1]["_explicit"] = True
 
 def card(week, front, back, source):
     CARDS.append({"week": week, "front": front, "back": back, "source": source})

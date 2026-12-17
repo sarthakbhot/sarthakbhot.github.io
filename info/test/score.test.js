@@ -69,6 +69,19 @@ test("week banks can fill a mock", () => {
   });
 });
 
+test("mock prefers high priority and keeps that tier first", () => {
+  const drawn = S.drawMock(Qs, 42);
+  let seenMedium = false;
+  drawn.questions.forEach((q) => {
+    if (q.priority === "medium") seenMedium = true;
+    if (seenMedium && q.priority === "high") {
+      throw new Error("high question after a medium one");
+    }
+  });
+  const high = drawn.questions.filter((q) => q.priority === "high").length;
+  assert.ok(high >= 60, "expected mostly high-priority questions, got " + high);
+});
+
 test("exam start is 8:00 America/Toronto on 18 Dec 2026", () => {
   assert.equal(S.examStart().toISOString(), "2026-12-18T13:00:00.000Z");
 });

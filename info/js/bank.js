@@ -18,7 +18,9 @@
     "example": "Saving a document calls OS file services.",
     "diagram": "os-layers",
     "pair": "",
-    "id": "w8-mcq-001"
+    "priority": "high",
+    "id": "w8-mcq-001",
+    "subtopic": "os-services"
   },
   {
     "week": "w8",
@@ -38,7 +40,9 @@
     "example": "The editor on disk is a program. Opening it creates a process.",
     "diagram": "program-process",
     "pair": "program-process",
-    "id": "w8-mcq-002"
+    "priority": "high",
+    "id": "w8-mcq-002",
+    "subtopic": "processes"
   },
   {
     "week": "w8",
@@ -58,7 +62,9 @@
     "example": "Two editor windows are usually two processes, not one shared process.",
     "diagram": "program-process",
     "pair": "program-process",
-    "id": "w8-mcq-003"
+    "priority": "high",
+    "id": "w8-mcq-003",
+    "subtopic": "processes"
   },
   {
     "week": "w8",
@@ -78,7 +84,9 @@
     "example": "Browser, editor, browser, install can take turns on one core.",
     "diagram": "program-process",
     "pair": "",
-    "id": "w8-mcq-004"
+    "priority": "high",
+    "id": "w8-mcq-004",
+    "subtopic": "processes"
   },
   {
     "week": "w8",
@@ -98,7 +106,9 @@
     "example": "An editor waiting for the next keypress can leave CPU time for another app.",
     "diagram": "",
     "pair": "waiting-runnable",
-    "id": "w8-mcq-005"
+    "priority": "high",
+    "id": "w8-mcq-005",
+    "subtopic": "processes"
   },
   {
     "week": "w8",
@@ -118,7 +128,9 @@
     "example": "Copy-Item uses a Windows path. cp uses a forward-slash path.",
     "diagram": "",
     "pair": "",
-    "id": "w8-mcq-006"
+    "priority": "high",
+    "id": "w8-mcq-006",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -138,7 +150,9 @@
     "example": "cp source destination leaves the source file in place.",
     "diagram": "",
     "pair": "cp-rm",
-    "id": "w8-mcq-007"
+    "priority": "high",
+    "id": "w8-mcq-007",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -158,7 +172,9 @@
     "example": "Do not assume every filesystem follows the common default.",
     "diagram": "",
     "pair": "",
-    "id": "w8-mcq-008"
+    "priority": "high",
+    "id": "w8-mcq-008",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -178,7 +194,9 @@
     "example": "If id -u is not 0, prefix the apt command that needs privilege with sudo.",
     "diagram": "apt",
     "pair": "",
-    "id": "w8-mcq-009"
+    "priority": "high",
+    "id": "w8-mcq-009",
+    "subtopic": "packages"
   },
   {
     "week": "w8",
@@ -198,7 +216,9 @@
     "example": "Without the parent, creating source inside a missing os-lab folder would fail.",
     "diagram": "",
     "pair": "",
-    "id": "w8-mcq-010"
+    "priority": "medium",
+    "id": "w8-mcq-010",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -218,7 +238,9 @@
     "example": "cat is what displays the file afterwards. > is what writes it.",
     "diagram": "",
     "pair": "",
-    "id": "w8-mcq-011"
+    "priority": "medium",
+    "id": "w8-mcq-011",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -238,7 +260,9 @@
     "example": "~/os-lab/source/notes.txt is under your home directory, not the disk root.",
     "diagram": "",
     "pair": "",
-    "id": "w8-mcq-012"
+    "priority": "medium",
+    "id": "w8-mcq-012",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -258,7 +282,9 @@
     "example": "Check both folders with ls. You should see one file in source and one in backup.",
     "diagram": "",
     "pair": "cp-rm",
-    "id": "w8-mcq-013"
+    "priority": "high",
+    "id": "w8-mcq-013",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -278,7 +304,9 @@
     "example": "Check pwd and ls the target before you confirm.",
     "diagram": "",
     "pair": "cp-rm",
-    "id": "w8-mcq-014"
+    "priority": "high",
+    "id": "w8-mcq-014",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -298,7 +326,9 @@
     "example": "A wrong relative path fails even when the file exists somewhere else.",
     "diagram": "",
     "pair": "",
-    "id": "w8-mcq-015"
+    "priority": "high",
+    "id": "w8-mcq-015",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -308,7 +338,7 @@
     "options": [
       "The Linux distribution uses a different package manager, such as apk or dnf",
       "The file is read-only",
-      "Your webcam is off",
+      "The path is relative",
       "You forgot to type pwd"
     ],
     "answer": "The Linux distribution uses a different package manager, such as apk or dnf",
@@ -318,7 +348,9 @@
     "example": "JSLinux images vary, so do not assume apt is available there.",
     "diagram": "",
     "pair": "",
-    "id": "w8-mcq-016"
+    "priority": "high",
+    "id": "w8-mcq-016",
+    "subtopic": "packages"
   },
   {
     "week": "w8",
@@ -338,7 +370,9 @@
     "example": "The editor stays a process. It simply is not the one using the CPU during the wait.",
     "diagram": "",
     "pair": "waiting-runnable",
-    "id": "w8-mcq-017"
+    "priority": "high",
+    "id": "w8-mcq-017",
+    "subtopic": "processes"
   },
   {
     "week": "w8",
@@ -358,7 +392,9 @@
     "example": "Typing the wrong case on Ubuntu can miss a file that is actually there.",
     "diagram": "",
     "pair": "",
-    "id": "w8-mcq-018"
+    "priority": "high",
+    "id": "w8-mcq-018",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -378,7 +414,9 @@
     "example": "winget search, winget source update, and winget install --id are the Windows examples.",
     "diagram": "",
     "pair": "",
-    "id": "w8-mcq-019"
+    "priority": "medium",
+    "id": "w8-mcq-019",
+    "subtopic": "packages"
   },
   {
     "week": "w8",
@@ -398,7 +436,9 @@
     "example": "If you stop after apt update, tree is not installed yet.",
     "diagram": "apt",
     "pair": "apt-update-install",
-    "id": "w8-mcq-020"
+    "priority": "high",
+    "id": "w8-mcq-020",
+    "subtopic": "packages"
   },
   {
     "week": "w8",
@@ -418,7 +458,9 @@
     "example": "A missing file, denied access, or a disconnected device can cause different failures.",
     "diagram": "os-layers",
     "pair": "",
-    "id": "w8-mcq-021"
+    "priority": "high",
+    "id": "w8-mcq-021",
+    "subtopic": "os-services"
   },
   {
     "week": "w8",
@@ -438,7 +480,9 @@
     "example": "ls both folders, then cat the backup copy.",
     "diagram": "",
     "pair": "",
-    "id": "w8-mcq-022"
+    "priority": "high",
+    "id": "w8-mcq-022",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -458,7 +502,9 @@
     "example": "Task Manager on Windows and ps or top on Ubuntu help you observe activity.",
     "diagram": "",
     "pair": "",
-    "id": "w8-mcq-023"
+    "priority": "high",
+    "id": "w8-mcq-023",
+    "subtopic": "processes"
   },
   {
     "week": "w8",
@@ -478,7 +524,9 @@
     "example": "Two processes from the same editor each have their own identity.",
     "diagram": "program-process",
     "pair": "program-process",
-    "id": "w8-mcq-024"
+    "priority": "high",
+    "id": "w8-mcq-024",
+    "subtopic": "processes"
   },
   {
     "week": "w8",
@@ -498,7 +546,9 @@
     "example": "pwd, ls, cp, and cat in your home directory do not need sudo. Installing with apt often does.",
     "diagram": "",
     "pair": "",
-    "id": "w8-mcq-025"
+    "priority": "high",
+    "id": "w8-mcq-025",
+    "subtopic": "packages"
   },
   {
     "week": "w8",
@@ -518,7 +568,9 @@
     "example": "The same app-level read can work across supported hardware.",
     "diagram": "os-layers",
     "pair": "",
-    "id": "w8-mcq-026"
+    "priority": "high",
+    "id": "w8-mcq-026",
+    "subtopic": "os-services"
   },
   {
     "week": "w8",
@@ -538,7 +590,9 @@
     "example": "C:\\Users\\Student\\notes.txt is a Windows absolute path.",
     "diagram": "",
     "pair": "absolute-relative",
-    "id": "w8-mcq-027"
+    "priority": "high",
+    "id": "w8-mcq-027",
+    "subtopic": "os-services"
   },
   {
     "week": "w8",
@@ -558,7 +612,9 @@
     "example": "The class focuses on the effect of scheduling, not on memorizing scheduling algorithms.",
     "diagram": "",
     "pair": "",
-    "id": "w8-mcq-028"
+    "priority": "medium",
+    "id": "w8-mcq-028",
+    "subtopic": "processes"
   },
   {
     "week": "w8",
@@ -578,7 +634,9 @@
     "example": "Inspect with apt show before you install.",
     "diagram": "apt",
     "pair": "apt-update-install",
-    "id": "w8-mcq-029"
+    "priority": "high",
+    "id": "w8-mcq-029",
+    "subtopic": "packages"
   },
   {
     "week": "w8",
@@ -598,7 +656,9 @@
     "example": "If a new program will not run, confirm apt finished and run command -v tree or tree --version.",
     "diagram": "",
     "pair": "",
-    "id": "w8-mcq-030"
+    "priority": "high",
+    "id": "w8-mcq-030",
+    "subtopic": "packages"
   },
   {
     "week": "w8",
@@ -618,7 +678,9 @@
     "example": "cat displays text. ls -l lists entries and details.",
     "diagram": "",
     "pair": "",
-    "id": "w8-mcq-031"
+    "priority": "high",
+    "id": "w8-mcq-031",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -638,7 +700,9 @@
     "example": "After deletion, ls the backup folder and the source folder to see which file remains.",
     "diagram": "",
     "pair": "cp-rm",
-    "id": "w8-mcq-032"
+    "priority": "high",
+    "id": "w8-mcq-032",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -658,7 +722,9 @@
     "example": "Retyping a correct path fixes a typo, not a permission refusal.",
     "diagram": "file-read",
     "pair": "",
-    "id": "w8-mcq-033"
+    "priority": "high",
+    "id": "w8-mcq-033",
+    "subtopic": "os-services"
   },
   {
     "week": "w8",
@@ -678,27 +744,9 @@
     "example": "Short turns are shared among runnable work, not among processes that are only waiting.",
     "diagram": "",
     "pair": "waiting-runnable",
-    "id": "w8-mcq-034"
-  },
-  {
-    "week": "w8",
-    "topic": "processes",
-    "type": "mcq",
-    "prompt": "Does this class ask you to memorize CPU scheduling algorithms?",
-    "options": [
-      "No. The focus is the effect of scheduling, not the algorithm names",
-      "Yes. You must name every algorithm",
-      "Yes, but only for the GPU",
-      "Only if id -u prints 0"
-    ],
-    "answer": "No. The focus is the effect of scheduling, not the algorithm names",
-    "rule": "The study notes say the class focuses on the effect of scheduling, not on memorizing scheduling algorithms.",
-    "why": "What you do need is runnable, waiting, short turns, and multiple cores running threads at the same time.",
-    "source": "OS study notes, section 2",
-    "example": "Explain why a waiting editor leaves CPU time for another app.",
-    "diagram": "",
-    "pair": "",
-    "id": "w8-mcq-035"
+    "priority": "high",
+    "id": "w8-mcq-034",
+    "subtopic": "processes"
   },
   {
     "week": "w8",
@@ -707,7 +755,7 @@
     "prompt": "The shell says 'sudo: command not found'. The notes say to check what first?",
     "options": [
       "id -u, because a root shell runs apt without sudo",
-      "The webcam",
+      "apt show tree",
       "rm -i",
       "The graphics driver"
     ],
@@ -718,7 +766,9 @@
     "example": "If id -u prints 0, run apt update and apt install without sudo.",
     "diagram": "",
     "pair": "",
-    "id": "w8-mcq-036"
+    "priority": "high",
+    "id": "w8-mcq-036",
+    "subtopic": "packages"
   },
   {
     "week": "w8",
@@ -738,27 +788,9 @@
     "example": "Do not assume a command from one Unix system exists unchanged on every Linux image.",
     "diagram": "",
     "pair": "",
-    "id": "w8-mcq-037"
-  },
-  {
-    "week": "w8",
-    "topic": "packages",
-    "type": "mcq",
-    "prompt": "What does the lab say about installing sqlite3?",
-    "options": [
-      "sqlite3 --version confirms it launches; creating a database is not required",
-      "You must design a database schema",
-      "sqlite3 replaces apt",
-      "It only works with sudo twice"
-    ],
-    "answer": "sqlite3 --version confirms it launches; creating a database is not required",
-    "rule": "The version output confirms the program launches.",
-    "why": "Omit sudo on a root shell. This class does not require creating a database.",
-    "source": "OS study notes, section 6",
-    "example": "The same verify idea is used for tree --version.",
-    "diagram": "",
-    "pair": "",
-    "id": "w8-mcq-038"
+    "priority": "high",
+    "id": "w8-mcq-037",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -778,7 +810,9 @@
     "example": "File Explorer is the graphical way to list files on Windows.",
     "diagram": "",
     "pair": "",
-    "id": "w8-mcq-039"
+    "priority": "high",
+    "id": "w8-mcq-039",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -798,7 +832,9 @@
     "example": "In a file read, the filesystem and device driver retrieve the stored data.",
     "diagram": "os-layers",
     "pair": "",
-    "id": "w8-mcq-040"
+    "priority": "high",
+    "id": "w8-mcq-040",
+    "subtopic": "os-services"
   },
   {
     "week": "w8",
@@ -818,7 +854,9 @@
     "example": "Installing the editor does not by itself create a process.",
     "diagram": "program-process",
     "pair": "program-process",
-    "id": "w8-mcq-041"
+    "priority": "high",
+    "id": "w8-mcq-041",
+    "subtopic": "processes"
   },
   {
     "week": "w8",
@@ -838,7 +876,9 @@
     "example": "ls -l lists entries and details. It does not print the file's text.",
     "diagram": "",
     "pair": "",
-    "id": "w8-mcq-042"
+    "priority": "high",
+    "id": "w8-mcq-042",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -858,7 +898,9 @@
     "example": "Refresh, then install, then run the installed app to verify.",
     "diagram": "",
     "pair": "apt-update-install",
-    "id": "w8-mcq-043"
+    "priority": "high",
+    "id": "w8-mcq-043",
+    "subtopic": "packages"
   },
   {
     "week": "w8",
@@ -877,7 +919,9 @@
     "example": "If permission is denied, step 4 does not happen, even when the path is correct.",
     "diagram": "file-read",
     "pair": "",
-    "id": "w8-order-044"
+    "priority": "high",
+    "id": "w8-order-044",
+    "subtopic": "os-services"
   },
   {
     "week": "w8",
@@ -896,7 +940,9 @@
     "example": "If tree is already installed, tree --version can still succeed.",
     "diagram": "apt",
     "pair": "apt-update-install",
-    "id": "w8-order-045"
+    "priority": "high",
+    "id": "w8-order-045",
+    "subtopic": "packages"
   },
   {
     "week": "w8",
@@ -915,7 +961,9 @@
     "example": "A silent cp is not proof. cat the backup file.",
     "diagram": "",
     "pair": "",
-    "id": "w8-order-046"
+    "priority": "high",
+    "id": "w8-order-046",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -934,7 +982,9 @@
     "example": "Afterward, the backup copy is gone and the source file is still there if you named only the copy.",
     "diagram": "",
     "pair": "cp-rm",
-    "id": "w8-order-047"
+    "priority": "high",
+    "id": "w8-order-047",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -953,7 +1003,9 @@
     "example": "A permission failure is decided in the OS check, before a successful read returns data.",
     "diagram": "os-layers",
     "pair": "",
-    "id": "w8-order-048"
+    "priority": "high",
+    "id": "w8-order-048",
+    "subtopic": "os-services"
   },
   {
     "week": "w8",
@@ -972,7 +1024,9 @@
     "example": "apt show can sit between update and install when you want package information first.",
     "diagram": "apt",
     "pair": "",
-    "id": "w8-order-049"
+    "priority": "high",
+    "id": "w8-order-049",
+    "subtopic": "packages"
   },
   {
     "week": "w8",
@@ -991,7 +1045,9 @@
     "example": "sudo does not create a missing source file.",
     "diagram": "",
     "pair": "",
-    "id": "w8-order-050"
+    "priority": "high",
+    "id": "w8-order-050",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -1010,7 +1066,9 @@
     "example": "On one core those turns are sequential. On several cores, threads can run at the same time.",
     "diagram": "",
     "pair": "waiting-runnable",
-    "id": "w8-order-051"
+    "priority": "high",
+    "id": "w8-order-051",
+    "subtopic": "processes"
   },
   {
     "week": "w8",
@@ -1041,7 +1099,9 @@
     "example": "Opening the editor twice usually makes two processes from one program.",
     "diagram": "program-process",
     "pair": "program-process",
-    "id": "w8-match-052"
+    "priority": "high",
+    "id": "w8-match-052",
+    "subtopic": "processes"
   },
   {
     "week": "w8",
@@ -1072,7 +1132,9 @@
     "example": "Use pwd and ls before rm -i.",
     "diagram": "",
     "pair": "",
-    "id": "w8-match-053"
+    "priority": "high",
+    "id": "w8-match-053",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -1103,7 +1165,9 @@
     "example": "A correct absolute path can still be permission denied.",
     "diagram": "",
     "pair": "absolute-relative",
-    "id": "w8-match-054"
+    "priority": "high",
+    "id": "w8-match-054",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -1134,7 +1198,9 @@
     "example": "On Windows, winget install --id installs, and you verify by running the app.",
     "diagram": "apt",
     "pair": "apt-update-install",
-    "id": "w8-match-055"
+    "priority": "high",
+    "id": "w8-match-055",
+    "subtopic": "packages"
   },
   {
     "week": "w8",
@@ -1165,7 +1231,9 @@
     "example": "Copying leaves the source. Deleting with rm does not use a recycle bin.",
     "diagram": "",
     "pair": "cp-rm",
-    "id": "w8-match-056"
+    "priority": "high",
+    "id": "w8-match-056",
+    "subtopic": "paths"
   },
   {
     "week": "w8",
@@ -1196,7 +1264,9 @@
     "example": "Disconnected hardware is yet another failure, different from a missing file.",
     "diagram": "os-layers",
     "pair": "",
-    "id": "w8-match-057"
+    "priority": "high",
+    "id": "w8-match-057",
+    "subtopic": "os-services"
   },
   {
     "week": "w8",
@@ -1227,7 +1297,9 @@
     "example": "tree --version is the Ubuntu verify step after install.",
     "diagram": "apt",
     "pair": "",
-    "id": "w8-match-058"
+    "priority": "high",
+    "id": "w8-match-058",
+    "subtopic": "packages"
   },
   {
     "week": "w8",
@@ -1258,7 +1330,9 @@
     "example": "A music player and an editor can both feel responsive on one core.",
     "diagram": "",
     "pair": "",
-    "id": "w8-match-059"
+    "priority": "high",
+    "id": "w8-match-059",
+    "subtopic": "processes"
   },
   {
     "week": "w9",
@@ -1278,7 +1352,9 @@
     "example": "“Reserve a place if a shift has room” still has to say what happens when the shift is full.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-060"
+    "priority": "high",
+    "id": "w9-mcq-060",
+    "subtopic": "lang-concepts"
   },
   {
     "week": "w9",
@@ -1298,7 +1374,9 @@
     "example": "The developer begins with requirements, chooses a design, writes and tests code, then delivers it.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-061"
+    "priority": "high",
+    "id": "w9-mcq-061",
+    "subtopic": "lang-concepts"
   },
   {
     "week": "w9",
@@ -1318,7 +1396,9 @@
     "example": "capacity = 6 is a variable. availableSpots() is a function or method.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-062"
+    "priority": "high",
+    "id": "w9-mcq-062",
+    "subtopic": "lang-concepts"
   },
   {
     "week": "w9",
@@ -1338,7 +1418,9 @@
     "example": "Do not choose a language only because of a paradigm label.",
     "diagram": "paradigms",
     "pair": "",
-    "id": "w9-mcq-063"
+    "priority": "high",
+    "id": "w9-mcq-063",
+    "subtopic": "paradigms"
   },
   {
     "week": "w9",
@@ -1358,7 +1440,9 @@
     "example": "The CSV example can be described in more than one paradigm depending on how the code is organized.",
     "diagram": "",
     "pair": "procedural-functional",
-    "id": "w9-mcq-064"
+    "priority": "high",
+    "id": "w9-mcq-064",
+    "subtopic": "paradigms"
   },
   {
     "week": "w9",
@@ -1378,7 +1462,9 @@
     "example": "A SQL query in a larger Python script does not make the whole solution one paradigm by the language name.",
     "diagram": "paradigms",
     "pair": "",
-    "id": "w9-mcq-065"
+    "priority": "high",
+    "id": "w9-mcq-065",
+    "subtopic": "paradigms"
   },
   {
     "week": "w9",
@@ -1398,7 +1484,9 @@
     "example": "The chain in the notes is requirement, then platform or workflow, then language feature or tool, then choice.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-066"
+    "priority": "high",
+    "id": "w9-mcq-066",
+    "subtopic": "lang-choice"
   },
   {
     "week": "w9",
@@ -1418,7 +1506,9 @@
     "example": "A click on Sign Up that immediately changes the count is the browser example.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-067"
+    "priority": "high",
+    "id": "w9-mcq-067",
+    "subtopic": "lang-choice"
   },
   {
     "week": "w9",
@@ -1438,7 +1528,9 @@
     "example": "The page structure, the look, and the click behaviour are three different jobs.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-068"
+    "priority": "high",
+    "id": "w9-mcq-068",
+    "subtopic": "lang-choice"
   },
   {
     "week": "w9",
@@ -1458,7 +1550,9 @@
     "example": "If the same task became an interactive browser page, the environment would point toward JavaScript instead.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-069"
+    "priority": "high",
+    "id": "w9-mcq-069",
+    "subtopic": "lang-choice"
   },
   {
     "week": "w9",
@@ -1478,7 +1572,9 @@
     "example": "Windows desktop kiosk: C# and the .NET desktop ecosystem. Native iPhone app: Swift and Apple frameworks.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-070"
+    "priority": "high",
+    "id": "w9-mcq-070",
+    "subtopic": "lang-choice"
   },
   {
     "week": "w9",
@@ -1498,7 +1594,9 @@
     "example": "In the smaller lecture example, capacity 4 and 3 volunteers means availableSpots() returns 1.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-071"
+    "priority": "high",
+    "id": "w9-mcq-071",
+    "subtopic": "domain-objects"
   },
   {
     "week": "w9",
@@ -1518,7 +1616,9 @@
     "example": "A volunteer’s favourite music does not matter to shift sign-up. Capacity does.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-072"
+    "priority": "high",
+    "id": "w9-mcq-072",
+    "subtopic": "domain-objects"
   },
   {
     "week": "w9",
@@ -1538,7 +1638,9 @@
     "example": "The prof notes call a screen or button a weaker candidate than the Shift.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-073"
+    "priority": "high",
+    "id": "w9-mcq-073",
+    "subtopic": "domain-objects"
   },
   {
     "week": "w9",
@@ -1558,7 +1660,9 @@
     "example": "availableSpots() and addVolunteer() belong to Shift, not to Sensor.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-074"
+    "priority": "high",
+    "id": "w9-mcq-074",
+    "subtopic": "domain-objects"
   },
   {
     "week": "w9",
@@ -1578,7 +1682,9 @@
     "example": "The activity checklist asks you to confirm each method uses or changes the object's data.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-075"
+    "priority": "high",
+    "id": "w9-mcq-075",
+    "subtopic": "domain-objects"
   },
   {
     "week": "w9",
@@ -1598,7 +1704,9 @@
     "example": "Platform first, then the language, then the object.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-076"
+    "priority": "high",
+    "id": "w9-mcq-076",
+    "subtopic": "lang-choice"
   },
   {
     "week": "w9",
@@ -1618,7 +1726,9 @@
     "example": "Browser events lead to JavaScript. Local CSV files lead to Python.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-077"
+    "priority": "high",
+    "id": "w9-mcq-077",
+    "subtopic": "lang-choice"
   },
   {
     "week": "w9",
@@ -1638,7 +1748,9 @@
     "example": "A Shift with capacity and availableSpots() illustrates object-oriented organization.",
     "diagram": "paradigms",
     "pair": "",
-    "id": "w9-mcq-078"
+    "priority": "high",
+    "id": "w9-mcq-078",
+    "subtopic": "paradigms"
   },
   {
     "week": "w9",
@@ -1658,7 +1770,9 @@
     "example": "Filter invalid readings, then calculate a summary, is the functional example in the study notes.",
     "diagram": "",
     "pair": "procedural-functional",
-    "id": "w9-mcq-079"
+    "priority": "high",
+    "id": "w9-mcq-079",
+    "subtopic": "paradigms"
   },
   {
     "week": "w9",
@@ -1678,7 +1792,9 @@
     "example": "For one sensor, 6, blank, -3, and 18 leave 6 and 18.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-080"
+    "priority": "high",
+    "id": "w9-mcq-080",
+    "subtopic": "domain-objects"
   },
   {
     "week": "w9",
@@ -1698,7 +1814,9 @@
     "example": "Keep this sensor-month group separate from other sensors.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-081"
+    "priority": "high",
+    "id": "w9-mcq-081",
+    "subtopic": "domain-objects"
   },
   {
     "week": "w9",
@@ -1718,7 +1836,9 @@
     "example": "The lecture’s Friday desk with capacity 3 and 2 volunteers returns 1. Use the numbers in the question.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-082"
+    "priority": "high",
+    "id": "w9-mcq-082",
+    "subtopic": "domain-objects"
   },
   {
     "week": "w9",
@@ -1738,7 +1858,9 @@
     "example": "In the charger-style wording: rejection leaves the stored count unchanged.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-083"
+    "priority": "high",
+    "id": "w9-mcq-083",
+    "subtopic": "domain-objects"
   },
   {
     "week": "w9",
@@ -1758,7 +1880,9 @@
     "example": "The language then expresses those decisions precisely.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-084"
+    "priority": "high",
+    "id": "w9-mcq-084",
+    "subtopic": "lang-concepts"
   },
   {
     "week": "w9",
@@ -1778,7 +1902,9 @@
     "example": "Browser, server, and database parts may use different languages.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-085"
+    "priority": "high",
+    "id": "w9-mcq-085",
+    "subtopic": "lang-choice"
   },
   {
     "week": "w9",
@@ -1798,7 +1924,9 @@
     "example": "The query says what result is wanted. It does not list every loop.",
     "diagram": "",
     "pair": "declarative-procedural",
-    "id": "w9-mcq-086"
+    "priority": "high",
+    "id": "w9-mcq-086",
+    "subtopic": "paradigms"
   },
   {
     "week": "w9",
@@ -1818,7 +1946,9 @@
     "example": "Do not reuse the S24 numbers (6 and 4) unless the question gives them.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-087"
+    "priority": "high",
+    "id": "w9-mcq-087",
+    "subtopic": "lang-concepts"
   },
   {
     "week": "w9",
@@ -1838,7 +1968,9 @@
     "example": "A screen is also a weaker object candidate than the Shift.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-088"
+    "priority": "high",
+    "id": "w9-mcq-088",
+    "subtopic": "domain-objects"
   },
   {
     "week": "w9",
@@ -1858,7 +1990,9 @@
     "example": "A loop repeats an operation for every shift or reading.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-089"
+    "priority": "high",
+    "id": "w9-mcq-089",
+    "subtopic": "lang-concepts"
   },
   {
     "week": "w9",
@@ -1878,7 +2012,9 @@
     "example": "Shift, Volunteer, and Event are nouns. Shift is the candidate that has capacity and sign-ups.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-090"
+    "priority": "high",
+    "id": "w9-mcq-090",
+    "subtopic": "domain-objects"
   },
   {
     "week": "w9",
@@ -1898,7 +2034,9 @@
     "example": "These are primary fits for the specified versions of the apps, not universal rules.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-091"
+    "priority": "high",
+    "id": "w9-mcq-091",
+    "subtopic": "lang-choice"
   },
   {
     "week": "w9",
@@ -1918,7 +2056,9 @@
     "example": "The lecture object for the Windows kiosk is InventoryItem.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-092"
+    "priority": "high",
+    "id": "w9-mcq-092",
+    "subtopic": "lang-choice"
   },
   {
     "week": "w9",
@@ -1938,7 +2078,9 @@
     "example": "If the same job is organized as functions that transform values without changing the original data, that organization is functional.",
     "diagram": "",
     "pair": "declarative-procedural",
-    "id": "w9-mcq-093"
+    "priority": "high",
+    "id": "w9-mcq-093",
+    "subtopic": "paradigms"
   },
   {
     "week": "w9",
@@ -1958,7 +2100,9 @@
     "example": "Friday 2 PM guide shift S12 is the instance in the study-note table, with availableSpots() returning 1 when capacity is 4 and volunteers are 3.",
     "diagram": "",
     "pair": "class-object",
-    "id": "w9-mcq-094"
+    "priority": "high",
+    "id": "w9-mcq-094",
+    "subtopic": "domain-objects"
   },
   {
     "week": "w9",
@@ -1978,7 +2122,9 @@
     "example": "HTML, CSS, and JavaScript are not those tools. They are the browser example’s structure, presentation, and behaviour.",
     "diagram": "",
     "pair": "",
-    "id": "w9-mcq-095"
+    "priority": "high",
+    "id": "w9-mcq-095",
+    "subtopic": "lang-concepts"
   },
   {
     "week": "w9",
@@ -1997,7 +2143,9 @@
     "example": "6, blank, -3, and 18 become 6 and 18, average 12.",
     "diagram": "",
     "pair": "",
-    "id": "w9-order-096"
+    "priority": "high",
+    "id": "w9-order-096",
+    "subtopic": "domain-objects"
   },
   {
     "week": "w9",
@@ -2016,7 +2164,9 @@
     "example": "6 - 4 = 2 at the start. After two acceptances the count is 6.",
     "diagram": "",
     "pair": "",
-    "id": "w9-order-097"
+    "priority": "high",
+    "id": "w9-order-097",
+    "subtopic": "domain-objects"
   },
   {
     "week": "w9",
@@ -2035,7 +2185,9 @@
     "example": "Shift is chosen over screen. Capacity is an attribute. availableSpots() is a method.",
     "diagram": "domain",
     "pair": "",
-    "id": "w9-order-098"
+    "priority": "high",
+    "id": "w9-order-098",
+    "subtopic": "domain-objects"
   },
   {
     "week": "w9",
@@ -2054,7 +2206,9 @@
     "example": "S24 with capacity 6 and 4 volunteers is a concrete instance. The invariant is volunteer count <= capacity.",
     "diagram": "",
     "pair": "",
-    "id": "w9-order-099"
+    "priority": "high",
+    "id": "w9-order-099",
+    "subtopic": "domain-objects"
   },
   {
     "week": "w9",
@@ -2073,7 +2227,9 @@
     "example": "Browser clicks, then JavaScript’s event and page update, then JavaScript.",
     "diagram": "",
     "pair": "",
-    "id": "w9-order-100"
+    "priority": "high",
+    "id": "w9-order-100",
+    "subtopic": "lang-choice"
   },
   {
     "week": "w9",
@@ -2092,7 +2248,9 @@
     "example": "Plain English still needs the design stage.",
     "diagram": "",
     "pair": "",
-    "id": "w9-order-101"
+    "priority": "high",
+    "id": "w9-order-101",
+    "subtopic": "lang-concepts"
   },
   {
     "week": "w9",
@@ -2111,7 +2269,9 @@
     "example": "A SQL query is declarative even if another language runs around it.",
     "diagram": "",
     "pair": "",
-    "id": "w9-order-102"
+    "priority": "high",
+    "id": "w9-order-102",
+    "subtopic": "paradigms"
   },
   {
     "week": "w9",
@@ -2130,7 +2290,9 @@
     "example": "6 and 18 average to 12 for that one group.",
     "diagram": "",
     "pair": "",
-    "id": "w9-order-103"
+    "priority": "high",
+    "id": "w9-order-103",
+    "subtopic": "domain-objects"
   },
   {
     "week": "w9",
@@ -2161,7 +2323,9 @@
     "example": "One language may still support more than one of these.",
     "diagram": "paradigms",
     "pair": "procedural-functional",
-    "id": "w9-match-104"
+    "priority": "high",
+    "id": "w9-match-104",
+    "subtopic": "paradigms"
   },
   {
     "week": "w9",
@@ -2192,7 +2356,9 @@
     "example": "These are primary fits, not universal rules.",
     "diagram": "",
     "pair": "",
-    "id": "w9-match-105"
+    "priority": "high",
+    "id": "w9-match-105",
+    "subtopic": "lang-choice"
   },
   {
     "week": "w9",
@@ -2223,7 +2389,9 @@
     "example": "A meaningful method uses or changes the object’s state.",
     "diagram": "",
     "pair": "",
-    "id": "w9-match-106"
+    "priority": "high",
+    "id": "w9-match-106",
+    "subtopic": "domain-objects"
   },
   {
     "week": "w9",
@@ -2254,7 +2422,9 @@
     "example": "A click handler that updates the page is the JavaScript part.",
     "diagram": "",
     "pair": "",
-    "id": "w9-match-107"
+    "priority": "high",
+    "id": "w9-match-107",
+    "subtopic": "lang-concepts"
   },
   {
     "week": "w9",
@@ -2285,7 +2455,9 @@
     "example": "An object keeps related state and behaviour for one entity.",
     "diagram": "",
     "pair": "",
-    "id": "w9-match-108"
+    "priority": "high",
+    "id": "w9-match-108",
+    "subtopic": "lang-concepts"
   },
   {
     "week": "w9",
@@ -2316,7 +2488,9 @@
     "example": "Do not decide from the programming language’s name alone.",
     "diagram": "",
     "pair": "declarative-procedural",
-    "id": "w9-match-109"
+    "priority": "high",
+    "id": "w9-match-109",
+    "subtopic": "paradigms"
   },
   {
     "week": "w9",
@@ -2347,7 +2521,9 @@
     "example": "HTML and CSS complement JavaScript. They are not the behaviour.",
     "diagram": "",
     "pair": "",
-    "id": "w9-match-110"
+    "priority": "high",
+    "id": "w9-match-110",
+    "subtopic": "lang-choice"
   },
   {
     "week": "w9",
@@ -2378,7 +2554,9 @@
     "example": "availableSpots() on S24 returns 2 when capacity is 6.",
     "diagram": "",
     "pair": "",
-    "id": "w9-match-111"
+    "priority": "high",
+    "id": "w9-match-111",
+    "subtopic": "domain-objects"
   },
   {
     "week": "w10",
@@ -2398,7 +2576,9 @@
     "example": "A pilot can send the team back to a requirement.",
     "diagram": "sdlc",
     "pair": "",
-    "id": "w10-mcq-112"
+    "priority": "high",
+    "id": "w10-mcq-112",
+    "subtopic": "sdlc"
   },
   {
     "week": "w10",
@@ -2418,7 +2598,9 @@
     "example": "Both kinds should be verifiable.",
     "diagram": "",
     "pair": "functional-quality",
-    "id": "w10-mcq-113"
+    "priority": "high",
+    "id": "w10-mcq-113",
+    "subtopic": "requirements"
   },
   {
     "week": "w10",
@@ -2438,7 +2620,9 @@
     "example": "If two spreadsheets disagree, find the authoritative source and the update procedure first.",
     "diagram": "",
     "pair": "analysis-design",
-    "id": "w10-mcq-114"
+    "priority": "high",
+    "id": "w10-mcq-114",
+    "subtopic": "sdlc"
   },
   {
     "week": "w10",
@@ -2458,7 +2642,9 @@
     "example": "A user story is “As a student, I want…”. A retrospective is about teamwork.",
     "diagram": "",
     "pair": "",
-    "id": "w10-mcq-115"
+    "priority": "high",
+    "id": "w10-mcq-115",
+    "subtopic": "sdlc"
   },
   {
     "week": "w10",
@@ -2478,7 +2664,9 @@
     "example": "The form plus the inventory is more than one part.",
     "diagram": "",
     "pair": "unit-integration",
-    "id": "w10-mcq-116"
+    "priority": "high",
+    "id": "w10-mcq-116",
+    "subtopic": "sdlc"
   },
   {
     "week": "w10",
@@ -2498,7 +2686,9 @@
     "example": "“Maintenance” does not mean merely keeping a server on.",
     "diagram": "",
     "pair": "",
-    "id": "w10-mcq-117"
+    "priority": "high",
+    "id": "w10-mcq-117",
+    "subtopic": "sdlc"
   },
   {
     "week": "w10",
@@ -2518,7 +2708,9 @@
     "example": "An iteration is a short cycle of planning, building, checking, and learning.",
     "diagram": "",
     "pair": "waterfall-agile",
-    "id": "w10-mcq-118"
+    "priority": "high",
+    "id": "w10-mcq-118",
+    "subtopic": "sdlc"
   },
   {
     "week": "w10",
@@ -2538,7 +2730,9 @@
     "example": "The fully booked workshop that rejects another student and keeps the count unchanged is the same kind of criterion.",
     "diagram": "",
     "pair": "",
-    "id": "w10-mcq-119"
+    "priority": "high",
+    "id": "w10-mcq-119",
+    "subtopic": "requirements"
   },
   {
     "week": "w10",
@@ -2558,7 +2752,9 @@
     "example": "Developers adjust implementation tasks. Delayed reviews as a teamwork issue belong in the Retrospective.",
     "diagram": "scrum",
     "pair": "",
-    "id": "w10-mcq-120"
+    "priority": "high",
+    "id": "w10-mcq-120",
+    "subtopic": "scrum"
   },
   {
     "week": "w10",
@@ -2578,7 +2774,9 @@
     "example": "Make the blocker visible. Protect the Sprint Goal.",
     "diagram": "",
     "pair": "",
-    "id": "w10-mcq-121"
+    "priority": "high",
+    "id": "w10-mcq-121",
+    "subtopic": "scrum"
   },
   {
     "week": "w10",
@@ -2598,7 +2796,9 @@
     "example": "A completed increment must be usable and meet the Definition of Done.",
     "diagram": "",
     "pair": "",
-    "id": "w10-mcq-122"
+    "priority": "high",
+    "id": "w10-mcq-122",
+    "subtopic": "scrum"
   },
   {
     "week": "w10",
@@ -2618,7 +2818,9 @@
     "example": "Stories for the pilot were the availability list and the request form, plus their tasks.",
     "diagram": "",
     "pair": "backlogs",
-    "id": "w10-mcq-123"
+    "priority": "high",
+    "id": "w10-mcq-123",
+    "subtopic": "scrum"
   },
   {
     "week": "w10",
@@ -2638,7 +2840,9 @@
     "example": "A branch is a separate line of changes. A commit records a change. A pull request proposes combining them.",
     "diagram": "github",
     "pair": "pr-done",
-    "id": "w10-mcq-124"
+    "priority": "high",
+    "id": "w10-mcq-124",
+    "subtopic": "github"
   },
   {
     "week": "w10",
@@ -2658,7 +2862,9 @@
     "example": "The selected items plus the goal and the plan are the Sprint Backlog.",
     "diagram": "",
     "pair": "",
-    "id": "w10-mcq-125"
+    "priority": "high",
+    "id": "w10-mcq-125",
+    "subtopic": "scrum"
   },
   {
     "week": "w10",
@@ -2678,7 +2884,9 @@
     "example": "Link the real Issue from the pull request.",
     "diagram": "github",
     "pair": "",
-    "id": "w10-mcq-126"
+    "priority": "high",
+    "id": "w10-mcq-126",
+    "subtopic": "github"
   },
   {
     "week": "w10",
@@ -2698,7 +2906,9 @@
     "example": "After the merge, still verify issue closure and the board status.",
     "diagram": "",
     "pair": "",
-    "id": "w10-mcq-127"
+    "priority": "high",
+    "id": "w10-mcq-127",
+    "subtopic": "github"
   },
   {
     "week": "w10",
@@ -2718,7 +2928,9 @@
     "example": "Opening the pull request only proposes the change.",
     "diagram": "",
     "pair": "",
-    "id": "w10-mcq-128"
+    "priority": "high",
+    "id": "w10-mcq-128",
+    "subtopic": "github"
   },
   {
     "week": "w10",
@@ -2738,7 +2950,9 @@
     "example": "Adjusting implementation tasks belongs with Developers.",
     "diagram": "",
     "pair": "",
-    "id": "w10-mcq-129"
+    "priority": "high",
+    "id": "w10-mcq-129",
+    "subtopic": "scrum"
   },
   {
     "week": "w10",
@@ -2758,7 +2972,9 @@
     "example": "A blocker on inventory data becomes visible, and the plan adapts.",
     "diagram": "scrum",
     "pair": "review-retro",
-    "id": "w10-mcq-130"
+    "priority": "high",
+    "id": "w10-mcq-130",
+    "subtopic": "scrum"
   },
   {
     "week": "w10",
@@ -2778,7 +2994,9 @@
     "example": "Useful when phase sign-off matters and needs are relatively stable.",
     "diagram": "",
     "pair": "waterfall-agile",
-    "id": "w10-mcq-131"
+    "priority": "high",
+    "id": "w10-mcq-131",
+    "subtopic": "sdlc"
   },
   {
     "week": "w10",
@@ -2798,7 +3016,9 @@
     "example": "Both should be verifiable.",
     "diagram": "",
     "pair": "functional-quality",
-    "id": "w10-mcq-132"
+    "priority": "high",
+    "id": "w10-mcq-132",
+    "subtopic": "requirements"
   },
   {
     "week": "w10",
@@ -2818,7 +3038,9 @@
     "example": "An acceptance check can make a quality requirement verifiable too.",
     "diagram": "",
     "pair": "functional-quality",
-    "id": "w10-mcq-133"
+    "priority": "high",
+    "id": "w10-mcq-133",
+    "subtopic": "requirements"
   },
   {
     "week": "w10",
@@ -2838,7 +3060,9 @@
     "example": "The Product Owner orders it.",
     "diagram": "",
     "pair": "backlogs",
-    "id": "w10-mcq-134"
+    "priority": "high",
+    "id": "w10-mcq-134",
+    "subtopic": "scrum"
   },
   {
     "week": "w10",
@@ -2858,7 +3082,9 @@
     "example": "Confirm assumptions with a real user before implementing.",
     "diagram": "",
     "pair": "analysis-design",
-    "id": "w10-mcq-135"
+    "priority": "high",
+    "id": "w10-mcq-135",
+    "subtopic": "sdlc"
   },
   {
     "week": "w10",
@@ -2878,7 +3104,9 @@
     "example": "The count staying unchanged is part of the expected result.",
     "diagram": "",
     "pair": "",
-    "id": "w10-mcq-136"
+    "priority": "high",
+    "id": "w10-mcq-136",
+    "subtopic": "requirements"
   },
   {
     "week": "w10",
@@ -2898,7 +3126,9 @@
     "example": "Choosing an earlier reviewer to reduce delayed reviews belongs in the Retrospective.",
     "diagram": "",
     "pair": "review-retro",
-    "id": "w10-mcq-137"
+    "priority": "high",
+    "id": "w10-mcq-137",
+    "subtopic": "scrum"
   },
   {
     "week": "w10",
@@ -2918,7 +3148,9 @@
     "example": "The author cannot approve their own pull request.",
     "diagram": "github",
     "pair": "pr-done",
-    "id": "w10-mcq-138"
+    "priority": "high",
+    "id": "w10-mcq-138",
+    "subtopic": "github"
   },
   {
     "week": "w10",
@@ -2938,7 +3170,9 @@
     "example": "One loan-app increment can show availability. Another can accept a request.",
     "diagram": "",
     "pair": "waterfall-agile",
-    "id": "w10-mcq-139"
+    "priority": "high",
+    "id": "w10-mcq-139",
+    "subtopic": "sdlc"
   },
   {
     "week": "w10",
@@ -2958,7 +3192,9 @@
     "example": "Done still requires the acceptance criteria and the Definition of Done.",
     "diagram": "github",
     "pair": "",
-    "id": "w10-mcq-140"
+    "priority": "high",
+    "id": "w10-mcq-140",
+    "subtopic": "github"
   },
   {
     "week": "w10",
@@ -2978,7 +3214,9 @@
     "example": "Stories invite conversation. Acceptance criteria guide tests.",
     "diagram": "",
     "pair": "",
-    "id": "w10-mcq-141"
+    "priority": "high",
+    "id": "w10-mcq-141",
+    "subtopic": "requirements"
   },
   {
     "week": "w10",
@@ -2998,7 +3236,9 @@
     "example": "Record a bug as a new backlog item and test the correction.",
     "diagram": "",
     "pair": "",
-    "id": "w10-mcq-142"
+    "priority": "high",
+    "id": "w10-mcq-142",
+    "subtopic": "sdlc"
   },
   {
     "week": "w10",
@@ -3018,7 +3258,9 @@
     "example": "A tester or designer can contribute inside a Scrum Team. Job titles do not change the accountabilities.",
     "diagram": "",
     "pair": "",
-    "id": "w10-mcq-143"
+    "priority": "high",
+    "id": "w10-mcq-143",
+    "subtopic": "scrum"
   },
   {
     "week": "w10",
@@ -3038,7 +3280,9 @@
     "example": "Use a descriptive commit message, such as the lecture’s “Show available laptop models.”",
     "diagram": "github",
     "pair": "",
-    "id": "w10-mcq-144"
+    "priority": "high",
+    "id": "w10-mcq-144",
+    "subtopic": "github"
   },
   {
     "week": "w10",
@@ -3058,7 +3302,9 @@
     "example": "The loan example releases a small pilot with monitoring and support.",
     "diagram": "sdlc",
     "pair": "",
-    "id": "w10-mcq-145"
+    "priority": "high",
+    "id": "w10-mcq-145",
+    "subtopic": "sdlc"
   },
   {
     "week": "w10",
@@ -3078,7 +3324,9 @@
     "example": "The Sprint Review would be the place to inspect the increment with stakeholders.",
     "diagram": "",
     "pair": "review-retro",
-    "id": "w10-mcq-146"
+    "priority": "high",
+    "id": "w10-mcq-146",
+    "subtopic": "scrum"
   },
   {
     "week": "w10",
@@ -3098,7 +3346,9 @@
     "example": "Functional behaviour and quality constraints are both part of that question.",
     "diagram": "",
     "pair": "functional-quality",
-    "id": "w10-mcq-147"
+    "priority": "high",
+    "id": "w10-mcq-147",
+    "subtopic": "requirements"
   },
   {
     "week": "w10",
@@ -3117,7 +3367,9 @@
     "example": "If records disagree, analysis of the authoritative source comes before a new data structure.",
     "diagram": "sdlc",
     "pair": "analysis-design",
-    "id": "w10-order-148"
+    "priority": "high",
+    "id": "w10-order-148",
+    "subtopic": "sdlc"
   },
   {
     "week": "w10",
@@ -3136,7 +3388,9 @@
     "example": "Feedback can send the team back to an earlier activity.",
     "diagram": "sdlc",
     "pair": "",
-    "id": "w10-order-149"
+    "priority": "high",
+    "id": "w10-order-149",
+    "subtopic": "sdlc"
   },
   {
     "week": "w10",
@@ -3155,7 +3409,9 @@
     "example": "The Review is the product. The Retrospective is teamwork.",
     "diagram": "scrum",
     "pair": "review-retro",
-    "id": "w10-order-150"
+    "priority": "high",
+    "id": "w10-order-150",
+    "subtopic": "scrum"
   },
   {
     "week": "w10",
@@ -3174,7 +3430,9 @@
     "example": "After the merge, verify Issue closure and the board, and delete the merged branch if appropriate.",
     "diagram": "github",
     "pair": "pr-done",
-    "id": "w10-order-151"
+    "priority": "high",
+    "id": "w10-order-151",
+    "subtopic": "github"
   },
   {
     "week": "w10",
@@ -3193,7 +3451,9 @@
     "example": "Each completed increment should be usable and meet the quality standard.",
     "diagram": "",
     "pair": "",
-    "id": "w10-order-152"
+    "priority": "high",
+    "id": "w10-order-152",
+    "subtopic": "sdlc"
   },
   {
     "week": "w10",
@@ -3212,7 +3472,9 @@
     "example": "The lecture moves the availability story to In Progress when coding begins.",
     "diagram": "github",
     "pair": "",
-    "id": "w10-order-153"
+    "priority": "high",
+    "id": "w10-order-153",
+    "subtopic": "github"
   },
   {
     "week": "w10",
@@ -3231,7 +3493,9 @@
     "example": "The room-booking scenario uses a down calendar service and a new cancellation request.",
     "diagram": "",
     "pair": "",
-    "id": "w10-order-154"
+    "priority": "high",
+    "id": "w10-order-154",
+    "subtopic": "scrum"
   },
   {
     "week": "w10",
@@ -3250,7 +3514,9 @@
     "example": "Avoid a story such as “Create the database by Friday” when it hides the user value.",
     "diagram": "",
     "pair": "",
-    "id": "w10-order-155"
+    "priority": "high",
+    "id": "w10-order-155",
+    "subtopic": "requirements"
   },
   {
     "week": "w10",
@@ -3281,7 +3547,9 @@
     "example": "Verify the board after the merge.",
     "diagram": "github",
     "pair": "pr-done",
-    "id": "w10-match-156"
+    "priority": "high",
+    "id": "w10-match-156",
+    "subtopic": "github"
   },
   {
     "week": "w10",
@@ -3312,7 +3580,9 @@
     "example": "Mark Done only when acceptance criteria and the Definition of Done are satisfied.",
     "diagram": "scrum",
     "pair": "",
-    "id": "w10-match-157"
+    "priority": "high",
+    "id": "w10-match-157",
+    "subtopic": "scrum"
   },
   {
     "week": "w10",
@@ -3343,7 +3613,9 @@
     "example": "Discussing delayed reviews belongs in the Retrospective.",
     "diagram": "scrum",
     "pair": "review-retro",
-    "id": "w10-match-158"
+    "priority": "high",
+    "id": "w10-match-158",
+    "subtopic": "scrum"
   },
   {
     "week": "w10",
@@ -3374,7 +3646,9 @@
     "example": "Maintenance is not “only keep the server on.”",
     "diagram": "sdlc",
     "pair": "",
-    "id": "w10-match-159"
+    "priority": "high",
+    "id": "w10-match-159",
+    "subtopic": "sdlc"
   },
   {
     "week": "w10",
@@ -3405,7 +3679,9 @@
     "example": "Requirements include both behaviour and quality.",
     "diagram": "",
     "pair": "analysis-design",
-    "id": "w10-match-160"
+    "priority": "high",
+    "id": "w10-match-160",
+    "subtopic": "sdlc"
   },
   {
     "week": "w10",
@@ -3436,7 +3712,9 @@
     "example": "Do not give the priority change to whoever is free to code.",
     "diagram": "scrum",
     "pair": "",
-    "id": "w10-match-161"
+    "priority": "high",
+    "id": "w10-match-161",
+    "subtopic": "scrum"
   },
   {
     "week": "w10",
@@ -3467,7 +3745,9 @@
     "example": "Both the functional and the quality requirement should be verifiable.",
     "diagram": "",
     "pair": "functional-quality",
-    "id": "w10-match-162"
+    "priority": "high",
+    "id": "w10-match-162",
+    "subtopic": "requirements"
   },
   {
     "week": "w10",
@@ -3498,7 +3778,9 @@
     "example": "The lecture moves the availability issue to In Progress when work starts.",
     "diagram": "github",
     "pair": "",
-    "id": "w10-match-163"
+    "priority": "high",
+    "id": "w10-match-163",
+    "subtopic": "github"
   },
   {
     "week": "w11",
@@ -3518,7 +3800,9 @@
     "example": "C13 at 20% is rejected. C12 already On Loan is rejected.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-164"
+    "priority": "high",
+    "id": "w11-mcq-164",
+    "subtopic": "trace-rules"
   },
   {
     "week": "w11",
@@ -3538,7 +3822,9 @@
     "example": "The charger steps find the charger, check the conditions, and only then change state.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-165"
+    "priority": "high",
+    "id": "w11-mcq-165",
+    "subtopic": "oop-model"
   },
   {
     "week": "w11",
@@ -3558,7 +3844,9 @@
     "example": "The plan can say IF both conditions pass THEN approve ELSE reject.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-166"
+    "priority": "high",
+    "id": "w11-mcq-166",
+    "subtopic": "oop-model"
   },
   {
     "week": "w11",
@@ -3578,7 +3866,9 @@
     "example": "The design may need revision when a test reveals a missing rule.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-167"
+    "priority": "high",
+    "id": "w11-mcq-167",
+    "subtopic": "oop-model"
   },
   {
     "week": "w11",
@@ -3598,7 +3888,9 @@
     "example": "A rejection preserves the initial stored state.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-168"
+    "priority": "high",
+    "id": "w11-mcq-168",
+    "subtopic": "trace-rules"
   },
   {
     "week": "w11",
@@ -3618,7 +3910,9 @@
     "example": "C14 at exactly 50% is approved, because “at least” includes 50.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-169"
+    "priority": "high",
+    "id": "w11-mcq-169",
+    "subtopic": "trace-rules"
   },
   {
     "week": "w11",
@@ -3638,7 +3932,9 @@
     "example": "The invariant is no charger has more than one active loan.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-170"
+    "priority": "high",
+    "id": "w11-mcq-170",
+    "subtopic": "trace-rules"
   },
   {
     "week": "w11",
@@ -3658,7 +3954,9 @@
     "example": "Start time and due time are also attributes, not domain objects, in this small model.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-171"
+    "priority": "high",
+    "id": "w11-mcq-171",
+    "subtopic": "oop-model"
   },
   {
     "week": "w11",
@@ -3678,7 +3976,9 @@
     "example": "Charger and Loan are the domain classes in this example.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-172"
+    "priority": "high",
+    "id": "w11-mcq-172",
+    "subtopic": "oop-model"
   },
   {
     "week": "w11",
@@ -3698,7 +3998,9 @@
     "example": "The same noun test is used for Shift and Sensor in the languages notes.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-173"
+    "priority": "high",
+    "id": "w11-mcq-173",
+    "subtopic": "oop-model"
   },
   {
     "week": "w11",
@@ -3718,7 +4020,9 @@
     "example": "loanOut() should check the rules before it changes status.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-174"
+    "priority": "medium",
+    "id": "w11-mcq-174",
+    "subtopic": "oop-model"
   },
   {
     "week": "w11",
@@ -3738,7 +4042,9 @@
     "example": "The museum guide has the same shape: many past records, at most one active lending record.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-175"
+    "priority": "high",
+    "id": "w11-mcq-175",
+    "subtopic": "trace-rules"
   },
   {
     "week": "w11",
@@ -3758,7 +4064,9 @@
     "example": "A defect is a mismatch with the agreed requirement.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-176"
+    "priority": "high",
+    "id": "w11-mcq-176",
+    "subtopic": "testing"
   },
   {
     "week": "w11",
@@ -3778,7 +4086,9 @@
     "example": "Passing selected tests is evidence for those cases, not proof of every behaviour.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-177"
+    "priority": "high",
+    "id": "w11-mcq-177",
+    "subtopic": "testing"
   },
   {
     "week": "w11",
@@ -3798,7 +4108,9 @@
     "example": "A boundary case and an integration case reveal different things.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-178"
+    "priority": "high",
+    "id": "w11-mcq-178",
+    "subtopic": "testing"
   },
   {
     "week": "w11",
@@ -3818,7 +4130,9 @@
     "example": "The stationery request uses the same rule: check quantity, do not reserve, revalidate at completion.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-179"
+    "priority": "high",
+    "id": "w11-mcq-179",
+    "subtopic": "history-price"
   },
   {
     "week": "w11",
@@ -3838,7 +4152,9 @@
     "example": "Ask which object owns the present price and which record must keep the earlier price.",
     "diagram": "price",
     "pair": "current-historical",
-    "id": "w11-mcq-180"
+    "priority": "high",
+    "id": "w11-mcq-180",
+    "subtopic": "history-price"
   },
   {
     "week": "w11",
@@ -3858,7 +4174,9 @@
     "example": "CartLine quantity must be positive.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-181"
+    "priority": "high",
+    "id": "w11-mcq-181",
+    "subtopic": "history-price"
   },
   {
     "week": "w11",
@@ -3878,7 +4196,9 @@
     "example": "Do not invent a payment rule for this case.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-182"
+    "priority": "high",
+    "id": "w11-mcq-182",
+    "subtopic": "history-price"
   },
   {
     "week": "w11",
@@ -3898,7 +4218,9 @@
     "example": "Changing the expected result to match a surprise hides a defect.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-183"
+    "priority": "high",
+    "id": "w11-mcq-183",
+    "subtopic": "testing"
   },
   {
     "week": "w11",
@@ -3918,7 +4240,9 @@
     "example": "Identify the failed condition before you predict a state change.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-184"
+    "priority": "high",
+    "id": "w11-mcq-184",
+    "subtopic": "trace-rules"
   },
   {
     "week": "w11",
@@ -3938,7 +4262,9 @@
     "example": "Success creates a LendingRecord and sets the guide to In Use together.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-185"
+    "priority": "high",
+    "id": "w11-mcq-185",
+    "subtopic": "trace-rules"
   },
   {
     "week": "w11",
@@ -3958,7 +4284,9 @@
     "example": "59 fails the charge rule. 60 meets “at least 60%” if the guide is available.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-186"
+    "priority": "high",
+    "id": "w11-mcq-186",
+    "subtopic": "testing"
   },
   {
     "week": "w11",
@@ -3978,7 +4306,9 @@
     "example": "Keep availability valid while you test the charge numbers.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-187"
+    "priority": "high",
+    "id": "w11-mcq-187",
+    "subtopic": "trace-rules"
   },
   {
     "week": "w11",
@@ -3998,7 +4328,9 @@
     "example": "Completion is all-or-nothing.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-188"
+    "priority": "high",
+    "id": "w11-mcq-188",
+    "subtopic": "history-price"
   },
   {
     "week": "w11",
@@ -4018,7 +4350,9 @@
     "example": "RequestEntry holds an item reference and a positive quantity. It is not the historical price.",
     "diagram": "price",
     "pair": "current-historical",
-    "id": "w11-mcq-189"
+    "priority": "high",
+    "id": "w11-mcq-189",
+    "subtopic": "history-price"
   },
   {
     "week": "w11",
@@ -4038,7 +4372,9 @@
     "example": "The same idea applies to the quantity originally purchased: the historical record keeps it.",
     "diagram": "price",
     "pair": "current-historical",
-    "id": "w11-mcq-190"
+    "priority": "high",
+    "id": "w11-mcq-190",
+    "subtopic": "history-price"
   },
   {
     "week": "w11",
@@ -4058,7 +4394,9 @@
     "example": "If M8 were already In Use, the same 68% would not allow another active record.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-191"
+    "priority": "high",
+    "id": "w11-mcq-191",
+    "subtopic": "trace-rules"
   },
   {
     "week": "w11",
@@ -4078,7 +4416,9 @@
     "example": "A rejection preserves the initial stored state.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-192"
+    "priority": "high",
+    "id": "w11-mcq-192",
+    "subtopic": "trace-rules"
   },
   {
     "week": "w11",
@@ -4098,7 +4438,9 @@
     "example": "The invariant is that one resource cannot have two active lending records.",
     "diagram": "",
     "pair": "encapsulation-abstraction",
-    "id": "w11-mcq-193"
+    "priority": "high",
+    "id": "w11-mcq-193",
+    "subtopic": "oop-model"
   },
   {
     "week": "w11",
@@ -4118,7 +4460,9 @@
     "example": "The charger notes omit sticker colour and desk-drawer location for the same reason.",
     "diagram": "",
     "pair": "encapsulation-abstraction",
-    "id": "w11-mcq-194"
+    "priority": "high",
+    "id": "w11-mcq-194",
+    "subtopic": "oop-model"
   },
   {
     "week": "w11",
@@ -4138,7 +4482,9 @@
     "example": "Campus Cart checkout uses the same rule: one failed line means no Order and no stock change.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-195"
+    "priority": "high",
+    "id": "w11-mcq-195",
+    "subtopic": "history-price"
   },
   {
     "week": "w11",
@@ -4158,7 +4504,9 @@
     "example": "The museum boundary is 60, not 50. Read the rule in the question.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-196"
+    "priority": "high",
+    "id": "w11-mcq-196",
+    "subtopic": "testing"
   },
   {
     "week": "w11",
@@ -4178,7 +4526,9 @@
     "example": "chargePercent is an attribute. canLend() is a method.",
     "diagram": "class-object",
     "pair": "class-object",
-    "id": "w11-mcq-197"
+    "priority": "high",
+    "id": "w11-mcq-197",
+    "subtopic": "oop-model"
   },
   {
     "week": "w11",
@@ -4198,7 +4548,9 @@
     "example": "loanOut() checks availability and battery before status changes.",
     "diagram": "",
     "pair": "encapsulation-abstraction",
-    "id": "w11-mcq-198"
+    "priority": "high",
+    "id": "w11-mcq-198",
+    "subtopic": "oop-model"
   },
   {
     "week": "w11",
@@ -4218,7 +4570,9 @@
     "example": "The price frozen on the order is the checkout price, not the moment the item entered the cart.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-199"
+    "priority": "high",
+    "id": "w11-mcq-199",
+    "subtopic": "history-price"
   },
   {
     "week": "w11",
@@ -4238,7 +4592,9 @@
     "example": "The stationery completion rule is the same shape.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-200"
+    "priority": "high",
+    "id": "w11-mcq-200",
+    "subtopic": "history-price"
   },
   {
     "week": "w11",
@@ -4258,7 +4614,9 @@
     "example": "A regression test repeats a previously failing case after the repair.",
     "diagram": "",
     "pair": "unit-integration",
-    "id": "w11-mcq-201"
+    "priority": "high",
+    "id": "w11-mcq-201",
+    "subtopic": "testing"
   },
   {
     "week": "w11",
@@ -4278,7 +4636,9 @@
     "example": "Passing the new run is evidence for that case, not proof of every behaviour.",
     "diagram": "",
     "pair": "boundary-regression",
-    "id": "w11-mcq-202"
+    "priority": "high",
+    "id": "w11-mcq-202",
+    "subtopic": "testing"
   },
   {
     "week": "w11",
@@ -4298,7 +4658,9 @@
     "example": "Write the start state: available, 59%. The charge condition fails.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-203"
+    "priority": "high",
+    "id": "w11-mcq-203",
+    "subtopic": "trace-rules"
   },
   {
     "week": "w11",
@@ -4318,7 +4680,9 @@
     "example": "Encapsulation is what forces loanOut() to obey the rule.",
     "diagram": "",
     "pair": "encapsulation-abstraction",
-    "id": "w11-mcq-204"
+    "priority": "high",
+    "id": "w11-mcq-204",
+    "subtopic": "oop-model"
   },
   {
     "week": "w11",
@@ -4338,7 +4702,9 @@
     "example": "59, 60, and a clearly sufficient value are the charge comparisons.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-205"
+    "priority": "high",
+    "id": "w11-mcq-205",
+    "subtopic": "testing"
   },
   {
     "week": "w11",
@@ -4358,7 +4724,9 @@
     "example": "The charger invariant is the same idea: at most one active loan.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-206"
+    "priority": "high",
+    "id": "w11-mcq-206",
+    "subtopic": "trace-rules"
   },
   {
     "week": "w11",
@@ -4378,7 +4746,9 @@
     "example": "Adding the entry checks quantity and does not reserve stock.",
     "diagram": "",
     "pair": "",
-    "id": "w11-mcq-207"
+    "priority": "high",
+    "id": "w11-mcq-207",
+    "subtopic": "history-price"
   },
   {
     "week": "w11",
@@ -4397,7 +4767,9 @@
     "example": "M8 available at 68% passes. M8 already In Use fails even at 68%.",
     "diagram": "",
     "pair": "",
-    "id": "w11-order-208"
+    "priority": "high",
+    "id": "w11-order-208",
+    "subtopic": "trace-rules"
   },
   {
     "week": "w11",
@@ -4416,7 +4788,9 @@
     "example": "After a repair, repeat that same case as a regression test.",
     "diagram": "",
     "pair": "",
-    "id": "w11-order-209"
+    "priority": "high",
+    "id": "w11-order-209",
+    "subtopic": "testing"
   },
   {
     "week": "w11",
@@ -4435,7 +4809,9 @@
     "example": "Do not change the expected result just to match the bug.",
     "diagram": "",
     "pair": "",
-    "id": "w11-order-210"
+    "priority": "high",
+    "id": "w11-order-210",
+    "subtopic": "testing"
   },
   {
     "week": "w11",
@@ -4454,7 +4830,9 @@
     "example": "Three folders recorded at CAD 4 stay at CAD 4 if the catalogue later becomes CAD 5.",
     "diagram": "",
     "pair": "",
-    "id": "w11-order-211"
+    "priority": "high",
+    "id": "w11-order-211",
+    "subtopic": "history-price"
   },
   {
     "week": "w11",
@@ -4473,7 +4851,9 @@
     "example": "C12 available at 80% approves. C13 at 20% rejects. C14 at 50% approves. C12 already On Loan rejects.",
     "diagram": "",
     "pair": "",
-    "id": "w11-order-212"
+    "priority": "high",
+    "id": "w11-order-212",
+    "subtopic": "trace-rules"
   },
   {
     "week": "w11",
@@ -4492,7 +4872,9 @@
     "example": "The charger boundary uses 49, 50, and 80 the same way.",
     "diagram": "",
     "pair": "",
-    "id": "w11-order-213"
+    "priority": "high",
+    "id": "w11-order-213",
+    "subtopic": "testing"
   },
   {
     "week": "w11",
@@ -4511,7 +4893,9 @@
     "example": "The museum rule and the charger rule are two different thresholds: 60% and 50%.",
     "diagram": "",
     "pair": "",
-    "id": "w11-order-214"
+    "priority": "high",
+    "id": "w11-order-214",
+    "subtopic": "oop-model"
   },
   {
     "week": "w11",
@@ -4530,7 +4914,9 @@
     "example": "An old order keeps its purchase price if the catalogue changes later.",
     "diagram": "",
     "pair": "",
-    "id": "w11-order-215"
+    "priority": "high",
+    "id": "w11-order-215",
+    "subtopic": "history-price"
   },
   {
     "week": "w11",
@@ -4561,7 +4947,9 @@
     "example": "“Battery is 80%” is a value, not another object.",
     "diagram": "class-object",
     "pair": "class-object",
-    "id": "w11-match-216"
+    "priority": "high",
+    "id": "w11-match-216",
+    "subtopic": "oop-model"
   },
   {
     "week": "w11",
@@ -4592,7 +4980,9 @@
     "example": "Write the expected result before the run.",
     "diagram": "tests",
     "pair": "unit-integration",
-    "id": "w11-match-217"
+    "priority": "high",
+    "id": "w11-match-217",
+    "subtopic": "testing"
   },
   {
     "week": "w11",
@@ -4623,7 +5013,9 @@
     "example": "Three folders at CAD 4 stay CAD 12 even when the catalogue becomes CAD 5.",
     "diagram": "price",
     "pair": "current-historical",
-    "id": "w11-match-218"
+    "priority": "high",
+    "id": "w11-match-218",
+    "subtopic": "history-price"
   },
   {
     "week": "w11",
@@ -4654,7 +5046,9 @@
     "example": "The museum precondition is available and at least 60% charge.",
     "diagram": "",
     "pair": "encapsulation-abstraction",
-    "id": "w11-match-219"
+    "priority": "high",
+    "id": "w11-match-219",
+    "subtopic": "oop-model"
   },
   {
     "week": "w11",
@@ -4685,7 +5079,9 @@
     "example": "One failed line means no Order and no stock change.",
     "diagram": "",
     "pair": "",
-    "id": "w11-match-220"
+    "priority": "high",
+    "id": "w11-match-220",
+    "subtopic": "history-price"
   },
   {
     "week": "w11",
@@ -4716,7 +5112,9 @@
     "example": "Pseudocode does not run by itself.",
     "diagram": "",
     "pair": "",
-    "id": "w11-match-221"
+    "priority": "high",
+    "id": "w11-match-221",
+    "subtopic": "oop-model"
   },
   {
     "week": "w11",
@@ -4747,7 +5145,9 @@
     "example": "Due time on success is two hours after the start.",
     "diagram": "",
     "pair": "",
-    "id": "w11-match-222"
+    "priority": "high",
+    "id": "w11-match-222",
+    "subtopic": "trace-rules"
   },
   {
     "week": "w11",
@@ -4778,7 +5178,9 @@
     "example": "A repaired failing test becomes regression evidence when you repeat it.",
     "diagram": "",
     "pair": "boundary-regression",
-    "id": "w11-match-223"
+    "priority": "high",
+    "id": "w11-match-223",
+    "subtopic": "testing"
   },
   {
     "week": "w11",
@@ -4809,7 +5211,9 @@
     "example": "Stock on SupplyItem is rechecked because the request did not reserve it.",
     "diagram": "price",
     "pair": "current-historical",
-    "id": "w11-match-224"
+    "priority": "high",
+    "id": "w11-match-224",
+    "subtopic": "history-price"
   },
   {
     "week": "w12",
@@ -4829,7 +5233,9 @@
     "example": "As 3D entities, objects can be rotated, viewed from all angles, and scaled.",
     "diagram": "",
     "pair": "",
-    "id": "w12-mcq-225"
+    "priority": "high",
+    "id": "w12-mcq-225",
+    "subtopic": "geometry"
   },
   {
     "week": "w12",
@@ -4849,7 +5255,9 @@
     "example": "A game can still use 3D models even if the screen is flat. Rendering makes the 2D image.",
     "diagram": "",
     "pair": "",
-    "id": "w12-mcq-226"
+    "priority": "high",
+    "id": "w12-mcq-226",
+    "subtopic": "geometry"
   },
   {
     "week": "w12",
@@ -4869,7 +5277,9 @@
     "example": "A cube has 8 vertices and 6 faces.",
     "diagram": "",
     "pair": "",
-    "id": "w12-mcq-227"
+    "priority": "high",
+    "id": "w12-mcq-227",
+    "subtopic": "geometry"
   },
   {
     "week": "w12",
@@ -4889,7 +5299,9 @@
     "example": "A normal is not alpha. A normal describes direction.",
     "diagram": "",
     "pair": "",
-    "id": "w12-mcq-228"
+    "priority": "high",
+    "id": "w12-mcq-228",
+    "subtopic": "geometry"
   },
   {
     "week": "w12",
@@ -4909,7 +5321,9 @@
     "example": "Do not answer “location” for a normal question.",
     "diagram": "",
     "pair": "",
-    "id": "w12-mcq-229"
+    "priority": "high",
+    "id": "w12-mcq-229",
+    "subtopic": "geometry"
   },
   {
     "week": "w12",
@@ -4929,7 +5343,9 @@
     "example": "Rendering later determines pixel colours from the scene, including light and surface.",
     "diagram": "",
     "pair": "",
-    "id": "w12-mcq-230"
+    "priority": "high",
+    "id": "w12-mcq-230",
+    "subtopic": "geometry"
   },
   {
     "week": "w12",
@@ -4949,7 +5365,9 @@
     "example": "A storyboard is an animation plan, not the render.",
     "diagram": "pipeline",
     "pair": "model-render",
-    "id": "w12-mcq-231"
+    "priority": "high",
+    "id": "w12-mcq-231",
+    "subtopic": "pipeline"
   },
   {
     "week": "w12",
@@ -4969,7 +5387,9 @@
     "example": "Rendering has already produced the image that displaying presents.",
     "diagram": "",
     "pair": "",
-    "id": "w12-mcq-232"
+    "priority": "high",
+    "id": "w12-mcq-232",
+    "subtopic": "pipeline"
   },
   {
     "week": "w12",
@@ -4989,7 +5409,9 @@
     "example": "A cube’s mesh has 8 vertices and 6 faces.",
     "diagram": "",
     "pair": "",
-    "id": "w12-mcq-233"
+    "priority": "high",
+    "id": "w12-mcq-233",
+    "subtopic": "geometry"
   },
   {
     "week": "w12",
@@ -5009,7 +5431,9 @@
     "example": "Emission is light the object itself gives off. That is not reflection.",
     "diagram": "",
     "pair": "reflection-refraction",
-    "id": "w12-mcq-234"
+    "priority": "high",
+    "id": "w12-mcq-234",
+    "subtopic": "light"
   },
   {
     "week": "w12",
@@ -5029,7 +5453,9 @@
     "example": "The GPU is not the storyboard and not the scheduler from the operating-system week.",
     "diagram": "",
     "pair": "",
-    "id": "w12-mcq-235"
+    "priority": "medium",
+    "id": "w12-mcq-235",
+    "subtopic": "pipeline"
   },
   {
     "week": "w12",
@@ -5049,7 +5475,9 @@
     "example": "Geometry is the mesh. The texture contributes to surface appearance.",
     "diagram": "",
     "pair": "",
-    "id": "w12-mcq-236"
+    "priority": "high",
+    "id": "w12-mcq-236",
+    "subtopic": "light"
   },
   {
     "week": "w12",
@@ -5069,7 +5497,9 @@
     "example": "The lecture says textures are applied during fragment processing.",
     "diagram": "pipeline",
     "pair": "",
-    "id": "w12-mcq-237"
+    "priority": "high",
+    "id": "w12-mcq-237",
+    "subtopic": "pipeline"
   },
   {
     "week": "w12",
@@ -5089,7 +5519,9 @@
     "example": "In-betweening fills frames. It is not the physics model.",
     "diagram": "motion",
     "pair": "dynamics-kinematics",
-    "id": "w12-mcq-238"
+    "priority": "high",
+    "id": "w12-mcq-238",
+    "subtopic": "animation"
   },
   {
     "week": "w12",
@@ -5109,7 +5541,9 @@
     "example": "The professor’s review asks you to distinguish physics-based motion from joints and appendages.",
     "diagram": "",
     "pair": "dynamics-kinematics",
-    "id": "w12-mcq-239"
+    "priority": "high",
+    "id": "w12-mcq-239",
+    "subtopic": "animation"
   },
   {
     "week": "w12",
@@ -5129,7 +5563,9 @@
     "example": "z out of the screen is toward the viewer, not up.",
     "diagram": "",
     "pair": "",
-    "id": "w12-mcq-240"
+    "priority": "high",
+    "id": "w12-mcq-240",
+    "subtopic": "geometry"
   },
   {
     "week": "w12",
@@ -5149,7 +5585,9 @@
     "example": "WebGL is a JavaScript API for interactive 2D and 3D graphics in a compatible browser, without plug-ins.",
     "diagram": "",
     "pair": "",
-    "id": "w12-mcq-241"
+    "priority": "high",
+    "id": "w12-mcq-241",
+    "subtopic": "geometry"
   },
   {
     "week": "w12",
@@ -5169,7 +5607,9 @@
     "example": "A face is a plane between vertices.",
     "diagram": "",
     "pair": "",
-    "id": "w12-mcq-242"
+    "priority": "high",
+    "id": "w12-mcq-242",
+    "subtopic": "geometry"
   },
   {
     "week": "w12",
@@ -5189,7 +5629,9 @@
     "example": "A mountain or a sphere in the lecture is still a mesh of this kind.",
     "diagram": "",
     "pair": "",
-    "id": "w12-mcq-243"
+    "priority": "high",
+    "id": "w12-mcq-243",
+    "subtopic": "geometry"
   },
   {
     "week": "w12",
@@ -5209,7 +5651,9 @@
     "example": "Specular reflection is the highlight from a smooth surface. Diffuse reflection scatters.",
     "diagram": "",
     "pair": "reflection-refraction",
-    "id": "w12-mcq-244"
+    "priority": "high",
+    "id": "w12-mcq-244",
+    "subtopic": "light"
   },
   {
     "week": "w12",
@@ -5229,7 +5673,9 @@
     "example": "The source associates kinematics with animation variables and motion capture.",
     "diagram": "motion",
     "pair": "dynamics-kinematics",
-    "id": "w12-mcq-245"
+    "priority": "high",
+    "id": "w12-mcq-245",
+    "subtopic": "animation"
   },
   {
     "week": "w12",
@@ -5249,7 +5695,9 @@
     "example": "Fragment processing comes after rasterization and prepares appearance.",
     "diagram": "pipeline",
     "pair": "",
-    "id": "w12-mcq-246"
+    "priority": "high",
+    "id": "w12-mcq-246",
+    "subtopic": "pipeline"
   },
   {
     "week": "w12",
@@ -5269,7 +5717,9 @@
     "example": "Pixels occupy a 2D grid on the screen.",
     "diagram": "pipeline",
     "pair": "",
-    "id": "w12-mcq-247"
+    "priority": "high",
+    "id": "w12-mcq-247",
+    "subtopic": "pipeline"
   },
   {
     "week": "w12",
@@ -5289,7 +5739,9 @@
     "example": "Name the ball as dynamics and the arm pose as kinematics.",
     "diagram": "motion",
     "pair": "dynamics-kinematics",
-    "id": "w12-mcq-248"
+    "priority": "high",
+    "id": "w12-mcq-248",
+    "subtopic": "animation"
   },
   {
     "week": "w12",
@@ -5309,7 +5761,9 @@
     "example": "Plan the storyboard before you fill the gaps.",
     "diagram": "",
     "pair": "",
-    "id": "w12-mcq-249"
+    "priority": "high",
+    "id": "w12-mcq-249",
+    "subtopic": "animation"
   },
   {
     "week": "w12",
@@ -5329,7 +5783,9 @@
     "example": "If the animator sets a start pose and an end pose and then fills the frames between them, those poses are key frames and the fill is in-betweening.",
     "diagram": "animation",
     "pair": "",
-    "id": "w12-mcq-250"
+    "priority": "high",
+    "id": "w12-mcq-250",
+    "subtopic": "animation"
   },
   {
     "week": "w12",
@@ -5349,7 +5805,9 @@
     "example": "Diffuse reflection, elsewhere, means scattered reflected light. Do not mix that sentence with the Phong “like the sun” sentence.",
     "diagram": "",
     "pair": "",
-    "id": "w12-mcq-251"
+    "priority": "high",
+    "id": "w12-mcq-251",
+    "subtopic": "light"
   },
   {
     "week": "w12",
@@ -5369,7 +5827,9 @@
     "example": "If the question says “smooth surface,” answer with specular reflection, not “light bulb.”",
     "diagram": "",
     "pair": "",
-    "id": "w12-mcq-252"
+    "priority": "high",
+    "id": "w12-mcq-252",
+    "subtopic": "light"
   },
   {
     "week": "w12",
@@ -5389,7 +5849,9 @@
     "example": "Texture wrapping repeats an image. That is not a light type.",
     "diagram": "",
     "pair": "ambient-emissive",
-    "id": "w12-mcq-253"
+    "priority": "high",
+    "id": "w12-mcq-253",
+    "subtopic": "light"
   },
   {
     "week": "w12",
@@ -5409,7 +5871,9 @@
     "example": "The Phong slide uses the same emissive wording: light emitted directly by the object.",
     "diagram": "",
     "pair": "ambient-emissive",
-    "id": "w12-mcq-254"
+    "priority": "high",
+    "id": "w12-mcq-254",
+    "subtopic": "light"
   },
   {
     "week": "w12",
@@ -5429,7 +5893,9 @@
     "example": "Both happen around fragment processing, but they are different operations.",
     "diagram": "",
     "pair": "wrap-filter",
-    "id": "w12-mcq-255"
+    "priority": "high",
+    "id": "w12-mcq-255",
+    "subtopic": "light"
   },
   {
     "week": "w12",
@@ -5449,7 +5915,9 @@
     "example": "Do not answer “repeat” for a filtering question.",
     "diagram": "",
     "pair": "wrap-filter",
-    "id": "w12-mcq-256"
+    "priority": "high",
+    "id": "w12-mcq-256",
+    "subtopic": "light"
   },
   {
     "week": "w12",
@@ -5469,7 +5937,9 @@
     "example": "It is not a modeling file format and not a storyboard.",
     "diagram": "",
     "pair": "",
-    "id": "w12-mcq-257"
+    "priority": "medium",
+    "id": "w12-mcq-257",
+    "subtopic": "geometry"
   },
   {
     "week": "w12",
@@ -5489,7 +5959,9 @@
     "example": "Output merging is what produces the final screen result.",
     "diagram": "",
     "pair": "",
-    "id": "w12-mcq-258"
+    "priority": "high",
+    "id": "w12-mcq-258",
+    "subtopic": "pipeline"
   },
   {
     "week": "w12",
@@ -5509,7 +5981,9 @@
     "example": "Pixels are the screen points after the pipeline’s later stage.",
     "diagram": "",
     "pair": "",
-    "id": "w12-mcq-259"
+    "priority": "high",
+    "id": "w12-mcq-259",
+    "subtopic": "pipeline"
   },
   {
     "week": "w12",
@@ -5529,7 +6003,9 @@
     "example": "If the character also drops a ball, the ball’s fall is dynamics.",
     "diagram": "",
     "pair": "",
-    "id": "w12-mcq-260"
+    "priority": "high",
+    "id": "w12-mcq-260",
+    "subtopic": "animation"
   },
   {
     "week": "w12",
@@ -5549,7 +6025,9 @@
     "example": "The bright highlight on the lecture’s reflected-light pictures is the specular idea.",
     "diagram": "",
     "pair": "specular-diffuse",
-    "id": "w12-mcq-261"
+    "priority": "high",
+    "id": "w12-mcq-261",
+    "subtopic": "light"
   },
   {
     "week": "w12",
@@ -5568,7 +6046,9 @@
     "example": "The progression of data is vertices, primitives, fragments, processed fragments, and pixels.",
     "diagram": "pipeline",
     "pair": "",
-    "id": "w12-order-262"
+    "priority": "high",
+    "id": "w12-order-262",
+    "subtopic": "pipeline"
   },
   {
     "week": "w12",
@@ -5587,7 +6067,9 @@
     "example": "A mechanical arm placing a parcel still uses this plan. The arm’s joint positions are kinematics, which is a different question.",
     "diagram": "animation",
     "pair": "",
-    "id": "w12-order-263"
+    "priority": "high",
+    "id": "w12-order-263",
+    "subtopic": "animation"
   },
   {
     "week": "w12",
@@ -5606,7 +6088,9 @@
     "example": "Textures are used while fragments are processed, before the pixels are final.",
     "diagram": "",
     "pair": "",
-    "id": "w12-order-264"
+    "priority": "high",
+    "id": "w12-order-264",
+    "subtopic": "pipeline"
   },
   {
     "week": "w12",
@@ -5625,7 +6109,9 @@
     "example": "Real-time viewing in a game is displaying. Motion-picture storage is also displaying.",
     "diagram": "",
     "pair": "model-render",
-    "id": "w12-order-265"
+    "priority": "high",
+    "id": "w12-order-265",
+    "subtopic": "pipeline"
   },
   {
     "week": "w12",
@@ -5644,7 +6130,9 @@
     "example": "Wrapping repeats. Filtering resizes. They can both be needed.",
     "diagram": "",
     "pair": "wrap-filter",
-    "id": "w12-order-266"
+    "priority": "high",
+    "id": "w12-order-266",
+    "subtopic": "light"
   },
   {
     "week": "w12",
@@ -5663,7 +6151,9 @@
     "example": "Do not call the in-between frames a physics simulation.",
     "diagram": "",
     "pair": "",
-    "id": "w12-order-267"
+    "priority": "high",
+    "id": "w12-order-267",
+    "subtopic": "animation"
   },
   {
     "week": "w12",
@@ -5682,7 +6172,9 @@
     "example": "RGBA colour on a vertex is not the same thing as the mesh.",
     "diagram": "",
     "pair": "",
-    "id": "w12-order-268"
+    "priority": "high",
+    "id": "w12-order-268",
+    "subtopic": "geometry"
   },
   {
     "week": "w12",
@@ -5701,7 +6193,9 @@
     "example": "The GPU can accelerate this work and can also do non-graphics calculations.",
     "diagram": "",
     "pair": "",
-    "id": "w12-order-269"
+    "priority": "high",
+    "id": "w12-order-269",
+    "subtopic": "pipeline"
   },
   {
     "week": "w12",
@@ -5732,7 +6226,9 @@
     "example": "Avars and motion capture sit with kinematics on the lecture slide.",
     "diagram": "motion",
     "pair": "dynamics-kinematics",
-    "id": "w12-match-270"
+    "priority": "high",
+    "id": "w12-match-270",
+    "subtopic": "animation"
   },
   {
     "week": "w12",
@@ -5763,7 +6259,9 @@
     "example": "A pixel is a point on the 2D grid.",
     "diagram": "pipeline",
     "pair": "",
-    "id": "w12-match-271"
+    "priority": "high",
+    "id": "w12-match-271",
+    "subtopic": "pipeline"
   },
   {
     "week": "w12",
@@ -5794,7 +6292,9 @@
     "example": "The Phong slide uses a different list for “diffuse” and “specular” as light types. Read which list the question names.",
     "diagram": "",
     "pair": "specular-diffuse",
-    "id": "w12-match-272"
+    "priority": "high",
+    "id": "w12-match-272",
+    "subtopic": "light"
   },
   {
     "week": "w12",
@@ -5825,7 +6325,9 @@
     "example": "Real-time game viewing is displaying.",
     "diagram": "",
     "pair": "model-render",
-    "id": "w12-match-273"
+    "priority": "high",
+    "id": "w12-match-273",
+    "subtopic": "pipeline"
   },
   {
     "week": "w12",
@@ -5856,7 +6358,9 @@
     "example": "The mesh is made by connecting vertices into faces.",
     "diagram": "",
     "pair": "",
-    "id": "w12-match-274"
+    "priority": "high",
+    "id": "w12-match-274",
+    "subtopic": "geometry"
   },
   {
     "week": "w12",
@@ -5887,7 +6391,9 @@
     "example": "Viewing the finished sequence comes after the in-between frames exist.",
     "diagram": "animation",
     "pair": "",
-    "id": "w12-match-275"
+    "priority": "high",
+    "id": "w12-match-275",
+    "subtopic": "animation"
   },
   {
     "week": "w12",
@@ -5918,7 +6424,9 @@
     "example": "Ambient and emissive are still “scene” versus “the object.”",
     "diagram": "",
     "pair": "ambient-emissive",
-    "id": "w12-match-276"
+    "priority": "high",
+    "id": "w12-match-276",
+    "subtopic": "light"
   },
   {
     "week": "w12",
@@ -5949,7 +6457,9 @@
     "example": "Rasterization is the stage that produces fragments.",
     "diagram": "",
     "pair": "",
-    "id": "w12-match-277"
+    "priority": "high",
+    "id": "w12-match-277",
+    "subtopic": "pipeline"
   },
   {
     "week": "w13",
@@ -5969,7 +6479,9 @@
     "example": "The design is described in a Game Design Document.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-278"
+    "priority": "high",
+    "id": "w13-mcq-278",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -5989,7 +6501,9 @@
     "example": "It is a shared description of what to build, not a billing file.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-279"
+    "priority": "high",
+    "id": "w13-mcq-279",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -6009,7 +6523,9 @@
     "example": "Those are preparation. They are not a substitute for the design document.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-280"
+    "priority": "high",
+    "id": "w13-mcq-280",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -6029,7 +6545,9 @@
     "example": "Building an engine from scratch in the notes uses a language such as C++ and an IDE such as Visual Studio.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-281"
+    "priority": "high",
+    "id": "w13-mcq-281",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -6049,7 +6567,9 @@
     "example": "Image editing is not the same job as rendering the 3D scene.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-282"
+    "priority": "medium",
+    "id": "w13-mcq-282",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -6069,7 +6589,9 @@
     "example": "You can use a ready-made engine or build one from scratch.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-283"
+    "priority": "high",
+    "id": "w13-mcq-283",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -6089,7 +6611,9 @@
     "example": "High-quality graphics are why the lecture says you then need a graphics and animation engine.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-284"
+    "priority": "high",
+    "id": "w13-mcq-284",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -6109,7 +6633,9 @@
     "example": "A polygon is transformed into triangles before hardware rendering.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-285"
+    "priority": "high",
+    "id": "w13-mcq-285",
+    "subtopic": "graphics-net"
   },
   {
     "week": "w13",
@@ -6129,7 +6655,9 @@
     "example": "Complex scenes can contain many triangles. Scene-management structures organize that work.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-286"
+    "priority": "high",
+    "id": "w13-mcq-286",
+    "subtopic": "graphics-net"
   },
   {
     "week": "w13",
@@ -6149,7 +6677,9 @@
     "example": "Do not swap the 2D and 3D methods.",
     "diagram": "",
     "pair": "2d-3d",
-    "id": "w13-mcq-287"
+    "priority": "high",
+    "id": "w13-mcq-287",
+    "subtopic": "graphics-net"
   },
   {
     "week": "w13",
@@ -6169,7 +6699,9 @@
     "example": "The lecture’s slower-paced examples for reliable ordered messages are games such as Ludo and chess.",
     "diagram": "tcpudp",
     "pair": "tcp-udp",
-    "id": "w13-mcq-288"
+    "priority": "high",
+    "id": "w13-mcq-288",
+    "subtopic": "graphics-net"
   },
   {
     "week": "w13",
@@ -6189,7 +6721,9 @@
     "example": "A poor route with the right action is a steering problem.",
     "diagram": "ai",
     "pair": "steer-decide",
-    "id": "w13-mcq-289"
+    "priority": "high",
+    "id": "w13-mcq-289",
+    "subtopic": "game-ai"
   },
   {
     "week": "w13",
@@ -6209,7 +6743,9 @@
     "example": "Motion capture belongs with kinematics in the graphics week, not with this decision list.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-290"
+    "priority": "high",
+    "id": "w13-mcq-290",
+    "subtopic": "game-ai"
   },
   {
     "week": "w13",
@@ -6229,7 +6765,9 @@
     "example": "Irrlicht and Ogre3D are the free-engine examples.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-291"
+    "priority": "high",
+    "id": "w13-mcq-291",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -6249,7 +6787,9 @@
     "example": "UDP does not guarantee arrival or order.",
     "diagram": "tcpudp",
     "pair": "tcp-udp",
-    "id": "w13-mcq-292"
+    "priority": "high",
+    "id": "w13-mcq-292",
+    "subtopic": "graphics-net"
   },
   {
     "week": "w13",
@@ -6269,7 +6809,9 @@
     "example": "Weapons, GUI animation, and special effects are on the lecture list too.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-293"
+    "priority": "high",
+    "id": "w13-mcq-293",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -6289,7 +6831,9 @@
     "example": "OpenGL and Direct3D are the APIs named for this work.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-294"
+    "priority": "high",
+    "id": "w13-mcq-294",
+    "subtopic": "graphics-net"
   },
   {
     "week": "w13",
@@ -6309,7 +6853,9 @@
     "example": "The lecture also calls UDP fast, and lists a maximum buffer of 4096 bytes as a disadvantage.",
     "diagram": "tcpudp",
     "pair": "tcp-udp",
-    "id": "w13-mcq-295"
+    "priority": "high",
+    "id": "w13-mcq-295",
+    "subtopic": "graphics-net"
   },
   {
     "week": "w13",
@@ -6329,7 +6875,9 @@
     "example": "Seeking cover is the decision. The path around an obstacle is steering. The run is locomotion.",
     "diagram": "ai",
     "pair": "steer-decide",
-    "id": "w13-mcq-296"
+    "priority": "high",
+    "id": "w13-mcq-296",
+    "subtopic": "game-ai"
   },
   {
     "week": "w13",
@@ -6349,7 +6897,9 @@
     "example": "Path planning and pattern-based movement are steering examples.",
     "diagram": "ai",
     "pair": "locomotion-steering",
-    "id": "w13-mcq-297"
+    "priority": "high",
+    "id": "w13-mcq-297",
+    "subtopic": "game-ai"
   },
   {
     "week": "w13",
@@ -6369,7 +6919,9 @@
     "example": "Rendering still generates the visual scene. Scene management organizes that work.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-298"
+    "priority": "high",
+    "id": "w13-mcq-298",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -6389,7 +6941,9 @@
     "example": "Implementation comes after that design, using a ready-made engine or one built from scratch.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-299"
+    "priority": "high",
+    "id": "w13-mcq-299",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -6409,7 +6963,9 @@
     "example": "Sequential pictures are not triangles.",
     "diagram": "",
     "pair": "2d-3d",
-    "id": "w13-mcq-300"
+    "priority": "high",
+    "id": "w13-mcq-300",
+    "subtopic": "graphics-net"
   },
   {
     "week": "w13",
@@ -6429,7 +6985,9 @@
     "example": "You can still choose a ready-made engine afterward.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-301"
+    "priority": "high",
+    "id": "w13-mcq-301",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -6449,7 +7007,9 @@
     "example": "Match the task: input, motion, drawing, sound, online play, action choice, or memory.",
     "diagram": "engine",
     "pair": "",
-    "id": "w13-mcq-302"
+    "priority": "high",
+    "id": "w13-mcq-302",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -6469,7 +7029,9 @@
     "example": "The seven are user controls, mathematics and physics, rendering, audio, networking, artificial intelligence, and memory management.",
     "diagram": "engine",
     "pair": "",
-    "id": "w13-mcq-303"
+    "priority": "high",
+    "id": "w13-mcq-303",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -6489,7 +7051,9 @@
     "example": "TCP and UDP are the protocol choices inside that networking discussion.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-304"
+    "priority": "high",
+    "id": "w13-mcq-304",
+    "subtopic": "graphics-net"
   },
   {
     "week": "w13",
@@ -6509,7 +7073,9 @@
     "example": "Performing the run, after a route exists, is locomotion.",
     "diagram": "ai",
     "pair": "locomotion-steering",
-    "id": "w13-mcq-305"
+    "priority": "high",
+    "id": "w13-mcq-305",
+    "subtopic": "game-ai"
   },
   {
     "week": "w13",
@@ -6529,7 +7095,9 @@
     "example": "A rule that selects “seek cover” is decision making even before any route exists.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-306"
+    "priority": "high",
+    "id": "w13-mcq-306",
+    "subtopic": "game-ai"
   },
   {
     "week": "w13",
@@ -6549,7 +7117,9 @@
     "example": "Fast-paced shooters and races are the UDP examples. Chess and Ludo are the TCP examples.",
     "diagram": "tcpudp",
     "pair": "tcp-udp",
-    "id": "w13-mcq-307"
+    "priority": "high",
+    "id": "w13-mcq-307",
+    "subtopic": "graphics-net"
   },
   {
     "week": "w13",
@@ -6569,7 +7139,9 @@
     "example": "A free engine is downloaded and used at no cost. A commercial engine may require a license fee.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-308"
+    "priority": "medium",
+    "id": "w13-mcq-308",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -6589,7 +7161,9 @@
     "example": "You can also build an engine from scratch with C++ and an IDE such as Visual Studio.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-309"
+    "priority": "medium",
+    "id": "w13-mcq-309",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -6609,7 +7183,9 @@
     "example": "An unrealistic fall would point at mathematics and physics, which is a fourth symptom in the matching set.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-310"
+    "priority": "high",
+    "id": "w13-mcq-310",
+    "subtopic": "game-ai"
   },
   {
     "week": "w13",
@@ -6629,7 +7205,9 @@
     "example": "Dynamics, from the graphics week, is the related idea of using physical laws.",
     "diagram": "engine",
     "pair": "",
-    "id": "w13-mcq-311"
+    "priority": "high",
+    "id": "w13-mcq-311",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -6649,7 +7227,9 @@
     "example": "The resulting image is pixels on the screen.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-312"
+    "priority": "high",
+    "id": "w13-mcq-312",
+    "subtopic": "graphics-net"
   },
   {
     "week": "w13",
@@ -6669,7 +7249,9 @@
     "example": "Scene-management structures are the efficiency tool when triangle counts get large.",
     "diagram": "",
     "pair": "",
-    "id": "w13-mcq-313"
+    "priority": "high",
+    "id": "w13-mcq-313",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -6688,7 +7270,9 @@
     "example": "The design document includes story, gameplay, levels, interface, animation, effects, sound, and cut scenes.",
     "diagram": "",
     "pair": "",
-    "id": "w13-order-314"
+    "priority": "high",
+    "id": "w13-order-314",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -6707,7 +7291,9 @@
     "example": "2D games, by contrast, can animate with sequential pictures.",
     "diagram": "",
     "pair": "",
-    "id": "w13-order-315"
+    "priority": "high",
+    "id": "w13-order-315",
+    "subtopic": "graphics-net"
   },
   {
     "week": "w13",
@@ -6726,7 +7312,9 @@
     "example": "A wrong action with a correct route is still a decision-making problem.",
     "diagram": "",
     "pair": "",
-    "id": "w13-order-316"
+    "priority": "high",
+    "id": "w13-order-316",
+    "subtopic": "game-ai"
   },
   {
     "week": "w13",
@@ -6745,7 +7333,9 @@
     "example": "Memory management is still one of the seven components even though it is not this sequence.",
     "diagram": "",
     "pair": "",
-    "id": "w13-order-317"
+    "priority": "high",
+    "id": "w13-order-317",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -6764,7 +7354,9 @@
     "example": "Polygons were converted into those triangles first.",
     "diagram": "",
     "pair": "",
-    "id": "w13-order-318"
+    "priority": "high",
+    "id": "w13-order-318",
+    "subtopic": "graphics-net"
   },
   {
     "week": "w13",
@@ -6783,7 +7375,9 @@
     "example": "An unrealistic fall would be mathematics and physics instead of audio.",
     "diagram": "",
     "pair": "",
-    "id": "w13-order-319"
+    "priority": "high",
+    "id": "w13-order-319",
+    "subtopic": "game-ai"
   },
   {
     "week": "w13",
@@ -6802,7 +7396,9 @@
     "example": "The engine you obtain still has the seven components to account for.",
     "diagram": "",
     "pair": "",
-    "id": "w13-order-320"
+    "priority": "high",
+    "id": "w13-order-320",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -6821,7 +7417,9 @@
     "example": "Do not say UDP guarantees delivery.",
     "diagram": "tcpudp",
     "pair": "tcp-udp",
-    "id": "w13-order-321"
+    "priority": "high",
+    "id": "w13-order-321",
+    "subtopic": "graphics-net"
   },
   {
     "week": "w13",
@@ -6852,7 +7450,9 @@
     "example": "Seek cover, plan around an obstacle, then run.",
     "diagram": "ai",
     "pair": "steer-decide",
-    "id": "w13-match-322"
+    "priority": "high",
+    "id": "w13-match-322",
+    "subtopic": "game-ai"
   },
   {
     "week": "w13",
@@ -6883,7 +7483,9 @@
     "example": "Missing sound is the audio component, not steering.",
     "diagram": "engine",
     "pair": "",
-    "id": "w13-match-323"
+    "priority": "high",
+    "id": "w13-match-323",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -6914,7 +7516,9 @@
     "example": "Locomotion would be the right name if the run itself looked wrong while the route was fine.",
     "diagram": "ai",
     "pair": "",
-    "id": "w13-match-324"
+    "priority": "high",
+    "id": "w13-match-324",
+    "subtopic": "game-ai"
   },
   {
     "week": "w13",
@@ -6945,7 +7549,9 @@
     "example": "Triangles are what those graphics APIs render after polygons are converted.",
     "diagram": "tcpudp",
     "pair": "tcp-udp",
-    "id": "w13-match-325"
+    "priority": "high",
+    "id": "w13-match-325",
+    "subtopic": "graphics-net"
   },
   {
     "week": "w13",
@@ -6976,7 +7582,9 @@
     "example": "A third path is to write the engine from scratch.",
     "diagram": "",
     "pair": "",
-    "id": "w13-match-326"
+    "priority": "high",
+    "id": "w13-match-326",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -7007,7 +7615,9 @@
     "example": "Memory management is a component too, but it is not the fix named for the triangle-count problem.",
     "diagram": "",
     "pair": "",
-    "id": "w13-match-327"
+    "priority": "high",
+    "id": "w13-match-327",
+    "subtopic": "gdd-engine"
   },
   {
     "week": "w13",
@@ -7038,7 +7648,9 @@
     "example": "Fast-paced shooters and races are the UDP game examples.",
     "diagram": "",
     "pair": "tcp-udp",
-    "id": "w13-match-328"
+    "priority": "high",
+    "id": "w13-match-328",
+    "subtopic": "graphics-net"
   },
   {
     "week": "w13",
@@ -7069,7 +7681,4756 @@
     "example": "A correct action with a poor route is steering, not a new decision technique.",
     "diagram": "ai",
     "pair": "locomotion-steering",
-    "id": "w13-match-329"
+    "priority": "high",
+    "id": "w13-match-329",
+    "subtopic": "game-ai"
+  },
+  {
+    "week": "w8",
+    "topic": "os-services",
+    "type": "mcq",
+    "prompt": "In class the operating system was called the government of the computer. What does that picture decide?",
+    "options": [
+      "Applications reach hardware only by going through the OS",
+      "Each application talks to the SSD directly",
+      "The scheduler installs packages",
+      "A driver chooses which thread is runnable"
+    ],
+    "answer": "Applications reach hardware only by going through the OS",
+    "rule": "The OS is the only layer that communicates with the hardware. Everything passes through it.",
+    "why": "Word prepares a page. The OS assigns the printer. The printer does not take orders from Word.",
+    "source": "Lecture Nov 4",
+    "example": "A Python program talks to Python, Python talks to the OS, and the OS talks to the hardware.",
+    "diagram": "os-layers",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-mcq-n001",
+    "subtopic": "os-services"
+  },
+  {
+    "week": "w8",
+    "topic": "os-services",
+    "type": "mcq",
+    "prompt": "Which order of layers matches the Nov 4 explanation?",
+    "options": [
+      "Hardware, then the operating system, then languages and applications",
+      "Applications, then hardware, then the OS",
+      "Drivers, then the scheduler, then apt",
+      "The command line, then the GPU, then the file"
+    ],
+    "answer": "Hardware, then the operating system, then languages and applications",
+    "rule": "Hardware is the first layer. The OS sits on it. Languages and applications sit above the OS.",
+    "why": "Windows, Linux, and macOS were the operating-system examples. Python, Java, and C# were language examples. Word, Excel, and WhatsApp were application examples.",
+    "source": "Lecture Nov 4",
+    "example": "The printer is hardware. The printer driver is software the OS uses.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-mcq-n002",
+    "subtopic": "os-services"
+  },
+  {
+    "week": "w8",
+    "topic": "os-services",
+    "type": "mcq",
+    "prompt": "Microsoft Word is asked to print a page. Who actually sends the job to the printer?",
+    "options": [
+      "The operating system, after Word has prepared the page",
+      "Word, because it owns the document",
+      "The scheduler, because printing uses CPU turns",
+      "apt, because printing is a package"
+    ],
+    "answer": "The operating system, after Word has prepared the page",
+    "rule": "The application prepares the work. The OS assigns the hardware resource.",
+    "why": "Word does not know how to drive the printer. It asks the OS.",
+    "source": "Lecture Nov 4",
+    "example": "The same split is the file read: the app asks, the OS checks, the driver retrieves.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-mcq-n003",
+    "subtopic": "os-services"
+  },
+  {
+    "week": "w8",
+    "topic": "os-services",
+    "type": "mcq",
+    "prompt": "A printer from HP is plugged in. What is the printer driver, in that lecture?",
+    "options": [
+      "Software, supplied for that printer, that the OS uses to talk to the device",
+      "The paper tray",
+      "A runnable thread",
+      "The Windows dir command"
+    ],
+    "answer": "Software, supplied for that printer, that the OS uses to talk to the device",
+    "rule": "A driver is software that communicates with a device on behalf of the OS.",
+    "why": "Without that software the OS cannot give the device its instructions.",
+    "source": "Lecture Nov 4",
+    "example": "The study notes use the same word for the driver in a file read.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-mcq-n004",
+    "subtopic": "os-services"
+  },
+  {
+    "week": "w8",
+    "topic": "os-services",
+    "type": "mcq",
+    "prompt": "The CPU and the printer were both called what, when the OS was described as assigning them?",
+    "options": [
+      "Resources the OS controls: who may use them, and for how long",
+      "Packages",
+      "Relative paths",
+      "Paradigms"
+    ],
+    "answer": "Resources the OS controls: who may use them, and for how long",
+    "rule": "A resource is something applications need and cannot take for themselves.",
+    "why": "The scheduler is how CPU time is handed out. A driver is how a device is reached.",
+    "source": "Lecture Nov 4",
+    "example": "An editor waiting for a keypress is not holding the CPU the whole time.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-mcq-n005",
+    "subtopic": "os-services"
+  },
+  {
+    "week": "w8",
+    "topic": "paths",
+    "type": "mcq",
+    "prompt": "On the Windows command line in the Nov 4 demo, what does dir do?",
+    "options": [
+      "Lists the files in the current place",
+      "Deletes a file after asking",
+      "Installs a package",
+      "Clears the screen"
+    ],
+    "answer": "Lists the files in the current place",
+    "rule": "dir is the Windows command-line list. The graphical list is a window of icons.",
+    "why": "cls clears that command screen. It does not list files.",
+    "source": "Lecture Nov 4",
+    "example": "The study-note pair for listing is Get-ChildItem on Windows and ls on Ubuntu.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-mcq-n006",
+    "subtopic": "paths"
+  },
+  {
+    "week": "w8",
+    "topic": "paths",
+    "type": "mcq",
+    "prompt": "What did cls do in the Windows command-line demonstration?",
+    "options": [
+      "Cleared the command screen",
+      "Copied a file",
+      "Printed the current directory",
+      "Installed tree"
+    ],
+    "answer": "Cleared the command screen",
+    "rule": "cls is a screen command, not a file or package command.",
+    "why": "dir lists names. pwd, on Ubuntu, prints the current directory.",
+    "source": "Lecture Nov 4",
+    "example": "Do not treat cls as rm.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-mcq-n007",
+    "subtopic": "paths"
+  },
+  {
+    "week": "w8",
+    "topic": "os-services",
+    "type": "mcq",
+    "prompt": "A window on the desktop and the command line are, in that lecture, two what?",
+    "options": [
+      "Interfaces to the operating system",
+      "Device drivers",
+      "Package managers",
+      "Schedulers"
+    ],
+    "answer": "Interfaces to the operating system",
+    "rule": "You can ask the OS through a window or by typing a command. The OS is still the layer that acts.",
+    "why": "Opening Word opens one window for that program. dir is a typed command that lists files.",
+    "source": "Lecture Nov 4",
+    "example": "Linux in the same class is the command-line interface for the file tasks.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-mcq-n008",
+    "subtopic": "os-services"
+  },
+  {
+    "week": "w8",
+    "topic": "packages",
+    "type": "mcq",
+    "prompt": "The Linux practice in that class was described as an activity with what stake?",
+    "options": [
+      "A bonus of 0.25% of the final grade, open, without LockDown Browser",
+      "The whole Test 2 mark",
+      "A closed-book quiz worth 20 points",
+      "The graphics pipeline quiz"
+    ],
+    "answer": "A bonus of 0.25% of the final grade, open, without LockDown Browser",
+    "rule": "He separated that activity from the closed tests. Its job was to learn the commands.",
+    "why": "The activity name he gave is w8c1activity. Test 2 itself is a different sitting.",
+    "source": "Lecture Nov 4",
+    "example": "His advice was to try the commands once before looking up the answer.",
+    "diagram": "",
+    "pair": "",
+    "priority": "medium",
+    "id": "w8-mcq-n009",
+    "subtopic": "packages"
+  },
+  {
+    "week": "w8",
+    "topic": "paths",
+    "type": "mcq",
+    "prompt": "He told the class to review the Linux commands by doing which first attempt?",
+    "options": [
+      "Answer once without searching, then check, and use a tool only to understand the command",
+      "Ask for the letter of the answer before reading the command",
+      "Skip pwd and go straight to rm",
+      "Install every package before listing the directory"
+    ],
+    "answer": "Answer once without searching, then check, and use a tool only to understand the command",
+    "rule": "The point of the activity is to know what the command does.",
+    "why": "Searching for the answer first hides whether you can choose pwd, ls, cp, or rm.",
+    "source": "Lecture Nov 4",
+    "example": "The deciding rule is still the command’s job: list, copy, show text, or delete.",
+    "diagram": "",
+    "pair": "",
+    "priority": "medium",
+    "id": "w8-mcq-n010",
+    "subtopic": "paths"
+  },
+  {
+    "week": "w8",
+    "topic": "os-services",
+    "type": "mcq",
+    "prompt": "A program written in Python wants to use the disk. Which chain did he draw?",
+    "options": [
+      "The program, then Python, then the operating system, then the hardware",
+      "The program straight to the hardware",
+      "apt, then the scheduler, then the file name",
+      "The driver, then the relative path, then Python"
+    ],
+    "answer": "The program, then Python, then the operating system, then the hardware",
+    "rule": "The language runtime does not replace the OS. It still asks the OS for the hardware.",
+    "why": "That is why an application can read a file without knowing the SSD model.",
+    "source": "Lecture Nov 4",
+    "example": "The study notes put the same idea in four file-read steps.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-mcq-n011",
+    "subtopic": "os-services"
+  },
+  {
+    "week": "w8",
+    "topic": "processes",
+    "type": "mcq",
+    "prompt": "He said several programs can be open, each in its own window. What is each running program?",
+    "options": [
+      "Its own process, even though one OS is scheduling them",
+      "One shared process for every window",
+      "A package",
+      "A path"
+    ],
+    "answer": "Its own process, even though one OS is scheduling them",
+    "rule": "A process is one running instance. The OS is what shares the CPU among them.",
+    "why": "Word and the slideshow were two programs on the screen at once in the demo.",
+    "source": "Lecture Nov 4",
+    "example": "Starting the same editor twice usually makes two processes.",
+    "diagram": "program-process",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-mcq-n012",
+    "subtopic": "processes"
+  },
+  {
+    "week": "w8",
+    "topic": "paths",
+    "type": "mcq",
+    "prompt": "He walked a Windows path as C:, then folders, then notes.txt. That path is:",
+    "options": [
+      "Absolute, because it starts at the drive",
+      "Relative, because it names a file",
+      "A package name",
+      "A process id"
+    ],
+    "answer": "Absolute, because it starts at the drive",
+    "rule": "An absolute path starts at the system root or a Windows drive.",
+    "why": "notes.txt by itself, with no drive or root, is relative to the current directory.",
+    "source": "Lecture Nov 4",
+    "example": "Ubuntu’s absolute example in the notes is /home/student/os-lab/notes.txt.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-mcq-n013",
+    "subtopic": "paths"
+  },
+  {
+    "week": "w8",
+    "topic": "paths",
+    "type": "mcq",
+    "prompt": "In the terminal demo he used cat while already inside the folder. What was cat for?",
+    "options": [
+      "To show the text stored in the named file",
+      "To create the parent folders",
+      "To refresh package metadata",
+      "To ask before deleting"
+    ],
+    "answer": "To show the text stored in the named file",
+    "rule": "cat displays the text. Being in the folder only changes whether a relative name is enough.",
+    "why": "If the shell is not in that folder, the relative name can miss the file. pwd shows where you are.",
+    "source": "Lecture Nov 4",
+    "example": "After cp, cat the destination. Silence from cp is not proof.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-mcq-n014",
+    "subtopic": "paths"
+  },
+  {
+    "week": "w8",
+    "topic": "os-services",
+    "type": "mcq",
+    "prompt": "He asked how a file request reaches a device. The order he pointed at on the slide was:",
+    "options": [
+      "Application, then OS service, then device driver, then the device",
+      "Device, then the application, then apt",
+      "Scheduler, then the home directory, then cat",
+      "Package metadata, then the printer, then the path"
+    ],
+    "answer": "Application, then OS service, then device driver, then the device",
+    "rule": "The app does not cross to the device by itself.",
+    "why": "The reply comes back to the app as data or as an error.",
+    "source": "Lecture Nov 4",
+    "example": "Permission denied is decided in the OS check, before a successful read returns.",
+    "diagram": "os-layers",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-mcq-n015",
+    "subtopic": "os-services"
+  },
+  {
+    "week": "w8",
+    "topic": "packages",
+    "type": "mcq",
+    "prompt": "Other distributions may use apk or dnf. Why does that matter for the Ubuntu lab commands?",
+    "options": [
+      "apt commands are not interchangeable with another distribution’s package manager",
+      "apk is a safer name for apt update",
+      "dnf is how Ubuntu checks read permission",
+      "You must run both apt and apk on every install"
+    ],
+    "answer": "apt commands are not interchangeable with another distribution’s package manager",
+    "rule": "The package command depends on the distribution.",
+    "why": "apt: command not found means you may not be on Ubuntu’s package manager.",
+    "source": "OS study notes, section 5",
+    "example": "tree --version is still the Ubuntu check after apt install tree.",
+    "diagram": "",
+    "pair": "",
+    "priority": "medium",
+    "id": "w8-mcq-n016",
+    "subtopic": "packages"
+  },
+  {
+    "week": "w8",
+    "topic": "paths",
+    "type": "mcq",
+    "prompt": "Before rm, the notes tell you to print the directory and list the target. Why is the list step required?",
+    "options": [
+      "So you see the exact file name that will be deleted, with no recycle bin to undo it",
+      "Because ls installs the file",
+      "Because pwd changes the permission bits",
+      "Because rm only works on absolute paths"
+    ],
+    "answer": "So you see the exact file name that will be deleted, with no recycle bin to undo it",
+    "rule": "Regular rm does not use a desktop recycle bin.",
+    "why": "rm -i then asks you to type y. The source file stays if you named only the copy.",
+    "source": "Prof study notes, W8 p.3",
+    "example": "A correct folder name does not mean you have named the right file inside it.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-mcq-n017",
+    "subtopic": "paths"
+  },
+  {
+    "week": "w8",
+    "topic": "processes",
+    "type": "mcq",
+    "prompt": "A music player and an editor share one CPU core and both stay responsive. Which explanation matches the notes?",
+    "options": [
+      "Runnable work gets short turns from the scheduler",
+      "Both processes run at the same instant on that one core",
+      "The waiting editor is moved to the GPU",
+      "The OS closes one of them"
+    ],
+    "answer": "Runnable work gets short turns from the scheduler",
+    "rule": "One core does not run every app at the same instant. It shares short turns.",
+    "why": "Several cores can run threads at the same time. That is a different machine.",
+    "source": "Prof study notes, W8 p.2",
+    "example": "If the editor is waiting for a key, it need not hold the CPU.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-mcq-n018",
+    "subtopic": "processes"
+  },
+  {
+    "week": "w8",
+    "topic": "os-services",
+    "type": "mcq",
+    "prompt": "The file is missing, the user is denied, or the device is unplugged. Why are these not one error?",
+    "options": [
+      "Each one fails a different check, so the read stops for a different reason",
+      "The scheduler treats them as the same permission denial",
+      "apt update fixes all three",
+      "A relative path causes all three"
+    ],
+    "answer": "Each one fails a different check, so the read stops for a different reason",
+    "rule": "Data returns only after the relevant checks succeed.",
+    "why": "Retyping a path that is already correct does not change a permission decision.",
+    "source": "Prof study notes, W8 p.2",
+    "example": "Name the failed check before you choose a fix.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-mcq-n019",
+    "subtopic": "os-services"
+  },
+  {
+    "week": "w8",
+    "topic": "packages",
+    "type": "mcq",
+    "prompt": "apt update has finished and tree is not on the machine yet. Which command actually installs it?",
+    "options": [
+      "sudo apt install tree",
+      "apt show tree",
+      "tree --version",
+      "sudo apt update again"
+    ],
+    "answer": "sudo apt install tree",
+    "rule": "update refreshes metadata. show displays information. install installs. --version verifies.",
+    "why": "Omit sudo only when id -u prints 0.",
+    "source": "Prof study notes, W8 p.3",
+    "example": "Stopping after apt update leaves tree uninstalled.",
+    "diagram": "apt",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-mcq-n020",
+    "subtopic": "packages"
+  },
+  {
+    "week": "w8",
+    "topic": "paths",
+    "type": "mcq",
+    "prompt": "cp prints nothing and you need to know whether the backup exists. What do you run?",
+    "options": [
+      "ls on both folders and cat on the destination",
+      "rm -i on the source",
+      "apt show tree",
+      "id -u"
+    ],
+    "answer": "ls on both folders and cat on the destination",
+    "rule": "No message from cp is not proof of success or of failure.",
+    "why": "The source must still be there. cp does not remove it.",
+    "source": "Prof study notes, W8 p.3",
+    "example": "A second cp can overwrite the destination, so look before you repeat it.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-mcq-n021",
+    "subtopic": "paths"
+  },
+  {
+    "week": "w8",
+    "topic": "os-services",
+    "type": "order",
+    "prompt": "Put the printer story from the lecture in order.",
+    "items": [
+      "Word prepares the page to be printed",
+      "Word asks the operating system",
+      "The OS assigns the printer and uses the driver",
+      "The printer receives the instructions from the OS"
+    ],
+    "rule": "The application cannot skip the OS and drive the printer.",
+    "why": "He used this story to show that every hardware request passes through the OS.",
+    "source": "Lecture Nov 4",
+    "example": "A missing driver stops the OS from talking to that printer.",
+    "diagram": "os-layers",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-order-n022",
+    "subtopic": "os-services"
+  },
+  {
+    "week": "w8",
+    "topic": "os-services",
+    "type": "order",
+    "prompt": "Put the software stack he drew, from the bottom, in order.",
+    "items": [
+      "Hardware, such as the disk or a printer",
+      "The operating system",
+      "A language runtime such as Python, if the program needs one",
+      "The application the person is using"
+    ],
+    "rule": "Each upper layer asks the one under it. Only the OS talks to the hardware.",
+    "why": "Word is an application. Python is a language layer. Windows or Linux is the OS.",
+    "source": "Lecture Nov 4",
+    "example": "The file-read steps are the same stack, written as a request.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-order-n023",
+    "subtopic": "os-services"
+  },
+  {
+    "week": "w8",
+    "topic": "packages",
+    "type": "order",
+    "prompt": "You are not root. Put the tree install in the order the notes require.",
+    "items": [
+      "Run id -u and see that it is not 0",
+      "sudo apt update",
+      "sudo apt install tree",
+      "tree --version"
+    ],
+    "rule": "You learn whether sudo is required before the privileged commands, and you verify last.",
+    "why": "apt show can sit between update and install when you want the package description.",
+    "source": "Prof study notes, W8 p.3",
+    "example": "If id -u is 0, drop sudo and keep the same order of update, install, version.",
+    "diagram": "apt",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-order-n024",
+    "subtopic": "packages"
+  },
+  {
+    "week": "w8",
+    "topic": "paths",
+    "type": "order",
+    "prompt": "Put a careful copy in order.",
+    "items": [
+      "pwd, so you know the current directory",
+      "ls, so you see the source file",
+      "cp source destination",
+      "ls and cat on the destination"
+    ],
+    "rule": "You cannot copy a source you have not found, and you cannot trust a silent cp.",
+    "why": "Relative names are resolved from the directory pwd prints.",
+    "source": "OS study notes, section 6",
+    "example": "Then rm -i only the copy, if that is the task.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-order-n025",
+    "subtopic": "paths"
+  },
+  {
+    "week": "w8",
+    "topic": "processes",
+    "type": "order",
+    "prompt": "One core, two programs. Put the scheduling story in order.",
+    "items": [
+      "Both programs have been started, so each is a process",
+      "A process that is waiting does not have to hold the CPU",
+      "The scheduler picks a runnable thread",
+      "That thread gets a short turn, then another runnable thread can run"
+    ],
+    "rule": "The scheduler only hands out time that a waiting process is not required to keep.",
+    "why": "Multiple cores are the case where threads run at the same time.",
+    "source": "Prof study notes, W8 p.2",
+    "example": "Task Manager or ps and top let you see the processes. They are not the scheduler.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-order-n026",
+    "subtopic": "processes"
+  },
+  {
+    "week": "w8",
+    "topic": "os-services",
+    "type": "match",
+    "prompt": "Match each lecture example to the layer it belongs to.",
+    "pairs": [
+      [
+        "The printer hardware",
+        "The device the OS assigns"
+      ],
+      [
+        "The HP printer driver",
+        "Software the OS uses to talk to that device"
+      ],
+      [
+        "Microsoft Word",
+        "An application that prepares the page"
+      ],
+      [
+        "Windows or Linux",
+        "The operating system everything passes through"
+      ]
+    ],
+    "rule": "Hardware, driver, application, and OS are four different layers.",
+    "why": "Word does not print by itself. The driver is not the printer.",
+    "source": "Lecture Nov 4",
+    "example": "Python would sit as a language layer between a Python program and the OS.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-match-n027",
+    "subtopic": "os-services"
+  },
+  {
+    "week": "w8",
+    "topic": "paths",
+    "type": "match",
+    "prompt": "Match each command from the lecture and the notes to its job.",
+    "pairs": [
+      [
+        "dir",
+        "List files from the Windows command line"
+      ],
+      [
+        "cls",
+        "Clear the Windows command screen"
+      ],
+      [
+        "ls",
+        "List files on Ubuntu"
+      ],
+      [
+        "cat",
+        "Show the text in a file"
+      ]
+    ],
+    "rule": "Listing, clearing the screen, and showing text are different jobs.",
+    "why": "cp copies and leaves the source. rm deletes. Neither is in this set.",
+    "source": "Lecture Nov 4",
+    "example": "Get-ChildItem is the other Windows list command in the study notes.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-match-n028",
+    "subtopic": "paths"
+  },
+  {
+    "week": "w8",
+    "topic": "processes",
+    "type": "match",
+    "prompt": "Match each word to the decision it controls.",
+    "pairs": [
+      [
+        "Program",
+        "Stored instructions, including an editor that is not open"
+      ],
+      [
+        "Process",
+        "One running instance, with its own id and at least one thread"
+      ],
+      [
+        "Waiting",
+        "Does not have to occupy the CPU"
+      ],
+      [
+        "Scheduler",
+        "Chooses which runnable thread gets the next turn"
+      ]
+    ],
+    "rule": "Stored, running, waiting, and choosing the turn are four different ideas.",
+    "why": "A driver is not in this set. A driver talks to a device.",
+    "source": "Prof study notes, W8 p.2",
+    "example": "Two launches of one editor are usually two processes.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-match-n029",
+    "subtopic": "processes"
+  },
+  {
+    "week": "w8",
+    "topic": "packages",
+    "type": "match",
+    "prompt": "Match each apt step to what it does not do.",
+    "pairs": [
+      [
+        "apt update",
+        "Refreshes metadata and does not install tree"
+      ],
+      [
+        "apt show tree",
+        "Displays package information and does not install tree"
+      ],
+      [
+        "apt install tree",
+        "Installs tree and is not the version check"
+      ],
+      [
+        "tree --version",
+        "Checks that the command launches and is not the install"
+      ]
+    ],
+    "rule": "Refresh, inspect, install, and verify are four gates.",
+    "why": "sudo is omitted only when id -u is 0. That does not change this order.",
+    "source": "Prof study notes, W8 p.3",
+    "example": "WinGet’s refresh is winget source update, not apt update.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-match-n030",
+    "subtopic": "packages"
+  },
+  {
+    "week": "w8",
+    "topic": "os-services",
+    "type": "match",
+    "prompt": "Match the failure to the check that failed.",
+    "pairs": [
+      [
+        "permission denied on a path that is already correct",
+        "The access check refused the user"
+      ],
+      [
+        "cp says No such file",
+        "The source path does not name an existing file"
+      ],
+      [
+        "the device is disconnected",
+        "The driver cannot retrieve the data from that hardware"
+      ],
+      [
+        "an editor is waiting for a key",
+        "The scheduler may give the CPU to runnable work"
+      ]
+    ],
+    "rule": "Do not repair a permission refusal by retyping a correct path.",
+    "why": "A missing apt command is a different problem: the distribution may not use apt.",
+    "source": "Prof study notes, W8 p.2",
+    "example": "Write the failed check, then the result. Data returns only after the checks pass.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-match-n031",
+    "subtopic": "os-services"
+  },
+  {
+    "week": "w9",
+    "topic": "paradigms",
+    "type": "mcq",
+    "prompt": "He contrasted a procedural solution with an object-oriented one using the volunteer rows. What was the procedural picture?",
+    "options": [
+      "A volunteer is a row, and a separate function reads that row",
+      "A Shift object holds the row and the functions together",
+      "A SQL query states the average without the steps",
+      "The original readings are changed in place"
+    ],
+    "answer": "A volunteer is a row, and a separate function reads that row",
+    "rule": "Procedural work keeps the steps and the data in separate blocks.",
+    "why": "The object-oriented picture puts the data and the operations on one Shift.",
+    "source": "Lecture Nov 11",
+    "example": "A calculator add() that is not attached to the numbers is the same procedural idea.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-mcq-n032",
+    "subtopic": "paradigms"
+  },
+  {
+    "week": "w9",
+    "topic": "paradigms",
+    "type": "mcq",
+    "prompt": "He said Java and C# are examples of languages that support objects, and that Python supports both procedures and objects. What must you still use to name the paradigm?",
+    "options": [
+      "How this solution is organized, not the language name alone",
+      "The operating system",
+      "The file extension",
+      "Whether the program uses apt"
+    ],
+    "answer": "How this solution is organized, not the language name alone",
+    "rule": "One language can hold more than one paradigm.",
+    "why": "SQL was his declarative example because you state the result and not the control steps.",
+    "source": "Lecture Nov 11",
+    "example": "Filtering readings without changing the original list was the functional example.",
+    "diagram": "paradigms",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-mcq-n033",
+    "subtopic": "paradigms"
+  },
+  {
+    "week": "w9",
+    "topic": "lang-choice",
+    "type": "mcq",
+    "prompt": "What two factors did he say to use first when choosing a language?",
+    "options": [
+      "The job of the application, and where that code must run",
+      "The paradigm label, and the number of lines",
+      "The package manager, and the GPU",
+      "The author’s favourite language, and the font"
+    ],
+    "answer": "The job of the application, and where that code must run",
+    "rule": "He called those the two factors. Everything else follows them.",
+    "why": "A browser page that must react to a click points to JavaScript. A local CSV script points to Python.",
+    "source": "Lecture Nov 11",
+    "example": "The Nov 13 class repeated the same pair: language choice, and finding the objects.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-mcq-n034",
+    "subtopic": "lang-choice"
+  },
+  {
+    "week": "w9",
+    "topic": "lang-choice",
+    "type": "mcq",
+    "prompt": "The Nov 13 class used one application for the whole explanation. What was it?",
+    "options": [
+      "A campus-event sign-up app where a student volunteers for a shift",
+      "A laptop-loan desk",
+      "A museum audio guide",
+      "A console Snake game"
+    ],
+    "answer": "A campus-event sign-up app where a student volunteers for a shift",
+    "rule": "He said every lecture is tied to one application, so the words have a meaning.",
+    "why": "A shift in that app is a scheduled work period, such as Saturday welcome desk from 10 to 11.",
+    "source": "Lecture Nov 13",
+    "example": "The laptop loan is the software-engineering application. Do not mix them.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-mcq-n035",
+    "subtopic": "lang-choice"
+  },
+  {
+    "week": "w9",
+    "topic": "domain-objects",
+    "type": "mcq",
+    "prompt": "In that sign-up app, what is the human goal, as he separated it from the program rule?",
+    "options": [
+      "A student wants to reserve a place if the shift has room",
+      "The program checks capacity before it adds a volunteer",
+      "The page is written in HTML",
+      "The average of the readings is 12"
+    ],
+    "answer": "A student wants to reserve a place if the shift has room",
+    "rule": "The human goal is the user’s aim. The program rule is how the computer enforces it.",
+    "why": "The critical program rule is to check capacity before adding the volunteer.",
+    "source": "Lecture Nov 13",
+    "example": "availableSpots() is the method that uses capacity and the current count.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-mcq-n036",
+    "subtopic": "domain-objects"
+  },
+  {
+    "week": "w9",
+    "topic": "domain-objects",
+    "type": "mcq",
+    "prompt": "He said vehicle is a class. When is a car an object rather than still a class?",
+    "options": [
+      "When it is one specific car, such as one plate, not merely a model name",
+      "When it has four wheels",
+      "When the word car is shorter than vehicle",
+      "When it is stored in a CSV file"
+    ],
+    "answer": "When it is one specific car, such as one plate, not merely a model name",
+    "rule": "A class is a kind. An object is one real instance.",
+    "why": "He said Mazda CX-5 is still a class, because many cars share that model. El Sayed is one instance of professor.",
+    "source": "Lecture Nov 11",
+    "example": "Shift is the class. S24 with capacity 6 and 4 volunteers is one object.",
+    "diagram": "class-object",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-mcq-n037",
+    "subtopic": "domain-objects"
+  },
+  {
+    "week": "w9",
+    "topic": "domain-objects",
+    "type": "mcq",
+    "prompt": "He described himself as a professor object. Which pair matches his split of data and behaviour?",
+    "options": [
+      "Name, degree, and college are data; teach and research are behaviours",
+      "Teach is data; the college name is a method",
+      "Both lists are paradigms",
+      "Both lists are package commands"
+    ],
+    "answer": "Name, degree, and college are data; teach and research are behaviours",
+    "rule": "An object keeps state and behaviour together.",
+    "why": "A method is meaningful when it uses or changes that state.",
+    "source": "Lecture Nov 11",
+    "example": "On a Shift, capacity is state and addVolunteer() is behaviour.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-mcq-n038",
+    "subtopic": "domain-objects"
+  },
+  {
+    "week": "w9",
+    "topic": "paradigms",
+    "type": "mcq",
+    "prompt": "He said a SQL query does not make you write how the database finds the rows. Which paradigm is that?",
+    "options": [
+      "Declarative",
+      "Procedural",
+      "A device driver",
+      "A sprint"
+    ],
+    "answer": "Declarative",
+    "rule": "Declarative code states the result. Procedural code writes the control steps.",
+    "why": "His procedural example was a sequence of functions, such as add, kept apart from the data.",
+    "source": "Lecture Nov 11",
+    "example": "The study notes use a SQL average-by-station query as the same idea.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-mcq-n039",
+    "subtopic": "paradigms"
+  },
+  {
+    "week": "w9",
+    "topic": "lang-choice",
+    "type": "mcq",
+    "prompt": "A browser must update the open places as soon as the student clicks Sign Up. Why JavaScript, in his words?",
+    "options": [
+      "The browser understands JavaScript and can respond to the click",
+      "JavaScript is the only language that can store a number",
+      "JavaScript is required for every CSV file",
+      "JavaScript is the Windows desktop language"
+    ],
+    "answer": "The browser understands JavaScript and can respond to the click",
+    "rule": "Where the code runs decides the language.",
+    "why": "HTML is the structure of that page. CSS is the presentation. They do not handle the click.",
+    "source": "Lecture Nov 11",
+    "example": "If the same task became a local CSV summary, he switched the recommendation to Python.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-mcq-n040",
+    "subtopic": "lang-choice"
+  },
+  {
+    "week": "w9",
+    "topic": "lang-choice",
+    "type": "mcq",
+    "prompt": "He tied C# to which job?",
+    "options": [
+      "A Windows desktop program, such as a local inventory screen",
+      "A native iPhone app",
+      "A SQL report that only states the result",
+      "Reading a file permission"
+    ],
+    "answer": "A Windows desktop program, such as a local inventory screen",
+    "rule": "C# was the fit for a Windows-only desktop inventory because of where it runs.",
+    "why": "Swift was the native iPhone fit. JavaScript was the browser fit.",
+    "source": "Lecture Nov 11",
+    "example": "These are fits for the stated job, not a rule that no other language could be justified.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-mcq-n041",
+    "subtopic": "lang-choice"
+  },
+  {
+    "week": "w9",
+    "topic": "domain-objects",
+    "type": "mcq",
+    "prompt": "Saturday welcome desk, 10 to 11, is used as what in the sign-up explanation?",
+    "options": [
+      "One shift: a scheduled block of work with a role, a time, and places",
+      "A class named Desk",
+      "A paradigm",
+      "A quality requirement"
+    ],
+    "answer": "One shift: a scheduled block of work with a role, a time, and places",
+    "rule": "The shift is the domain object. The screen that lists shifts is a weaker candidate.",
+    "why": "The app records the student and updates the open places only when the rule allows it.",
+    "source": "Lecture Nov 13",
+    "example": "Capacity and the volunteer count are the state that availableSpots() uses.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-mcq-n042",
+    "subtopic": "domain-objects"
+  },
+  {
+    "week": "w9",
+    "topic": "lang-concepts",
+    "type": "mcq",
+    "prompt": "He said a program is instructions for the computer. Why does a sentence like “reserve a place if there is room” still need design?",
+    "options": [
+      "The sentence does not yet say how capacity is checked or what happens when the shift is full",
+      "Plain English runs as the program",
+      "The operating system chooses the language",
+      "A paradigm replaces the requirement"
+    ],
+    "answer": "The sentence does not yet say how capacity is checked or what happens when the shift is full",
+    "rule": "A natural-language request still needs design decisions.",
+    "why": "The program rule he wanted was: check capacity before adding the volunteer.",
+    "source": "Lecture Nov 13",
+    "example": "The study notes use the same warning on page 4.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-mcq-n043",
+    "subtopic": "lang-concepts"
+  },
+  {
+    "week": "w9",
+    "topic": "paradigms",
+    "type": "mcq",
+    "prompt": "Functional programming, as he defined it beside the other three, does what with the readings?",
+    "options": [
+      "Transforms the collection, for example by filtering and averaging, without changing the original list",
+      "Stores volunteers as rows and calls a separate function",
+      "States a SQL result and hides the steps",
+      "Puts capacity and addVolunteer on one object"
+    ],
+    "answer": "Transforms the collection, for example by filtering and averaging, without changing the original list",
+    "rule": "Functional work transforms values and often leaves the original data unchanged.",
+    "why": "That is different from a procedural script that walks the rows and writes into them.",
+    "source": "Lecture Nov 11",
+    "example": "The CSV notes reject blank and negative readings before the average. That filter is the same idea.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-mcq-n044",
+    "subtopic": "paradigms"
+  },
+  {
+    "week": "w9",
+    "topic": "domain-objects",
+    "type": "mcq",
+    "prompt": "Shift S12 in the study-note table has capacity 4 and 3 volunteers. What must availableSpots() return, and what happens to a fifth volunteer?",
+    "options": [
+      "1 spot remains, and a fifth volunteer is rejected",
+      "4 spots remain",
+      "The capacity becomes 5",
+      "The fifth volunteer is stored and the count becomes 5"
+    ],
+    "answer": "1 spot remains, and a fifth volunteer is rejected",
+    "rule": "availableSpots() is capacity minus volunteers. The invariant is volunteer count <= capacity.",
+    "why": "S24 is the other example: capacity 6 and 4 volunteers returns 2. Use the numbers in the question.",
+    "source": "Programming languages study notes, section 5",
+    "example": "Once four are booked, the next sign-up does not increase the count.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-mcq-n045",
+    "subtopic": "domain-objects"
+  },
+  {
+    "week": "w9",
+    "topic": "domain-objects",
+    "type": "mcq",
+    "prompt": "Two sensors each have their own accepted readings for March. Why must the averages stay apart?",
+    "options": [
+      "Each sensor-month group is its own average",
+      "The notes average every sensor in the file into one number",
+      "Blank cells count as zero across sensors",
+      "Negative readings are kept so the groups match"
+    ],
+    "answer": "Each sensor-month group is its own average",
+    "rule": "Keep different sensor-month groups separate.",
+    "why": "Inside one group, drop missing and negative readings, then average what remains.",
+    "source": "Prof study notes, W9 p.5",
+    "example": "6 and 18 in one group average to 12. They are not mixed with another sensor.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-mcq-n046",
+    "subtopic": "domain-objects"
+  },
+  {
+    "week": "w9",
+    "topic": "lang-choice",
+    "type": "mcq",
+    "prompt": "He said to link every concept to the application used in that class. For the languages week, which mistake does that prevent?",
+    "options": [
+      "Explaining a Shift rule with the laptop-loan story, or a loan rule with the sign-up story",
+      "Using JavaScript in a browser",
+      "Writing an invariant",
+      "Reading the study notes"
+    ],
+    "answer": "Explaining a Shift rule with the laptop-loan story, or a loan rule with the sign-up story",
+    "rule": "The sign-up app is the languages example. The equipment loan is the software-engineering example.",
+    "why": "The charger and the museum guide are the object-oriented examples.",
+    "source": "Lecture Nov 20",
+    "example": "His study tip was: understand the application first, because every term refers to it.",
+    "diagram": "",
+    "pair": "",
+    "priority": "medium",
+    "id": "w9-mcq-n047",
+    "subtopic": "lang-choice"
+  },
+  {
+    "week": "w9",
+    "topic": "domain-objects",
+    "type": "mcq",
+    "prompt": "Abstraction, which he told the class to pay attention to, drops which detail from the sign-up model?",
+    "options": [
+      "A volunteer’s favourite music",
+      "The shift’s capacity",
+      "The volunteer count",
+      "availableSpots()"
+    ],
+    "answer": "A volunteer’s favourite music",
+    "rule": "Keep the details the task uses. Capacity matters. Favourite music does not.",
+    "why": "A screen or a button is a weaker object than the Shift that enforces the count.",
+    "source": "Prof study notes, W9 p.5",
+    "example": "The air-quality task drops the sensor casing colour for the same reason.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-mcq-n048",
+    "subtopic": "domain-objects"
+  },
+  {
+    "week": "w9",
+    "topic": "lang-concepts",
+    "type": "mcq",
+    "prompt": "Requirements, in the languages lecture, were defined as which question?",
+    "options": [
+      "What must users be able to do?",
+      "Which package manager is installed?",
+      "How long is a sprint?",
+      "Which protocol is faster?"
+    ],
+    "answer": "What must users be able to do?",
+    "rule": "The requirement is the user’s observable ability. Design then chooses data, rules, and an interface.",
+    "why": "For the sign-up app, the user must see the shift and sign up when there is room.",
+    "source": "Lecture Nov 13",
+    "example": "The study-note chain after the requirement is platform or workflow, then the language feature, then the choice.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-mcq-n049",
+    "subtopic": "lang-concepts"
+  },
+  {
+    "week": "w9",
+    "topic": "paradigms",
+    "type": "mcq",
+    "prompt": "A small Python script reads two numbers and calls a separate add function. He classified that organization as:",
+    "options": [
+      "Procedural, because the behaviour is not attached to the data",
+      "Declarative, because Python is not SQL",
+      "Functional, because the original numbers must change",
+      "Object-oriented, because Python can also use objects"
+    ],
+    "answer": "Procedural, because the behaviour is not attached to the data",
+    "rule": "Name the paradigm from this solution, not from the language’s other abilities.",
+    "why": "The same calculator could be rebuilt as an object. That would be a different organization.",
+    "source": "Lecture Nov 11",
+    "example": "SQL stating the result without the steps would be declarative.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-mcq-n050",
+    "subtopic": "paradigms"
+  },
+  {
+    "week": "w9",
+    "topic": "domain-objects",
+    "type": "mcq",
+    "prompt": "The five-step object method ends by stating an invariant and creating an instance. For the sign-up Shift, the invariant is:",
+    "options": [
+      "Volunteer count <= capacity",
+      "Every shift starts at 10",
+      "availableSpots() is always 2",
+      "A screen is the domain object"
+    ],
+    "answer": "Volunteer count <= capacity",
+    "rule": "The invariant is the rule a valid object must keep.",
+    "why": "S24 starts at 4 volunteers and capacity 6. Two more sign-ups fill it. The next one leaves the count at 6.",
+    "source": "Prof study notes, W9 p.5",
+    "example": "Find the nouns, choose the Shift, list attributes, list methods, then this rule and one instance.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-mcq-n051",
+    "subtopic": "domain-objects"
+  },
+  {
+    "week": "w9",
+    "topic": "lang-choice",
+    "type": "order",
+    "prompt": "Put his language-choice steps in order.",
+    "items": [
+      "Name the application’s job",
+      "Name where that code must run",
+      "Match the platform to a language feature",
+      "State the language, as a fit for that job rather than a universal rule"
+    ],
+    "rule": "The language is the last step, after the job and the place.",
+    "why": "He said those two factors come first. The study notes write the same chain.",
+    "source": "Lecture Nov 11",
+    "example": "Browser click feedback ends at JavaScript. A local CSV file ends at Python.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-order-n052",
+    "subtopic": "lang-choice"
+  },
+  {
+    "week": "w9",
+    "topic": "domain-objects",
+    "type": "order",
+    "prompt": "A student clicks Sign Up on a shift that has one place left. Put the program’s work in order.",
+    "items": [
+      "Read the shift’s capacity and volunteer count",
+      "Check that the count is still below capacity",
+      "Accept the volunteer and increase the count",
+      "Show the new number of open places"
+    ],
+    "rule": "The check has to happen before the count changes, or a full shift would grow.",
+    "why": "If the check fails, the count stays where it was.",
+    "source": "Lecture Nov 13",
+    "example": "S24 at 6 of 6 rejects the next person and stays at 6.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-order-n053",
+    "subtopic": "domain-objects"
+  },
+  {
+    "week": "w9",
+    "topic": "paradigms",
+    "type": "order",
+    "prompt": "Put these organizations in the order he introduced them in that paradigms stretch.",
+    "items": [
+      "Procedural: steps and functions kept apart from the data",
+      "Object-oriented: state and behaviour on one entity",
+      "Functional: transform values and leave the original list",
+      "Declarative: state the result, as in SQL"
+    ],
+    "rule": "He built the four pictures one after another so they would not collapse into the language name.",
+    "why": "Python can be used in more than one of these ways. The organization of the solution decides.",
+    "source": "Lecture Nov 11",
+    "example": "A Shift with availableSpots() is the object-oriented picture.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-order-n054",
+    "subtopic": "paradigms"
+  },
+  {
+    "week": "w9",
+    "topic": "domain-objects",
+    "type": "order",
+    "prompt": "Put the CSV work for one sensor-month in order.",
+    "items": [
+      "Take only that sensor’s rows for that month",
+      "Drop blank and negative readings",
+      "Average the accepted readings",
+      "Save that average without mixing in another sensor"
+    ],
+    "rule": "The average is meaningless until the group is isolated and the rejected readings are gone.",
+    "why": "6, blank, -3, and 18 leave 6 and 18, whose average is 12.",
+    "source": "Prof study notes, W9 p.5",
+    "example": "Do not count the rejected readings as zero.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-order-n055",
+    "subtopic": "domain-objects"
+  },
+  {
+    "week": "w9",
+    "topic": "lang-concepts",
+    "type": "order",
+    "prompt": "Put the path from a volunteer’s sentence to a running sign-up rule in order.",
+    "items": [
+      "Hear the human goal: reserve a place if the shift has room",
+      "Write the program rule: check capacity before adding",
+      "Choose the language from where the page runs",
+      "Test a full shift and confirm the count does not grow"
+    ],
+    "rule": "The sentence is not yet the rule, and the rule is not yet proved.",
+    "why": "Design sits between the requirement and the code.",
+    "source": "Lecture Nov 13",
+    "example": "JavaScript is the browser fit for the click. The invariant is still volunteer count <= capacity.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-order-n056",
+    "subtopic": "lang-concepts"
+  },
+  {
+    "week": "w9",
+    "topic": "paradigms",
+    "type": "match",
+    "prompt": "Match each of his classroom pictures to the paradigm.",
+    "pairs": [
+      [
+        "A volunteer stored as a row, read by a separate function",
+        "Procedural"
+      ],
+      [
+        "A Shift that stores capacity and offers addVolunteer()",
+        "Object-oriented"
+      ],
+      [
+        "Filter and average without changing the original list",
+        "Functional"
+      ],
+      [
+        "A SQL query that states the result and not the control steps",
+        "Declarative"
+      ]
+    ],
+    "rule": "Match the picture, not the programming language’s name.",
+    "why": "Java, C#, and Python can support objects. SQL was the declarative example.",
+    "source": "Lecture Nov 11",
+    "example": "The study notes use the same four organizing ideas.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-match-n057",
+    "subtopic": "paradigms"
+  },
+  {
+    "week": "w9",
+    "topic": "lang-choice",
+    "type": "match",
+    "prompt": "Match the job he named to the language he recommended.",
+    "pairs": [
+      [
+        "A browser page that updates as soon as the student clicks",
+        "JavaScript"
+      ],
+      [
+        "A local script that reads CSV rows and writes a summary",
+        "Python"
+      ],
+      [
+        "A Windows desktop inventory screen",
+        "C#"
+      ],
+      [
+        "A native iPhone app",
+        "Swift"
+      ]
+    ],
+    "rule": "The place the code runs is the deciding factor.",
+    "why": "HTML and CSS sit beside JavaScript. They are not the behaviour.",
+    "source": "Lecture Nov 11",
+    "example": "He called these fits for the stated job, not exclusive laws.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-match-n058",
+    "subtopic": "lang-choice"
+  },
+  {
+    "week": "w9",
+    "topic": "domain-objects",
+    "type": "match",
+    "prompt": "Match each sign-up idea to its role.",
+    "pairs": [
+      [
+        "Saturday welcome desk from 10 to 11",
+        "One shift instance"
+      ],
+      [
+        "Capacity and the volunteer count",
+        "State the object must remember"
+      ],
+      [
+        "availableSpots() and addVolunteer()",
+        "Behaviours that use that state"
+      ],
+      [
+        "Volunteer count <= capacity",
+        "The invariant"
+      ]
+    ],
+    "rule": "The example, the fields, the methods, and the rule are different.",
+    "why": "Favourite music is not state this app needs.",
+    "source": "Lecture Nov 13",
+    "example": "A full shift rejects the next sign-up and leaves the count unchanged.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-match-n059",
+    "subtopic": "domain-objects"
+  },
+  {
+    "week": "w9",
+    "topic": "lang-concepts",
+    "type": "match",
+    "prompt": "Match the term to the question he used.",
+    "pairs": [
+      [
+        "Requirement",
+        "What must the user be able to do?"
+      ],
+      [
+        "Human goal",
+        "Reserve a place if the shift has room"
+      ],
+      [
+        "Program rule",
+        "Check capacity before adding a volunteer"
+      ],
+      [
+        "Design",
+        "Choose the data, the rules, and the interface"
+      ]
+    ],
+    "rule": "The user’s sentence, the computer’s check, and the design are three steps.",
+    "why": "A paradigm is not the requirement.",
+    "source": "Lecture Nov 13",
+    "example": "The study notes put testing after the code, comparing expected and observed results.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-match-n060",
+    "subtopic": "lang-concepts"
+  },
+  {
+    "week": "w9",
+    "topic": "domain-objects",
+    "type": "match",
+    "prompt": "Match the example to class or object, as he drew it.",
+    "pairs": [
+      [
+        "Professor",
+        "A class: a kind of person"
+      ],
+      [
+        "El Sayed, with a name and a college",
+        "One object of that class"
+      ],
+      [
+        "Vehicle",
+        "A class"
+      ],
+      [
+        "One car with a specific plate",
+        "One object, not the model name"
+      ]
+    ],
+    "rule": "A model name such as Mazda CX-5 is still a class until you point at one car.",
+    "why": "Shift is a class. S24 is an object.",
+    "source": "Lecture Nov 11",
+    "example": "Tariq was his other example of one professor instance.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-match-n061",
+    "subtopic": "domain-objects"
+  },
+  {
+    "week": "w10",
+    "topic": "sdlc",
+    "type": "mcq",
+    "prompt": "He defined software engineering, at the start of the Nov 20 class, as:",
+    "options": [
+      "A process for producing software: steps, and the techniques used to do them",
+      "Only the code in one file",
+      "The operating system",
+      "A game engine"
+    ],
+    "answer": "A process for producing software: steps, and the techniques used to do them",
+    "rule": "The process is how the software is built, not only the finished file.",
+    "why": "The application for that process is the campus equipment-loan app.",
+    "source": "Lecture Nov 20",
+    "example": "The eight steps still run from the problem through maintenance.",
+    "diagram": "sdlc",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n062",
+    "subtopic": "sdlc"
+  },
+  {
+    "week": "w10",
+    "topic": "scrum",
+    "type": "mcq",
+    "prompt": "He described a sprint, from industry practice in that lecture, as:",
+    "options": [
+      "A fixed period of about two weeks with a chosen objective",
+      "The whole life of the product",
+      "A pull request",
+      "A test case"
+    ],
+    "answer": "A fixed period of about two weeks with a chosen objective",
+    "rule": "A sprint is timeboxed. In that lecture he gave two weeks as the practical company length.",
+    "why": "The study notes define a sprint as a timeboxed period that aims at a usable increment. They do not replace the two-week example he gave in class.",
+    "source": "Lecture Nov 20",
+    "example": "The pilot sprint’s objective was that students can view and request a laptop.",
+    "diagram": "scrum",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n063",
+    "subtopic": "scrum"
+  },
+  {
+    "week": "w10",
+    "topic": "requirements",
+    "type": "mcq",
+    "prompt": "Who are the two user groups he named for the laptop-loan app?",
+    "options": [
+      "Students who request a laptop, and staff who confirm availability",
+      "Only the Product Owner",
+      "Only the Scrum Master",
+      "Printers and drivers"
+    ],
+    "answer": "Students who request a laptop, and staff who confirm availability",
+    "rule": "Start by naming who has the problem and who uses the result.",
+    "why": "The problem is that students cannot tell which laptops are free for a short loan.",
+    "source": "Lecture Nov 20",
+    "example": "A functional requirement is the observable behaviour, such as seeing availability. Staff confirmation is another behaviour.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n064",
+    "subtopic": "requirements"
+  },
+  {
+    "week": "w10",
+    "topic": "scrum",
+    "type": "mcq",
+    "prompt": "He said the Product Owner is the person who:",
+    "options": [
+      "Knows the application, meets the users, and gathers the requirements",
+      "Writes every line of code alone",
+      "Approves their own pull request",
+      "Runs apt update"
+    ],
+    "answer": "Knows the application, meets the users, and gathers the requirements",
+    "rule": "The Product Owner is accountable for value and for the order of the Product Backlog.",
+    "why": "Developers decide how to build. The Scrum Master helps the team and the impediments.",
+    "source": "Lecture Nov 20",
+    "example": "A new feature’s priority is a Product Owner decision.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n065",
+    "subtopic": "scrum"
+  },
+  {
+    "week": "w10",
+    "topic": "sdlc",
+    "type": "mcq",
+    "prompt": "He told the class to link every concept to the application. Which application is the software-engineering one?",
+    "options": [
+      "The campus equipment-loan app",
+      "The volunteer shift sign-up",
+      "The museum audio guide",
+      "The Snake console game"
+    ],
+    "answer": "The campus equipment-loan app",
+    "rule": "If the story is about laptops, stock, and a loan desk, you are in this week.",
+    "why": "The sign-up Shift belongs to the languages week.",
+    "source": "Lecture Nov 20",
+    "example": "Problem: students cannot see which laptops are available.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n066",
+    "subtopic": "sdlc"
+  },
+  {
+    "week": "w10",
+    "topic": "sdlc",
+    "type": "mcq",
+    "prompt": "He summarized the lifecycle on Nov 20 as which sequence?",
+    "options": [
+      "Problem, requirements, analysis, design, build, test, deploy, maintain",
+      "Commit, pull request, merge, retro",
+      "Vertex, raster, fragment, output",
+      "Idea, design document, triangles, UDP"
+    ],
+    "answer": "Problem, requirements, analysis, design, build, test, deploy, maintain",
+    "rule": "Those are the eight activities. They can overlap and repeat.",
+    "why": "Build is implementation. Maintain includes the fixes after release.",
+    "source": "Lecture Nov 20",
+    "example": "Feedback can send the team back to an earlier activity.",
+    "diagram": "sdlc",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n067",
+    "subtopic": "sdlc"
+  },
+  {
+    "week": "w10",
+    "topic": "requirements",
+    "type": "mcq",
+    "prompt": "A student at home wants a laptop and might waste a trip if the cupboard is empty. Which requirement does that force?",
+    "options": [
+      "The student can see current availability before requesting",
+      "The sprint must last two weeks",
+      "The pull request author approves it",
+      "The price is kept at CAD 4"
+    ],
+    "answer": "The student can see current availability before requesting",
+    "rule": "That is observable behaviour, so it is a functional requirement.",
+    "why": "Protected data and accessible screens are quality requirements for the same app.",
+    "source": "Lecture Nov 20",
+    "example": "Given stock is zero, the page shows Unavailable and blocks the request. That is the acceptance criterion.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n068",
+    "subtopic": "requirements"
+  },
+  {
+    "week": "w10",
+    "topic": "scrum",
+    "type": "mcq",
+    "prompt": "He said the team meets during the two weeks and may discover a laptop was already taken. That meeting is closest to:",
+    "options": [
+      "The Daily Scrum: inspect progress and adapt the plan",
+      "The Retrospective only",
+      "Merging to main",
+      "A unit test of one method"
+    ],
+    "answer": "The Daily Scrum: inspect progress and adapt the plan",
+    "rule": "The Daily Scrum looks at progress toward the Sprint Goal.",
+    "why": "The Review inspects the increment with stakeholders. The Retrospective inspects teamwork.",
+    "source": "Lecture Nov 20",
+    "example": "A blocker should become visible. Do not mark the feature Done if the checks fail.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n069",
+    "subtopic": "scrum"
+  },
+  {
+    "week": "w10",
+    "topic": "github",
+    "type": "mcq",
+    "prompt": "On Nov 25 he said GitHub’s importance for software development had become 99%, and that a GitHub account was required. What is still true about a pull request?",
+    "options": [
+      "Opening it proposes the change. It is not approval and it is not Done",
+      "Opening it merges the branch and closes every board card",
+      "The author approves it",
+      "It replaces the Definition of Done"
+    ],
+    "answer": "Opening it proposes the change. It is not approval and it is not Done",
+    "rule": "A pull request is a proposal. Done still needs the acceptance criteria and the Definition of Done.",
+    "why": "He stressed that the account and the tool matter. The study notes still separate the proposal from the merge.",
+    "source": "Lecture Nov 25",
+    "example": "After the merge, verify the Issue and the board. The author cannot approve their own pull request.",
+    "diagram": "github",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n070",
+    "subtopic": "github"
+  },
+  {
+    "week": "w10",
+    "topic": "scrum",
+    "type": "mcq",
+    "prompt": "The Product Backlog, in his Nov 20 wording, is:",
+    "options": [
+      "The ordered list of work still to do for the product",
+      "The two-week plan plus the Sprint Goal only",
+      "The merged code",
+      "The test log"
+    ],
+    "answer": "The ordered list of work still to do for the product",
+    "rule": "He glossed backlog as the list to do. The Product Owner orders it.",
+    "why": "The Sprint Backlog is the goal, the selected items, and the plan for this sprint.",
+    "source": "Lecture Nov 20",
+    "example": "Staff approval can stay on the Product Backlog while the pilot sprint does availability and requests.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n071",
+    "subtopic": "scrum"
+  },
+  {
+    "week": "w10",
+    "topic": "sdlc",
+    "type": "mcq",
+    "prompt": "Analysis, before a new record design, has to answer which question when two spreadsheets disagree?",
+    "options": [
+      "Which source is authoritative, and how it is updated",
+      "Which branch name to use",
+      "Which protocol is faster",
+      "Which key frame to draw"
+    ],
+    "answer": "Which source is authoritative, and how it is updated",
+    "rule": "Analysis discovers what already exists. Design chooses a structure after that.",
+    "why": "Do not pick the new database first.",
+    "source": "Prof study notes, W10 p.6",
+    "example": "Then design a device record and a request record.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n072",
+    "subtopic": "sdlc"
+  },
+  {
+    "week": "w10",
+    "topic": "requirements",
+    "type": "mcq",
+    "prompt": "“As a student, I want to see available laptops so I can choose one.” What is missing if someone writes only “Create the database by Friday”?",
+    "options": [
+      "The user and the benefit. That line hides the value",
+      "The sprint length",
+      "The driver",
+      "The alpha channel"
+    ],
+    "answer": "The user and the benefit. That line hides the value",
+    "rule": "A user story follows As a user, I want a capability, so that a benefit.",
+    "why": "Given, When, Then is the acceptance criterion, not the story pattern.",
+    "source": "Software engineering study notes, section 5",
+    "example": "The criterion for zero stock is: the page shows Unavailable and the request is blocked.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n073",
+    "subtopic": "requirements"
+  },
+  {
+    "week": "w10",
+    "topic": "github",
+    "type": "mcq",
+    "prompt": "A board card moves to Done when the pull request opens. What did the notes require instead?",
+    "options": [
+      "Acceptance criteria and the Definition of Done, checked after review",
+      "Any commit",
+      "A branch name",
+      "The Sprint Review being skipped"
+    ],
+    "answer": "Acceptance criteria and the Definition of Done, checked after review",
+    "rule": "The board should show the real state. Opening a pull request is In Review, not Done.",
+    "why": "Merging does not automatically move every Project card.",
+    "source": "Prof study notes, W10 p.7",
+    "example": "Verify Issue closure and the board after the merge.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n074",
+    "subtopic": "github"
+  },
+  {
+    "week": "w10",
+    "topic": "scrum",
+    "type": "mcq",
+    "prompt": "A stakeholder adds automated cancellation mid-sprint, and a calendar service goes down. Who does which job?",
+    "options": [
+      "The Product Owner orders the new request. The Scrum Master helps with the impediment. Developers adapt the plan",
+      "The Scrum Master orders the backlog",
+      "Developers cancel the sprint by themselves",
+      "The pull request author approves both"
+    ],
+    "answer": "The Product Owner orders the new request. The Scrum Master helps with the impediment. Developers adapt the plan",
+    "rule": "Value and order, impediments, and the sprint plan are three accountabilities.",
+    "why": "Do not mark the new feature Done if its checks fail.",
+    "source": "Software engineering study notes, section 8",
+    "example": "Make the blocker visible.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n075",
+    "subtopic": "scrum"
+  },
+  {
+    "week": "w10",
+    "topic": "sdlc",
+    "type": "mcq",
+    "prompt": "Waterfall, as the notes contrast it with Agile, is the better emphasis when:",
+    "options": [
+      "Needs are relatively stable and ordered phase deliverables matter",
+      "The team wants no design and no tests",
+      "Every day must change the requirements",
+      "There is no release"
+    ],
+    "answer": "Needs are relatively stable and ordered phase deliverables matter",
+    "rule": "Agile delivers small usable increments and adapts to feedback.",
+    "why": "Both still need analysis, design, tests, documentation, and release.",
+    "source": "Prof study notes, W10 p.6",
+    "example": "The loan app can show availability in one increment and requests in the next. That is the Agile picture.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n076",
+    "subtopic": "sdlc"
+  },
+  {
+    "week": "w10",
+    "topic": "requirements",
+    "type": "mcq",
+    "prompt": "Given a fully booked workshop, when another student tries to register, then the count stays unchanged. This sentence is:",
+    "options": [
+      "An acceptance criterion",
+      "A user story",
+      "A commit message",
+      "A driver"
+    ],
+    "answer": "An acceptance criterion",
+    "rule": "Given, When, Then is a checkable condition.",
+    "why": "The story would name the user, the capability, and the benefit.",
+    "source": "Prof study notes, W10 p.6",
+    "example": "The same shape is used for zero laptop stock.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n077",
+    "subtopic": "requirements"
+  },
+  {
+    "week": "w10",
+    "topic": "github",
+    "type": "mcq",
+    "prompt": "“Closes #1” in a pull request, in the study notes, means:",
+    "options": [
+      "The linked Issue can close when the pull request is merged into the default branch",
+      "The Issue is deleted the moment the pull request opens",
+      "The repository is closed",
+      "The author has approved the pull request"
+    ],
+    "answer": "The linked Issue can close when the pull request is merged into the default branch",
+    "rule": "The keyword links the code to the work. The close happens after the merge, under GitHub’s conditions.",
+    "why": "You still verify the board. A merge does not move every card by itself.",
+    "source": "Software engineering study notes, section 7",
+    "example": "The author cannot approve their own pull request.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n078",
+    "subtopic": "github"
+  },
+  {
+    "week": "w10",
+    "topic": "scrum",
+    "type": "mcq",
+    "prompt": "He said not to focus on a company-wide quarterly planning event. The course focus is:",
+    "options": [
+      "One team: Product Owner, Scrum Master, and Developers",
+      "Only the GitHub bill",
+      "The graphics pipeline",
+      "The printer driver"
+    ],
+    "answer": "One team: Product Owner, Scrum Master, and Developers",
+    "rule": "He set aside a larger planning ceremony and kept the overview to one development team.",
+    "why": "The three accountabilities stay the same whether or not the team uses GitHub.",
+    "source": "Lecture Nov 20",
+    "example": "GitHub is a tool. Scrum does not require it. The notes still teach the flow.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n079",
+    "subtopic": "scrum"
+  },
+  {
+    "week": "w10",
+    "topic": "sdlc",
+    "type": "mcq",
+    "prompt": "Maintenance, after the loan app is in the pilot, includes:",
+    "options": [
+      "Fixing defects and improving the software, then retesting",
+      "Only keeping a server switched on",
+      "Deleting the Product Backlog",
+      "Skipping the acceptance checks"
+    ],
+    "answer": "Fixing defects and improving the software, then retesting",
+    "rule": "Maintenance is care after release, not merely uptime.",
+    "why": "Record a bug as a new backlog item and test the correction.",
+    "source": "Software engineering study notes, section 2",
+    "example": "The lecture’s last step was: ask the users what still fails, then maintain.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n080",
+    "subtopic": "sdlc"
+  },
+  {
+    "week": "w10",
+    "topic": "requirements",
+    "type": "mcq",
+    "prompt": "Quality, for the loan app, is illustrated by which constraint?",
+    "options": [
+      "Accessible screens and protected student data",
+      "A student can submit a request",
+      "Staff can approve a request",
+      "The sprint is two weeks"
+    ],
+    "answer": "Accessible screens and protected student data",
+    "rule": "Quality constrains accessibility, privacy, responsiveness, or reliability.",
+    "why": "Seeing stock and submitting a request are functional.",
+    "source": "Prof study notes, W10 p.6",
+    "example": "Both kinds need a check you can perform.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n081",
+    "subtopic": "requirements"
+  },
+  {
+    "week": "w10",
+    "topic": "sdlc",
+    "type": "order",
+    "prompt": "Put the loan-app story he told in order.",
+    "items": [
+      "Students cannot tell which laptops are free",
+      "Write the requirement that availability is visible before a request",
+      "Build a small pilot that shows availability and accepts a request",
+      "Maintain it when users report what still fails"
+    ],
+    "rule": "The problem comes before the requirement, and the pilot comes before the care.",
+    "why": "Analysis and design sit between the requirement and the build. This four-step slice keeps his narrative.",
+    "source": "Lecture Nov 20",
+    "example": "Staff confirmation can be a later increment.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-order-n082",
+    "subtopic": "sdlc"
+  },
+  {
+    "week": "w10",
+    "topic": "scrum",
+    "type": "order",
+    "prompt": "Put one sprint, as he described the two-week rhythm, in order.",
+    "items": [
+      "Choose the sprint objective, such as view and request a laptop",
+      "Do the selected work during the sprint",
+      "Inspect the increment with the people who will use it",
+      "Look at how the team worked and pick one improvement"
+    ],
+    "rule": "The objective comes first. The product inspection comes before the process improvement.",
+    "why": "The Daily Scrum happens during the work. The Review is the increment. The Retrospective is the teamwork.",
+    "source": "Lecture Nov 20",
+    "example": "The study notes name those events Sprint Planning, Sprint Review, and Retrospective.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-order-n083",
+    "subtopic": "scrum"
+  },
+  {
+    "week": "w10",
+    "topic": "github",
+    "type": "order",
+    "prompt": "Put a GitHub change in the order the notes insist on, including the gate after the merge.",
+    "items": [
+      "An Issue records the work and the acceptance criteria",
+      "A feature branch is created from main, then the change is committed",
+      "A pull request proposes the change and a reviewer who is not the author checks it",
+      "After the merge, verify the Issue and the board before calling it Done"
+    ],
+    "rule": "The proposal is not the merge, and the merge is not automatically Done.",
+    "why": "He told the class the tool matters. The notes still keep the quality gate.",
+    "source": "Prof study notes, W10 p.7",
+    "example": "Delete the merged feature branch if that cleanup is appropriate. Do not delete main.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-order-n084",
+    "subtopic": "github"
+  },
+  {
+    "week": "w10",
+    "topic": "requirements",
+    "type": "order",
+    "prompt": "Put a story through to a test.",
+    "items": [
+      "Name the student and the benefit of seeing a free laptop",
+      "Write the story in the As a / I want / so that shape",
+      "Write Given stock is zero, When the page opens, Then the request is blocked",
+      "Run that criterion as a test before calling the work Done"
+    ],
+    "rule": "The criterion makes the story checkable. Done uses that check.",
+    "why": "“Create the database by Friday” skips the user.",
+    "source": "Software engineering study notes, section 5",
+    "example": "A quality requirement, such as an accessible screen, needs its own check.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-order-n085",
+    "subtopic": "requirements"
+  },
+  {
+    "week": "w10",
+    "topic": "scrum",
+    "type": "order",
+    "prompt": "A new request and a down dependency arrive together. Put the responses in order of accountability, as the notes separate them.",
+    "items": [
+      "Make the blocker visible",
+      "The Scrum Master helps address the impediment",
+      "The Product Owner orders the new request on the Product Backlog",
+      "Developers adapt the sprint plan and protect the Sprint Goal"
+    ],
+    "rule": "The impediment, the product order, and the implementation plan are different jobs.",
+    "why": "Do not mark the feature Done while its checks fail.",
+    "source": "Software engineering study notes, section 8",
+    "example": "The room-booking scenario uses the same split.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-order-n086",
+    "subtopic": "scrum"
+  },
+  {
+    "week": "w10",
+    "topic": "sdlc",
+    "type": "order",
+    "prompt": "Put analysis and design in the only order the notes allow when the records disagree.",
+    "items": [
+      "Find who has the problem",
+      "Write what behaviour and quality are required",
+      "Find the authoritative source and the update procedure",
+      "Then design the records and the screens"
+    ],
+    "rule": "Design selects a structure after analysis knows what must be respected.",
+    "why": "Implementation comes after that design.",
+    "source": "Prof study notes, W10 p.6",
+    "example": "Confirm the design with a real user before coding.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-order-n087",
+    "subtopic": "sdlc"
+  },
+  {
+    "week": "w10",
+    "topic": "scrum",
+    "type": "match",
+    "prompt": "Match the person to the job he assigned in the Nov 20 summary.",
+    "pairs": [
+      [
+        "Product Owner",
+        "Orders the Product Backlog and is accountable for value"
+      ],
+      [
+        "Scrum Master",
+        "Helps the team use Scrum and addresses impediments"
+      ],
+      [
+        "Developers",
+        "Plan the sprint work and create a usable increment"
+      ],
+      [
+        "Sprint",
+        "A fixed period, about two weeks in his industry example, with one objective"
+      ]
+    ],
+    "rule": "The three accountabilities are not the sprint itself.",
+    "why": "A tester’s job title does not replace these accountabilities.",
+    "source": "Lecture Nov 20",
+    "example": "Done still means the acceptance criteria and the Definition of Done.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-match-n088",
+    "subtopic": "scrum"
+  },
+  {
+    "week": "w10",
+    "topic": "requirements",
+    "type": "match",
+    "prompt": "Match each loan-app sentence to what it is.",
+    "pairs": [
+      [
+        "Students cannot tell which laptops are free",
+        "The problem"
+      ],
+      [
+        "A student can see availability before requesting",
+        "A functional requirement"
+      ],
+      [
+        "Accessible screens and protected student data",
+        "A quality requirement"
+      ],
+      [
+        "Given stock is 0, the page shows Unavailable and blocks the request",
+        "An acceptance criterion"
+      ]
+    ],
+    "rule": "The problem, the behaviour, the quality constraint, and the check are different.",
+    "why": "A user story would add the so-that benefit.",
+    "source": "Prof study notes, W10 p.6",
+    "example": "Both the functional and the quality requirement should be verifiable.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-match-n089",
+    "subtopic": "requirements"
+  },
+  {
+    "week": "w10",
+    "topic": "github",
+    "type": "match",
+    "prompt": "Match the GitHub moment to the board column.",
+    "pairs": [
+      [
+        "Selected, not started",
+        "Todo"
+      ],
+      [
+        "Coding has started",
+        "In Progress"
+      ],
+      [
+        "A pull request is waiting for review",
+        "In Review"
+      ],
+      [
+        "Acceptance criteria and the Definition of Done are met",
+        "Done"
+      ]
+    ],
+    "rule": "The column follows the real state.",
+    "why": "Opening the pull request is not Done. The author cannot approve it.",
+    "source": "Software engineering study notes, section 7",
+    "example": "After the merge, look at the board. It may not have moved by itself.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-match-n090",
+    "subtopic": "github"
+  },
+  {
+    "week": "w10",
+    "topic": "sdlc",
+    "type": "match",
+    "prompt": "Match the loan-app increment to its place in the lecture’s sequence.",
+    "pairs": [
+      [
+        "Show which models are free",
+        "The first usable slice"
+      ],
+      [
+        "Let a student request an available laptop",
+        "The next slice"
+      ],
+      [
+        "Add staff confirmation and clearer errors",
+        "A later slice"
+      ],
+      [
+        "Use the pilot feedback to reorder later work",
+        "What the team does with what it learned"
+      ]
+    ],
+    "rule": "Each slice should be usable. Feedback then changes what is next.",
+    "why": "Waterfall would instead emphasize finishing ordered phases when needs are stable.",
+    "source": "Software engineering lecture, slide 10",
+    "example": "Both approaches still need design, tests, documentation, and release.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-match-n091",
+    "subtopic": "sdlc"
+  },
+  {
+    "week": "w10",
+    "topic": "scrum",
+    "type": "match",
+    "prompt": "Match the event to the question it answers.",
+    "pairs": [
+      [
+        "Sprint Planning",
+        "Why this sprint matters, what is selected, and how to deliver it"
+      ],
+      [
+        "Daily Scrum",
+        "Are we moving toward the Sprint Goal, and does the plan change?"
+      ],
+      [
+        "Sprint Review",
+        "What do stakeholders see in the increment?"
+      ],
+      [
+        "Retrospective",
+        "What teamwork change will we try next?"
+      ]
+    ],
+    "rule": "The Review is the product. The Retrospective is how the team worked.",
+    "why": "Delayed reviews, as a teamwork problem, belong in the Retrospective.",
+    "source": "Prof study notes, W10 p.7",
+    "example": "Planning produces the Sprint Goal, the selected items, and the plan.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-match-n092",
+    "subtopic": "scrum"
+  },
+  {
+    "week": "w11",
+    "topic": "oop-model",
+    "type": "mcq",
+    "prompt": "He defined object-oriented programming as organizing a design around:",
+    "options": [
+      "Kinds of things that have state and behaviour",
+      "One long procedure with no data",
+      "Only the screens",
+      "Package metadata"
+    ],
+    "answer": "Kinds of things that have state and behaviour",
+    "rule": "The application is broken into objects. Each object has state and behaviour.",
+    "why": "A class is the kind. An object is one real instance.",
+    "source": "Lecture Nov 27",
+    "example": "Charger is the class. C12 at 80% and Available is the object.",
+    "diagram": "class-object",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-mcq-n093",
+    "subtopic": "oop-model"
+  },
+  {
+    "week": "w11",
+    "topic": "oop-model",
+    "type": "mcq",
+    "prompt": "He said a class is not El Sayed, and a charger class is not charger number one. What is the class?",
+    "options": [
+      "The reusable definition of the attributes and the behaviours",
+      "One specific charger",
+      "The test result",
+      "The price at purchase"
+    ],
+    "answer": "The reusable definition of the attributes and the behaviours",
+    "rule": "The class is the kind. The object is one example of that kind.",
+    "why": "Professor is a class. El Sayed is an object. Charger is a class. C12 is an object.",
+    "source": "Lecture Nov 27",
+    "example": "He said the difference between class and object was very important.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-mcq-n094",
+    "subtopic": "oop-model"
+  },
+  {
+    "week": "w11",
+    "topic": "oop-model",
+    "type": "mcq",
+    "prompt": "A loan, in that lecture, can represent something that is not a physical charger. What was his point?",
+    "options": [
+      "An object can be a record of a process, such as a loan, as well as a physical thing",
+      "Only physical devices can be objects",
+      "A loan is a paradigm",
+      "A loan is the operating system"
+    ],
+    "answer": "An object can be a record of a process, such as a loan, as well as a physical thing",
+    "rule": "The loan class has its own id, the student id, the charger id, and the due time.",
+    "why": "The charger class has id, battery, and status. They are different kinds.",
+    "source": "Lecture Nov 27",
+    "example": "Dave was his example of one student object. A loan object points at a student and a charger.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-mcq-n095",
+    "subtopic": "oop-model"
+  },
+  {
+    "week": "w11",
+    "topic": "trace-rules",
+    "type": "mcq",
+    "prompt": "Responsibility, as he assigned it to the charger, means:",
+    "options": [
+      "The charger object checks whether it is ready to be loaned",
+      "Any code may set the status",
+      "The screen stores the battery",
+      "The price is historical"
+    ],
+    "answer": "The charger object checks whether it is ready to be loaned",
+    "rule": "Give the object the behaviour that protects its own state.",
+    "why": "loanOut() or isReady() checks Available and the battery before the status changes.",
+    "source": "Lecture Nov 27",
+    "example": "That grouping is encapsulation. Leaving out the sticker is abstraction.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-mcq-n096",
+    "subtopic": "trace-rules"
+  },
+  {
+    "week": "w11",
+    "topic": "testing",
+    "type": "mcq",
+    "prompt": "He said a defect exists when:",
+    "options": [
+      "The observed result violates the requirement",
+      "The code looks uneven",
+      "A test has not been written",
+      "The class name is long"
+    ],
+    "answer": "The observed result violates the requirement",
+    "rule": "The test does not ask whether the code looks elegant. It asks whether the outcome matches the requirement.",
+    "why": "Write the expected result before you run the test.",
+    "source": "Lecture Nov 27",
+    "example": "After the repair, repeat that same case. That repeat is the regression test.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-mcq-n097",
+    "subtopic": "testing"
+  },
+  {
+    "week": "w11",
+    "topic": "trace-rules",
+    "type": "mcq",
+    "prompt": "C12 is Available at 80%. C13 is Available at 20%. C14 is Available at 50%. C12 is already On Loan at 80%. Which one fails only because of availability?",
+    "options": [
+      "C12 already On Loan at 80%",
+      "C13 at 20%",
+      "C14 at 50%",
+      "C12 Available at 80%"
+    ],
+    "answer": "C12 already On Loan at 80%",
+    "rule": "Read the start state. A high battery does not override On Loan.",
+    "why": "C13 fails the 50% battery rule. C14 passes because at least 50% includes 50. Available C12 at 80% passes.",
+    "source": "OOP study notes, section 3",
+    "example": "A rejection changes no loan and no charger status.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-mcq-n098",
+    "subtopic": "trace-rules"
+  },
+  {
+    "week": "w11",
+    "topic": "trace-rules",
+    "type": "mcq",
+    "prompt": "The museum rule is at least 60% and available. Which start state fails the charge rule and must change nothing?",
+    "options": [
+      "Available at 59%",
+      "Available at 60%",
+      "Available at 68%",
+      "A guide that is In Use is a different failed condition"
+    ],
+    "answer": "Available at 59%",
+    "rule": "59% is below at least 60%. A failed request changes neither the guide nor the lending record.",
+    "why": "60% passes the threshold when the other conditions hold. Already In Use fails availability even at 68%.",
+    "source": "Prof study notes, W11 p.8",
+    "example": "Test 59, 60, and a clearly higher value, with availability held valid, then vary availability separately.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-mcq-n099",
+    "subtopic": "trace-rules"
+  },
+  {
+    "week": "w11",
+    "topic": "history-price",
+    "type": "mcq",
+    "prompt": "Three folders were bought at CAD 4. The catalogue is now CAD 5. What does the completed purchase still show, and why?",
+    "options": [
+      "CAD 4 each, CAD 12 total, because the purchase keeps the price at completion",
+      "CAD 5 each, because the catalogue is the purchase",
+      "The purchase is deleted",
+      "CAD 4.50"
+    ],
+    "answer": "CAD 4 each, CAD 12 total, because the purchase keeps the price at completion",
+    "rule": "SupplyItem holds the current price. PurchaseEntry holds the unit price at completion.",
+    "why": "3 times 4 is 12. The later catalogue price does not rewrite the purchase.",
+    "source": "Prof study notes, W11 p.10",
+    "example": "The same split is the OrderLine price in Campus Cart.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-mcq-n100",
+    "subtopic": "history-price"
+  },
+  {
+    "week": "w11",
+    "topic": "history-price",
+    "type": "mcq",
+    "prompt": "A stationery request checked the quantity when the item was added. Before completion the stock falls. What must happen?",
+    "options": [
+      "Check the whole request again. One failure means no purchase and no stock change",
+      "Keep the first check and reduce stock anyway",
+      "Create a purchase for the lines that still pass",
+      "Let stock go negative"
+    ],
+    "answer": "Check the whole request again. One failure means no purchase and no stock change",
+    "rule": "Adding the item does not reserve stock. Completion is all-or-nothing.",
+    "why": "Campus Cart uses the same rule at checkout.",
+    "source": "Prof study notes, W11 p.10",
+    "example": "An earlier check does not guarantee the later operation.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-mcq-n101",
+    "subtopic": "history-price"
+  },
+  {
+    "week": "w11",
+    "topic": "testing",
+    "type": "mcq",
+    "prompt": "He told the class the W11 exercise answers live in the study notes. What case do those notes use for the quiz?",
+    "options": [
+      "Campus Cart: cart lines do not reserve stock, and a failed checkout changes nothing",
+      "The museum guide at 60%",
+      "The Snake game",
+      "The apt install sequence"
+    ],
+    "answer": "Campus Cart: cart lines do not reserve stock, and a failed checkout changes nothing",
+    "rule": "The charger loan is the teaching example. Campus Cart is the separate quiz case in the notes.",
+    "why": "Payment and delivery are out of scope in that case.",
+    "source": "Lecture Nov 27",
+    "example": "OrderLine stores the unit price at purchase so a later catalogue change does not change the old order.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-mcq-n102",
+    "subtopic": "testing"
+  },
+  {
+    "week": "w11",
+    "topic": "oop-model",
+    "type": "mcq",
+    "prompt": "An underscore at the start of a Python field was discussed as privacy. What did the notes decide?",
+    "options": [
+      "A naming convention alone does not enforce privacy",
+      "The underscore makes the field private in every language",
+      "The underscore deletes the field",
+      "The underscore is an invariant"
+    ],
+    "answer": "A naming convention alone does not enforce privacy",
+    "rule": "Encapsulation is the operation that checks the rule, not a punctuation mark.",
+    "why": "loanOut() must check availability and charge before it changes status.",
+    "source": "OOP study notes, section 5",
+    "example": "Abstraction is the separate choice to omit the sticker unless a requirement uses it.",
+    "diagram": "",
+    "pair": "",
+    "priority": "medium",
+    "id": "w11-mcq-n103",
+    "subtopic": "oop-model"
+  },
+  {
+    "week": "w11",
+    "topic": "testing",
+    "type": "mcq",
+    "prompt": "A unit test of canLend() and an integration test of the lending record plus the guide status differ because:",
+    "options": [
+      "The unit test can pass while the two stored updates still disagree",
+      "They are the same test",
+      "The integration test ignores the requirement",
+      "The unit test proves every future case"
+    ],
+    "answer": "The unit test can pass while the two stored updates still disagree",
+    "rule": "Unit is one method. Integration is the cooperating parts.",
+    "why": "Passing either test is evidence for that case, not proof of every behaviour.",
+    "source": "Prof study notes, W11 p.9",
+    "example": "A boundary test moves 59, 60, and a high value. A regression test repeats the old failure after the fix.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-mcq-n104",
+    "subtopic": "testing"
+  },
+  {
+    "week": "w11",
+    "topic": "trace-rules",
+    "type": "mcq",
+    "prompt": "Both conditions must hold for the charger. Which pair is the pass rule?",
+    "options": [
+      "Status Available and battery at least 50%",
+      "Battery at least 50% even when the status is On Loan",
+      "Any existing charger id",
+      "A battery of 20% if the student is known"
+    ],
+    "answer": "Status Available and battery at least 50%",
+    "rule": "Check every condition before you change stored state.",
+    "why": "Success creates a loan due two hours later and marks the charger On Loan.",
+    "source": "OOP study notes, section 1",
+    "example": "The museum pass rule is different: Available and at least 60% charge.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-mcq-n105",
+    "subtopic": "trace-rules"
+  },
+  {
+    "week": "w11",
+    "topic": "oop-model",
+    "type": "mcq",
+    "prompt": "He said objects collaborate. In the charger model, what does the loan store so the two objects stay connected?",
+    "options": [
+      "The charger id, on the loan",
+      "The charger’s sticker colour",
+      "The catalogue price",
+      "A second active loan"
+    ],
+    "answer": "The charger id, on the loan",
+    "rule": "The loan refers to the charger. It does not become the charger.",
+    "why": "One charger may have many past loans and at most one active loan.",
+    "source": "Lecture Nov 27",
+    "example": "Create the loan and mark the charger together, only after every check passes.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-mcq-n106",
+    "subtopic": "oop-model"
+  },
+  {
+    "week": "w11",
+    "topic": "testing",
+    "type": "mcq",
+    "prompt": "Write the expected result after you see the program’s output. What does that habit hide?",
+    "options": [
+      "A defect, because the expected result has been changed to match the bug",
+      "Nothing, because observed results are the requirement",
+      "The class diagram",
+      "The sprint goal"
+    ],
+    "answer": "A defect, because the expected result has been changed to match the bug",
+    "rule": "Write the expected result before the run.",
+    "why": "A defect is a mismatch with the agreed requirement.",
+    "source": "Prof study notes, W11 p.9",
+    "example": "Then compare. If they differ, repair, and repeat that case.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-mcq-n107",
+    "subtopic": "testing"
+  },
+  {
+    "week": "w11",
+    "topic": "history-price",
+    "type": "mcq",
+    "prompt": "Product stock in Campus Cart is never negative. A checkout fails one line. What are stock and the Order allowed to do?",
+    "options": [
+      "Neither changes",
+      "Stock goes negative for that line",
+      "An Order is created for the other lines",
+      "The cart reserves the failed line"
+    ],
+    "answer": "Neither changes",
+    "rule": "Checkout is all-or-nothing.",
+    "why": "Adding to the cart checked stock and reserved nothing, which is why checkout must check again.",
+    "source": "OOP study notes, section 7",
+    "example": "A successful checkout records the price at that moment and reduces stock together.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-mcq-n108",
+    "subtopic": "history-price"
+  },
+  {
+    "week": "w11",
+    "topic": "oop-model",
+    "type": "mcq",
+    "prompt": "Pseudocode for the charger rule does not run. What has to exist before a test can observe a result?",
+    "options": [
+      "Source code that implements the plan",
+      "Another copy of the pseudocode",
+      "A pull request",
+      "A storyboard"
+    ],
+    "answer": "Source code that implements the plan",
+    "rule": "Pseudocode describes the logic without one language’s syntax. It does not run by itself.",
+    "why": "The algorithm is the finite ordered procedure. The requirement is the allowed behaviour.",
+    "source": "OOP study notes, section 2",
+    "example": "The safe order is: all checks, then the loan and the status change together.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-mcq-n109",
+    "subtopic": "oop-model"
+  },
+  {
+    "week": "w11",
+    "topic": "trace-rules",
+    "type": "mcq",
+    "prompt": "M8 has many past lending records and none of them is active. Charge is 68% and the guide is available. What do the past records decide?",
+    "options": [
+      "Nothing about this request. Past use does not block a new loan when none is active",
+      "The request is rejected because history exists",
+      "Two active loans are allowed",
+      "The charge is ignored"
+    ],
+    "answer": "Nothing about this request. Past use does not block a new loan when none is active",
+    "rule": "The invariant is one active lending record, not zero history.",
+    "why": "If one record is already active, the same 68% is not enough.",
+    "source": "Prof study notes, W11 p.9",
+    "example": "Success creates the LendingRecord and sets In Use together.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-mcq-n110",
+    "subtopic": "trace-rules"
+  },
+  {
+    "week": "w11",
+    "topic": "testing",
+    "type": "mcq",
+    "prompt": "Keep availability valid and move the museum charge through 59, 60, and 68. What kind of test is that?",
+    "options": [
+      "A boundary test of the 60% rule",
+      "An integration test of the audio hardware",
+      "A regression test of a storyboard",
+      "A unit test of the purchase price"
+    ],
+    "answer": "A boundary test of the 60% rule",
+    "rule": "A boundary test uses values at and near the decision limit, with the other conditions held still.",
+    "why": "Then vary availability in a separate case.",
+    "source": "Prof study notes, W11 p.8",
+    "example": "The charger boundary is 49, 50, and 80, not 59 and 60.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-mcq-n111",
+    "subtopic": "testing"
+  },
+  {
+    "week": "w11",
+    "topic": "oop-model",
+    "type": "mcq",
+    "prompt": "Dave is one student. A class named Student would be justified only when:",
+    "options": [
+      "A requirement needs student state or behaviour beyond an id stored on the loan",
+      "Every noun in the sentence becomes a class",
+      "The battery is 80%",
+      "The price changes"
+    ],
+    "answer": "A requirement needs student state or behaviour beyond an id stored on the loan",
+    "rule": "Underline nouns, then keep those with identity, state, lifecycle, or behaviour.",
+    "why": "In the small charger model the student id can live on the loan.",
+    "source": "OOP study notes, section 4",
+    "example": "Battery percentage is an attribute, not its own object, in that model.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-mcq-n112",
+    "subtopic": "oop-model"
+  },
+  {
+    "week": "w11",
+    "topic": "trace-rules",
+    "type": "order",
+    "prompt": "Put a successful museum loan in order.",
+    "items": [
+      "Locate guide M8 and record that it is Available at 68%",
+      "Check available and at least 60%",
+      "Create the LendingRecord and set In Use together",
+      "Return success"
+    ],
+    "rule": "Both changes happen only after every condition holds.",
+    "why": "A failed check returns the reason and leaves the stored state as it was.",
+    "source": "Prof study notes, W11 p.8",
+    "example": "Already In Use at 68% stops at the check.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-order-n113",
+    "subtopic": "trace-rules"
+  },
+  {
+    "week": "w11",
+    "topic": "testing",
+    "type": "order",
+    "prompt": "Put a defect through to regression evidence.",
+    "items": [
+      "Write the expected result before the run",
+      "Observe a result that breaks the requirement",
+      "Repair the code",
+      "Repeat that same case"
+    ],
+    "rule": "The expected result is fixed first, so the mismatch is real.",
+    "why": "The repeat is the regression test. It is evidence for that case only.",
+    "source": "Prof study notes, W11 p.9",
+    "example": "He defined a defect as an observed result that violates the requirement.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-order-n114",
+    "subtopic": "testing"
+  },
+  {
+    "week": "w11",
+    "topic": "history-price",
+    "type": "order",
+    "prompt": "Put a stationery purchase that must keep CAD 4 in order.",
+    "items": [
+      "Add the folders. Quantity is checked and nothing is reserved",
+      "The catalogue price is still the current price on SupplyItem",
+      "Completion rechecks every line and, if all pass, records CAD 4 and reduces stock together",
+      "A later catalogue price of CAD 5 leaves the purchase at CAD 4"
+    ],
+    "rule": "The historical price is written at completion, not updated from the catalogue afterward.",
+    "why": "If any line fails at completion, no purchase and no stock change.",
+    "source": "Prof study notes, W11 p.10",
+    "example": "3 times CAD 4 is CAD 12.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-order-n115",
+    "subtopic": "history-price"
+  },
+  {
+    "week": "w11",
+    "topic": "trace-rules",
+    "type": "order",
+    "prompt": "Put the charger checks in the safe order.",
+    "items": [
+      "Find the charger or reject",
+      "Reject unless the student id is valid and the status is Available",
+      "Reject unless the battery is at least 50%",
+      "Create the two-hour loan and mark On Loan as one success"
+    ],
+    "rule": "No stored change happens before the last step.",
+    "why": "C14 at exactly 50% passes the battery check. C13 at 20% does not.",
+    "source": "OOP study notes, section 3",
+    "example": "Return the confirmation only after that combined update.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-order-n116",
+    "subtopic": "trace-rules"
+  },
+  {
+    "week": "w11",
+    "topic": "oop-model",
+    "type": "order",
+    "prompt": "Put his class-and-object explanation in order.",
+    "items": [
+      "Name the kind, such as Charger or Professor",
+      "List the state and the behaviour that every one of that kind has",
+      "Create one instance, such as C12 or El Sayed, with its own values",
+      "Give that instance the behaviour that protects its own state"
+    ],
+    "rule": "The kind comes before the example, and the behaviour stays with the state.",
+    "why": "Mazda CX-5 is still a kind. One plate is an instance.",
+    "source": "Lecture Nov 27",
+    "example": "The loan is a second kind, connected by the charger id.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-order-n117",
+    "subtopic": "oop-model"
+  },
+  {
+    "week": "w11",
+    "topic": "testing",
+    "type": "order",
+    "prompt": "Put the museum tests in an order that isolates one rule at a time.",
+    "items": [
+      "Hold the guide Available",
+      "Try 59% and expect no change",
+      "Try 60% and a higher charge as successes",
+      "Then make the guide In Use and expect a reject even at a high charge"
+    ],
+    "rule": "Change one condition at a time or you will not know which rule failed.",
+    "why": "59, 60, and a high value are the boundary set. The In Use case is the availability case.",
+    "source": "Prof study notes, W11 p.8",
+    "example": "An integration test then checks that the record and the status change together.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-order-n118",
+    "subtopic": "testing"
+  },
+  {
+    "week": "w11",
+    "topic": "oop-model",
+    "type": "match",
+    "prompt": "Match his example to class or object.",
+    "pairs": [
+      [
+        "Charger",
+        "The charger kind, a class"
+      ],
+      [
+        "C12 at 80% and Available",
+        "One charger, an object"
+      ],
+      [
+        "Professor",
+        "The professor kind, a class"
+      ],
+      [
+        "El Sayed",
+        "One professor, an object"
+      ]
+    ],
+    "rule": "The kind and the one real instance are different.",
+    "why": "batteryPercent is an attribute of the charger, not a second object in the small model.",
+    "source": "Lecture Nov 27",
+    "example": "Dave was one student object in the same explanation.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-match-n119",
+    "subtopic": "oop-model"
+  },
+  {
+    "week": "w11",
+    "topic": "testing",
+    "type": "match",
+    "prompt": "Match the test to the question it can answer.",
+    "pairs": [
+      [
+        "isReady() or canLend() alone",
+        "Does this one method apply the rule?"
+      ],
+      [
+        "Loan record and charger status together",
+        "Do the cooperating updates agree?"
+      ],
+      [
+        "49, 50, and 80, or 59, 60, and 68",
+        "What happens at the decision limit?"
+      ],
+      [
+        "The old failure, run again after the repair",
+        "Does that defect stay fixed?"
+      ]
+    ],
+    "rule": "Unit, integration, boundary, and regression answer different questions.",
+    "why": "None of them proves every possible behaviour.",
+    "source": "Prof study notes, W11 p.9",
+    "example": "Use 50% for the charger and 60% for the museum. Do not swap the thresholds.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-match-n120",
+    "subtopic": "testing"
+  },
+  {
+    "week": "w11",
+    "topic": "history-price",
+    "type": "match",
+    "prompt": "Match the price fact to the record.",
+    "pairs": [
+      [
+        "Current catalogue price",
+        "SupplyItem"
+      ],
+      [
+        "CAD 4 stored when the folders were bought",
+        "PurchaseEntry"
+      ],
+      [
+        "A pending line that did not reserve stock",
+        "RequestEntry"
+      ],
+      [
+        "The completed request as a whole",
+        "Purchase"
+      ]
+    ],
+    "rule": "The current price and the historical price are not the same field.",
+    "why": "Campus Cart uses Product and OrderLine for the same split.",
+    "source": "Prof study notes, W11 p.10",
+    "example": "One failed line at completion blocks the whole purchase.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-match-n121",
+    "subtopic": "history-price"
+  },
+  {
+    "week": "w11",
+    "topic": "trace-rules",
+    "type": "match",
+    "prompt": "Match the start state to the result.",
+    "pairs": [
+      [
+        "Available charger at 49%",
+        "Reject, no loan, status unchanged"
+      ],
+      [
+        "Available charger at 50%",
+        "Approve, because at least 50% includes 50"
+      ],
+      [
+        "Available guide at 59%",
+        "Reject, no lending record, status unchanged"
+      ],
+      [
+        "Available guide at 60% with every other condition valid",
+        "Approve"
+      ]
+    ],
+    "rule": "Read the threshold in the question before you apply it.",
+    "why": "On Loan or In Use fails even when the charge is high.",
+    "source": "Prof study notes, W11 pp.8–9",
+    "example": "Success updates the record and the status together.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-match-n122",
+    "subtopic": "trace-rules"
+  },
+  {
+    "week": "w11",
+    "topic": "oop-model",
+    "type": "match",
+    "prompt": "Match the idea to the charger example.",
+    "pairs": [
+      [
+        "Encapsulation",
+        "loanOut() checks the rules before it changes status"
+      ],
+      [
+        "Abstraction",
+        "Omit the sticker unless a requirement uses it"
+      ],
+      [
+        "Invariant",
+        "At most one active loan"
+      ],
+      [
+        "Pseudocode",
+        "The plan, written without one language’s syntax, which does not run by itself"
+      ]
+    ],
+    "rule": "Protecting the rule, choosing the relevant details, the rule that must stay true, and the plan are different.",
+    "why": "An underscore is not encapsulation.",
+    "source": "OOP study notes, sections 2 and 5",
+    "example": "The museum invariant is one active lending record.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-match-n123",
+    "subtopic": "oop-model"
+  },
+  {
+    "week": "w11",
+    "topic": "testing",
+    "type": "match",
+    "prompt": "Match the Campus Cart event to the stored result.",
+    "pairs": [
+      [
+        "Add a line while stock is sufficient",
+        "Stock is checked and not reserved"
+      ],
+      [
+        "Stock falls before checkout",
+        "The cart does not protect the earlier check"
+      ],
+      [
+        "One line fails at checkout",
+        "No Order, and no stock change"
+      ],
+      [
+        "Checkout succeeds and the catalogue later changes",
+        "The OrderLine keeps the purchase price"
+      ]
+    ],
+    "rule": "The cart is an intention until a successful checkout.",
+    "why": "Payment and delivery are out of scope.",
+    "source": "OOP study notes, sections 7 and 8",
+    "example": "The stationery request uses the same all-or-nothing completion.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-match-n124",
+    "subtopic": "testing"
+  },
+  {
+    "week": "w12",
+    "topic": "pipeline",
+    "type": "mcq",
+    "prompt": "He told the class to pay attention at the point that explains rendering. Rendering, in the notes, is:",
+    "options": [
+      "Projecting the 3D scene to a flat image and deciding pixel colours",
+      "Building the mesh only",
+      "The storyboard",
+      "The physics of a falling ball"
+    ],
+    "answer": "Projecting the 3D scene to a flat image and deciding pixel colours",
+    "rule": "Modeling constructs the scene. Displaying presents the image or stores it.",
+    "why": "He flagged rendering because the pipeline’s job is that conversion.",
+    "source": "Lecture Dec 4",
+    "example": "The four stages are vertex processing, rasterization, fragment processing, and output merging.",
+    "diagram": "pipeline",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-mcq-n125",
+    "subtopic": "pipeline"
+  },
+  {
+    "week": "w12",
+    "topic": "geometry",
+    "type": "mcq",
+    "prompt": "WebGL, in the lecture, points x, y, and z which way?",
+    "options": [
+      "x right, y up, z out of the screen",
+      "x up, y right, z into the screen",
+      "x into the screen, y down, z left",
+      "There is no z axis"
+    ],
+    "answer": "x right, y up, z out of the screen",
+    "rule": "That is the right-hand system on the slide.",
+    "why": "Do not swap y and z. Up is y. Toward the viewer is z.",
+    "source": "Prof study notes, W12 p.11",
+    "example": "A vertex position is an x, y, z triple in that system.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-mcq-n126",
+    "subtopic": "geometry"
+  },
+  {
+    "week": "w12",
+    "topic": "geometry",
+    "type": "mcq",
+    "prompt": "A cube in the lecture has how many vertices and faces?",
+    "options": [
+      "8 vertices and 6 faces",
+      "6 vertices and 8 faces",
+      "4 vertices and 4 faces",
+      "1 vertex and 6 faces"
+    ],
+    "answer": "8 vertices and 6 faces",
+    "rule": "A vertex is a point. A face is a plane between vertices.",
+    "why": "Each of those faces is built from 4 vertices in the slide’s example.",
+    "source": "Computer graphics lecture, slide 6",
+    "example": "The mesh is the shape. A texture is the material.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-mcq-n127",
+    "subtopic": "geometry"
+  },
+  {
+    "week": "w12",
+    "topic": "pipeline",
+    "type": "mcq",
+    "prompt": "Rasterization produces fragments. The lecture defines a fragment as:",
+    "options": [
+      "A 3D projection of a pixel",
+      "A point already on the 2D screen grid",
+      "A key frame",
+      "A joint angle"
+    ],
+    "answer": "A 3D projection of a pixel",
+    "rule": "A pixel is the point on the 2D grid. A fragment is not yet that screen point.",
+    "why": "Fragment processing then prepares appearance, including texture.",
+    "source": "Computer graphics lecture, slide 16",
+    "example": "Output merging produces the final screen result.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-mcq-n128",
+    "subtopic": "pipeline"
+  },
+  {
+    "week": "w12",
+    "topic": "light",
+    "type": "mcq",
+    "prompt": "Smooth-surface reflection and a Phong “point of light like a bulb” both use the word specular. Which question decides the answer?",
+    "options": [
+      "Whether the question is about the bounce off a smooth surface, or about the Phong light type",
+      "They are always the same choice",
+      "Specular always means the sun",
+      "Specular means refraction"
+    ],
+    "answer": "Whether the question is about the bounce off a smooth surface, or about the Phong light type",
+    "rule": "In the notes, specular reflection is the smooth-surface highlight. On the Phong slide, specular is a point of light like a bulb.",
+    "why": "Diffuse reflection scatters. Phong diffuse is a distant light like the sun.",
+    "source": "Prof study notes, W12 p.12",
+    "example": "Read the wording of the question before you pick.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-mcq-n129",
+    "subtopic": "light"
+  },
+  {
+    "week": "w12",
+    "topic": "animation",
+    "type": "mcq",
+    "prompt": "A character’s arm is posed with joints, and the parcel it releases then falls. Which approach does which motion?",
+    "options": [
+      "Kinematics for the arm, dynamics for the fall",
+      "Dynamics for the arm, kinematics for the fall",
+      "Both are in-betweening",
+      "Both are texture filtering"
+    ],
+    "answer": "Kinematics for the arm, dynamics for the fall",
+    "rule": "Kinematics uses joints and appendages. Dynamics uses physical laws.",
+    "why": "Avars and motion capture sit with kinematics on the slide.",
+    "source": "Prof study notes, W12 p.12",
+    "example": "The frames between the arm’s key poses are in-betweening, which is not the physics.",
+    "diagram": "motion",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-mcq-n130",
+    "subtopic": "animation"
+  },
+  {
+    "week": "w12",
+    "topic": "animation",
+    "type": "mcq",
+    "prompt": "The storyboard is easy to confuse with the finished frames. The notes say a storyboard is:",
+    "options": [
+      "Sketches that summarize the whole animation, not the final rendered frames",
+      "Every pixel of the finished film",
+      "One key frame",
+      "The GPU"
+    ],
+    "answer": "Sketches that summarize the whole animation, not the final rendered frames",
+    "rule": "Key frames fix selected moments. In-betweening fills the gaps. Viewing the sequence comes last.",
+    "why": "Plan the storyboard before you fill the gaps.",
+    "source": "Prof study notes, W12 p.12",
+    "example": "A frame is one image in that sequence.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-mcq-n131",
+    "subtopic": "animation"
+  },
+  {
+    "week": "w12",
+    "topic": "light",
+    "type": "mcq",
+    "prompt": "Texture wrapping and texture filtering are both used while a fragment is prepared. Which is which?",
+    "options": [
+      "Wrapping repeats the image. Filtering minifies or magnifies when the resolutions differ",
+      "Filtering repeats the image. Wrapping changes the resolution",
+      "Both are physics",
+      "Both are key frames"
+    ],
+    "answer": "Wrapping repeats the image. Filtering minifies or magnifies when the resolutions differ",
+    "rule": "They solve different texture problems.",
+    "why": "Textures are applied in fragment processing.",
+    "source": "Prof study notes, W12 p.11",
+    "example": "The mesh is the shape. The texture is the surface image.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-mcq-n132",
+    "subtopic": "light"
+  },
+  {
+    "week": "w12",
+    "topic": "light",
+    "type": "mcq",
+    "prompt": "Ambient light and emissive light are easy to swap. The notes assign them as:",
+    "options": [
+      "Ambient is constant light in the scene. Emissive is light the object itself emits",
+      "Emissive is the constant scene light. Ambient is the object’s glow",
+      "Both are refraction",
+      "Both are vertices"
+    ],
+    "answer": "Ambient is constant light in the scene. Emissive is light the object itself emits",
+    "rule": "The scene’s constant light is not the object’s own glow.",
+    "why": "The Phong slide uses the same pair of meanings.",
+    "source": "Prof study notes, W12 p.12",
+    "example": "Reflection bounces. Refraction passes into or through the surface.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-mcq-n133",
+    "subtopic": "light"
+  },
+  {
+    "week": "w12",
+    "topic": "pipeline",
+    "type": "mcq",
+    "prompt": "The GPU, on the lecture slide, can be programmed for work that is not graphics. It still also:",
+    "options": [
+      "Speeds the graphics calculations. The graphics card is on the computer’s bus",
+      "Replaces the model",
+      "Is the storyboard",
+      "Schedules CPU threads"
+    ],
+    "answer": "Speeds the graphics calculations. The graphics card is on the computer’s bus",
+    "rule": "The GPU accelerates graphics and can do non-graphics work.",
+    "why": "It is not the operating-system scheduler.",
+    "source": "Computer graphics lecture, slide 17",
+    "example": "Rendering still means turning the scene into pixel colours.",
+    "diagram": "",
+    "pair": "",
+    "priority": "medium",
+    "id": "w12-mcq-n134",
+    "subtopic": "pipeline"
+  },
+  {
+    "week": "w12",
+    "topic": "geometry",
+    "type": "mcq",
+    "prompt": "RGBA values on the vertex slide run from 0.0 to 1.0. Alpha stores:",
+    "options": [
+      "Transparency",
+      "The joint angle",
+      "The frame number",
+      "Ambient light"
+    ],
+    "answer": "Transparency",
+    "rule": "R, G, and B are the colour channels. A is transparency.",
+    "why": "A normal is direction, not alpha.",
+    "source": "Computer graphics lecture, slide 5",
+    "example": "A texture is a 2D image on the surface, separate from the RGBA colour.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-mcq-n135",
+    "subtopic": "geometry"
+  },
+  {
+    "week": "w12",
+    "topic": "pipeline",
+    "type": "mcq",
+    "prompt": "Vertex processing, rasterization, fragment processing, output merging. What does the third stage add that the first does not?",
+    "options": [
+      "Appearance, including texture",
+      "The original vertices",
+      "The storyboard",
+      "The physical law for a fall"
+    ],
+    "answer": "Appearance, including texture",
+    "rule": "Fragment processing prepares appearance. Vertex processing works on vertices.",
+    "why": "Rasterization, between them, produces fragments from primitives.",
+    "source": "Prof study notes, W12 p.11",
+    "example": "Output merging then produces the pixels.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-mcq-n136",
+    "subtopic": "pipeline"
+  },
+  {
+    "week": "w12",
+    "topic": "animation",
+    "type": "mcq",
+    "prompt": "An animator sets a start pose and an end pose and then fills the frames between them. Name the two jobs.",
+    "options": [
+      "The poses are key frames. The fill is in-betweening",
+      "The poses are the storyboard. The fill is dynamics",
+      "The poses are fragments. The fill is filtering",
+      "The poses are pixels. The fill is refraction"
+    ],
+    "answer": "The poses are key frames. The fill is in-betweening",
+    "rule": "A key frame is a specified moment. In-betweening produces the frames between those moments.",
+    "why": "The storyboard is the plan of the whole sequence, made before that fill.",
+    "source": "Prof study notes, W12 p.12",
+    "example": "If the character drops a ball, the ball’s path is dynamics.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-mcq-n137",
+    "subtopic": "animation"
+  },
+  {
+    "week": "w12",
+    "topic": "geometry",
+    "type": "mcq",
+    "prompt": "2D graphics and 3D graphics, on the first graphics slides, differ as:",
+    "options": [
+      "2D manipulates flat images. 3D represents width, height, and depth",
+      "2D always uses triangles. 3D never does",
+      "They are the same pipeline stage",
+      "2D is dynamics and 3D is kinematics"
+    ],
+    "answer": "2D manipulates flat images. 3D represents width, height, and depth",
+    "rule": "A 3D object can be rotated and seen from different angles. Rendering still makes a flat image.",
+    "why": "The game lecture uses sequential pictures for 2D games and triangles for 3D games.",
+    "source": "Computer graphics lecture, slide 3",
+    "example": "A vertex is a point in the 3D space.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-mcq-n138",
+    "subtopic": "geometry"
+  },
+  {
+    "week": "w12",
+    "topic": "light",
+    "type": "mcq",
+    "prompt": "Light passes into the surface instead of bouncing off it. The notes call that:",
+    "options": [
+      "Refraction",
+      "Specular reflection",
+      "Diffuse reflection",
+      "In-betweening"
+    ],
+    "answer": "Refraction",
+    "rule": "Reflection sends light back. Refraction lets it pass into or through.",
+    "why": "Smooth reflection is specular. Scattered reflection is diffuse.",
+    "source": "Prof study notes, W12 p.12",
+    "example": "Emissive light is light the object emits, which is neither bounce nor pass-through.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-mcq-n139",
+    "subtopic": "light"
+  },
+  {
+    "week": "w12",
+    "topic": "pipeline",
+    "type": "mcq",
+    "prompt": "Displaying, as distinct from rendering, includes:",
+    "options": [
+      "Showing the image in real time, as in a game, or storing it, as in a motion picture",
+      "Building the mesh",
+      "Writing the storyboard",
+      "Choosing TCP"
+    ],
+    "answer": "Showing the image in real time, as in a game, or storing it, as in a motion picture",
+    "rule": "Rendering has already decided the pixel colours. Displaying presents or stores that result.",
+    "why": "Modeling is the earlier construction of the scene.",
+    "source": "Computer graphics lecture, slide 7",
+    "example": "A GPU can speed the calculations that rendering needs.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-mcq-n140",
+    "subtopic": "pipeline"
+  },
+  {
+    "week": "w12",
+    "topic": "geometry",
+    "type": "mcq",
+    "prompt": "Position, colour, normal, and texture are four attributes of a vertex. The normal is:",
+    "options": [
+      "The direction the vertex or surface faces",
+      "The x, y, z location",
+      "Transparency",
+      "A 2D image"
+    ],
+    "answer": "The direction the vertex or surface faces",
+    "rule": "Position is location. Colour is RGBA. Texture is the decorative image.",
+    "why": "Do not answer “location” when the question says normal.",
+    "source": "Prof study notes, W12 p.11",
+    "example": "The mesh connects vertices into faces. Material is the texture.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-mcq-n141",
+    "subtopic": "geometry"
+  },
+  {
+    "week": "w12",
+    "topic": "animation",
+    "type": "mcq",
+    "prompt": "Kinematics on the slide is listed with avars and motion capture. Those belong with:",
+    "options": [
+      "Joints and appendages, not with the laws used for a falling object",
+      "Dynamics",
+      "Output merging",
+      "Refraction"
+    ],
+    "answer": "Joints and appendages, not with the laws used for a falling object",
+    "rule": "Dynamics applies physical laws. Kinematics applies joints and appendages.",
+    "why": "Motion capture is not a decision-making technique from the game week.",
+    "source": "Computer graphics lecture, slide 21",
+    "example": "A dropped ball is the dynamics example.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-mcq-n142",
+    "subtopic": "animation"
+  },
+  {
+    "week": "w12",
+    "topic": "pipeline",
+    "type": "order",
+    "prompt": "Put one triangle through the four stages.",
+    "items": [
+      "Vertex processing works on the vertices",
+      "Rasterization produces fragments from the primitives",
+      "Fragment processing prepares colour and texture",
+      "Output merging produces the pixels"
+    ],
+    "rule": "Each stage needs the previous stage’s result.",
+    "why": "The data progression is vertices, primitives, fragments, processed fragments, pixels.",
+    "source": "Prof study notes, W12 p.11",
+    "example": "Textures are applied in the fragment stage, not in modeling.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-order-n143",
+    "subtopic": "pipeline"
+  },
+  {
+    "week": "w12",
+    "topic": "animation",
+    "type": "order",
+    "prompt": "Put the animation plan in order.",
+    "items": [
+      "Sketch the storyboard of the whole action",
+      "Set key frames at the important times",
+      "Produce the in-between frames",
+      "View the sequence"
+    ],
+    "rule": "The plan comes before the gaps are filled.",
+    "why": "The storyboard is not the finished set of rendered frames.",
+    "source": "Prof study notes, W12 p.12",
+    "example": "Joint positions of an arm are a kinematics question, asked separately.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-order-n144",
+    "subtopic": "animation"
+  },
+  {
+    "week": "w12",
+    "topic": "light",
+    "type": "order",
+    "prompt": "Put the appearance work in the order the pipeline forces.",
+    "items": [
+      "The mesh already describes the shape",
+      "Fragment processing starts on the fragments",
+      "Wrapping may repeat the texture",
+      "Filtering may resize it when the resolutions differ"
+    ],
+    "rule": "Wrapping and filtering adjust a texture. They do not build the mesh.",
+    "why": "Both can be needed. They are not substitutes.",
+    "source": "Computer graphics lecture, slide 18",
+    "example": "Output merging still comes after this appearance work.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-order-n145",
+    "subtopic": "light"
+  },
+  {
+    "week": "w12",
+    "topic": "geometry",
+    "type": "order",
+    "prompt": "Put the cube’s construction in the lecture’s order.",
+    "items": [
+      "A vertex is a point with a position",
+      "A face is a plane between vertices",
+      "The cube uses 8 vertices and 6 faces",
+      "A texture can cover that shape as material"
+    ],
+    "rule": "Points come before faces, and material is not the mesh.",
+    "why": "Each face in the example uses 4 vertices.",
+    "source": "Computer graphics lecture, slides 5 and 6",
+    "example": "RGBA on a vertex is colour, including alpha for transparency.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-order-n146",
+    "subtopic": "geometry"
+  },
+  {
+    "week": "w12",
+    "topic": "animation",
+    "type": "order",
+    "prompt": "An arm places a parcel and lets go. Put the explanations in order.",
+    "items": [
+      "The storyboard summarizes the action",
+      "Key frames fix the arm’s poses",
+      "In-betweening fills the frames between those poses",
+      "Dynamics, using physical laws, places the parcel after it is released"
+    ],
+    "rule": "Frame planning and the physics of the fall are different jobs.",
+    "why": "Kinematics would be the joint method for the arm, if the question asks how the pose is found.",
+    "source": "Prof study notes, W12 p.12",
+    "example": "Do not call the in-between frames a physics simulation.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-order-n147",
+    "subtopic": "animation"
+  },
+  {
+    "week": "w12",
+    "topic": "pipeline",
+    "type": "match",
+    "prompt": "Match the stage to its product.",
+    "pairs": [
+      [
+        "Vertex processing",
+        "Primitives from the vertices"
+      ],
+      [
+        "Rasterization",
+        "Fragments"
+      ],
+      [
+        "Fragment processing",
+        "Processed fragments, including texture"
+      ],
+      [
+        "Output merging",
+        "Pixels on the screen"
+      ]
+    ],
+    "rule": "Follow the arrows on the pipeline diagram.",
+    "why": "A pixel is a point on the 2D grid. A fragment is a 3D projection of a pixel.",
+    "source": "Computer graphics lecture, slide 16",
+    "example": "Modeling is not one of these four stages. Modeling builds the scene earlier.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-match-n148",
+    "subtopic": "pipeline"
+  },
+  {
+    "week": "w12",
+    "topic": "animation",
+    "type": "match",
+    "prompt": "Match the motion word to the example.",
+    "pairs": [
+      [
+        "Dynamics",
+        "Where a released parcel falls"
+      ],
+      [
+        "Kinematics",
+        "How the arm’s joints make a pose"
+      ],
+      [
+        "Key frame",
+        "A pose the animator specified"
+      ],
+      [
+        "In-betweening",
+        "The frames filled in between those poses"
+      ]
+    ],
+    "rule": "Physics, joints, a chosen moment, and the fill are different.",
+    "why": "Avars and motion capture belong with kinematics.",
+    "source": "Prof study notes, W12 p.12",
+    "example": "The storyboard is the plan of the whole sequence.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-match-n149",
+    "subtopic": "animation"
+  },
+  {
+    "week": "w12",
+    "topic": "light",
+    "type": "match",
+    "prompt": "Match the light word in the study notes to its meaning.",
+    "pairs": [
+      [
+        "Reflection",
+        "Light bounces off the surface"
+      ],
+      [
+        "Refraction",
+        "Light passes into or through the surface"
+      ],
+      [
+        "Ambient",
+        "Constant light through the scene"
+      ],
+      [
+        "Emissive",
+        "Light the object emits"
+      ]
+    ],
+    "rule": "Bounce, pass-through, scene light, and the object’s own light are four meanings.",
+    "why": "Specular and diffuse are kinds of reflection, not this set.",
+    "source": "Prof study notes, W12 p.12",
+    "example": "The Phong slide uses diffuse for a distant light like the sun and specular for a bulb. Read which list the question names.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-match-n150",
+    "subtopic": "light"
+  },
+  {
+    "week": "w12",
+    "topic": "geometry",
+    "type": "match",
+    "prompt": "Match the vertex attribute to what it stores.",
+    "pairs": [
+      [
+        "Position",
+        "x, y, and z"
+      ],
+      [
+        "Colour",
+        "RGBA, with alpha for transparency"
+      ],
+      [
+        "Normal",
+        "Direction"
+      ],
+      [
+        "Texture",
+        "A 2D image on the surface"
+      ]
+    ],
+    "rule": "Location, colour, direction, and the image are different attributes.",
+    "why": "The cube’s 8 vertices each can carry these.",
+    "source": "Computer graphics lecture, slide 5",
+    "example": "Values for the colour channels on that slide run from 0.0 to 1.0.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-match-n151",
+    "subtopic": "geometry"
+  },
+  {
+    "week": "w12",
+    "topic": "pipeline",
+    "type": "match",
+    "prompt": "Match the image step to its job.",
+    "pairs": [
+      [
+        "Modeling",
+        "Construct the digital scene"
+      ],
+      [
+        "Rendering",
+        "Decide the pixel colours of the flat image"
+      ],
+      [
+        "Displaying",
+        "Show that image in real time or store it"
+      ],
+      [
+        "GPU",
+        "Speed the graphics calculations, and it can do other calculations too"
+      ]
+    ],
+    "rule": "Build, colour the image, present or store, and the processor are different.",
+    "why": "Rendering is the step he told the class to watch.",
+    "source": "Prof study notes, W12 p.11",
+    "example": "A storyboard is an animation plan, not rendering.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-match-n152",
+    "subtopic": "pipeline"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "mcq",
+    "prompt": "On Dec 9 he said there are no further quizzes and Test 2 is the remaining assessment. What did he still say to study for the games week?",
+    "options": [
+      "The game-engine slide, which he called the most important slide in that lecture",
+      "Only the research-project dataset",
+      "Cloud scaling",
+      "The Windows dir command"
+    ],
+    "answer": "The game-engine slide, which he called the most important slide in that lecture",
+    "rule": "He repeated on Dec 11 that the engine slide is the one to remember.",
+    "why": "The two ways on that slide are a ready-made engine, such as Unity, or a game built from scratch.",
+    "source": "Lecture Dec 11",
+    "example": "Graphics plus game development are the 30% he told the class to give extra time, because there had been no quiz on that material.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-mcq-n153",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "mcq",
+    "prompt": "The Snake demo was built from scratch in C++ on a console. How was the snake’s head shown?",
+    "options": [
+      "The letter O",
+      "A 3D mesh",
+      "A PNG of a snake",
+      "A triangle strip"
+    ],
+    "answer": "The letter O",
+    "rule": "The fruit was the letter F. The boundary was a hash character.",
+    "why": "Position was x and y for the snake and fruitX and fruitY for the fruit.",
+    "source": "Lecture Dec 11",
+    "example": "He used the letters because a console can print a character at a coordinate. A high-quality game would need a real image.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-mcq-n154",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "mcq",
+    "prompt": "He split the from-scratch Snake program into modules. Which set matches what he named?",
+    "options": [
+      "A main loop, setup, draw, logic, and input",
+      "Only a Game Design Document",
+      "apt update and apt install",
+      "Sprint Planning and the Retrospective"
+    ],
+    "answer": "A main loop, setup, draw, logic, and input",
+    "rule": "Main keeps looping: read input, update, draw.",
+    "why": "He compared the split to a car: electrical parts in one place, the engine in another, so a problem can be found.",
+    "source": "Lecture Dec 9",
+    "example": "After the snake eats the fruit, a new fruit is placed at a random position.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-mcq-n155",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "mcq",
+    "prompt": "Why did he say a letter-O snake is not enough for a high-quality game?",
+    "options": [
+      "A real game needs images, colour, and motion the console letters do not provide",
+      "Letters cannot store an x and a y",
+      "C++ cannot loop",
+      "UDP forbids letters"
+    ],
+    "answer": "A real game needs images, colour, and motion the console letters do not provide",
+    "rule": "High-quality graphics and animation are a reason to use or build an engine.",
+    "why": "The console program was also local. An online game needs networking as well.",
+    "source": "Lecture Dec 11",
+    "example": "Mathematics and physics for falling and collisions are a third reason he gave for an engine.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-mcq-n156",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "mcq",
+    "prompt": "He said a game engine is more than a library. What extra does the engine do?",
+    "options": [
+      "You build inside it, and it can run and publish the game",
+      "It only stores one function you call",
+      "It replaces the Game Design Document",
+      "It is the letter O"
+    ],
+    "answer": "You build inside it, and it can run and publish the game",
+    "rule": "A library is called from your program. The engine is the environment the game is built in, and it also exposes many functions.",
+    "why": "OpenGL and Direct3D are graphics libraries used for the rendering, not the whole engine.",
+    "source": "Lecture Dec 11",
+    "example": "Unity and Unreal were the ready-made examples. Irrlicht and Ogre3D are the free examples on the slide.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-mcq-n157",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "graphics-net",
+    "type": "mcq",
+    "prompt": "He gave a minimum frame rate for animation that still looks acceptable. What was the number?",
+    "options": [
+      "About 48 frames per second",
+      "4 frames per second",
+      "1 frame for the whole game",
+      "110 frames, because that is the test total"
+    ],
+    "answer": "About 48 frames per second",
+    "rule": "Many triangles, redrawn that often, need a powerful machine. That is why scene management matters.",
+    "why": "He tied the mountain example to triangles joined in different ways.",
+    "source": "Lecture Dec 11",
+    "example": "A polygon, a shape with many sides, is converted into triangles before the hardware renders it.",
+    "diagram": "",
+    "pair": "",
+    "priority": "medium",
+    "id": "w13-mcq-n158",
+    "subtopic": "graphics-net"
+  },
+  {
+    "week": "w13",
+    "topic": "graphics-net",
+    "type": "mcq",
+    "prompt": "His Amazon story was about TCP and UDP. Which mapping did he use?",
+    "options": [
+      "TCP is like waiting for a signature. UDP is like leaving the package and moving on",
+      "UDP waits for the signature. TCP never checks",
+      "Both always take a photo",
+      "Neither is a protocol"
+    ],
+    "answer": "TCP is like waiting for a signature. UDP is like leaving the package and moving on",
+    "rule": "TCP checks delivery and is reliable and ordered, and slower. UDP does not check every delivery, so it is faster and does not guarantee arrival or order.",
+    "why": "He said you cannot call one protocol better in general. It depends on the game.",
+    "source": "Lecture Dec 11",
+    "example": "Chess and Ludo fit TCP. Fast shooters and races fit UDP.",
+    "diagram": "tcpudp",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-mcq-n159",
+    "subtopic": "graphics-net"
+  },
+  {
+    "week": "w13",
+    "topic": "graphics-net",
+    "type": "mcq",
+    "prompt": "A protocol, in that networking explanation, is:",
+    "options": [
+      "A set of rules for how the programs communicate",
+      "A triangle",
+      "A Game Design Document",
+      "A sprint"
+    ],
+    "answer": "A set of rules for how the programs communicate",
+    "rule": "TCP and UDP are two sets of rules. The game uses them so players can exchange state.",
+    "why": "An API is a different idea: calling a function that already exists in a library.",
+    "source": "Lecture Dec 11",
+    "example": "The notes still say a game need not use only one protocol, and UDP does not guarantee delivery.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-mcq-n160",
+    "subtopic": "graphics-net"
+  },
+  {
+    "week": "w13",
+    "topic": "game-ai",
+    "type": "mcq",
+    "prompt": "He listed locomotion as how to walk, run, jump, and climb, and he also called that physical motion. Steering is:",
+    "options": [
+      "How the agent moves from one point to another",
+      "The choice of which action to take",
+      "The audio mix",
+      "The frame rate"
+    ],
+    "answer": "How the agent moves from one point to another",
+    "rule": "Decision making chooses the action. Locomotion performs the body movement. Steering is the route.",
+    "why": "Neural networks, genetic algorithms, and rules are decision-making techniques. You are not asked to code them.",
+    "source": "Lecture Dec 11",
+    "example": "Seek cover, then plan around an obstacle, then run: decision, steering, locomotion.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-mcq-n161",
+    "subtopic": "game-ai"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "mcq",
+    "prompt": "On Dec 11 he read the Test 2 weights and said graphics and game development together are 30%. Why give that 30% extra time?",
+    "options": [
+      "There had been no quiz on the game material, unlike the earlier weeks",
+      "Those weeks are the only weeks on the test",
+      "Cloud is included in the 30%",
+      "The 30% is only the Snake letters"
+    ],
+    "answer": "There had been no quiz on the game material, unlike the earlier weeks",
+    "rule": "He wanted the class to plan study time from the percentages.",
+    "why": "The study notes fix the shares at 16.25, 16.25, 17.5, 20, 15, and 15. His spoken 16, 16, 17, 20, 15, 15 are the same plan rounded.",
+    "source": "Lecture Dec 11",
+    "example": "Test 2 is weeks 8 to 13, the same format as the earlier test: multiple choice, ordering, and matching.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-mcq-n162",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "mcq",
+    "prompt": "The Game Design Document is the shared description of the game. Which list matches the notes?",
+    "options": [
+      "Story, gameplay, levels, interface, animation, effects, sound, and cut scenes",
+      "Only the source code of the engine",
+      "TCP settings and nothing else",
+      "The sprint board"
+    ],
+    "answer": "Story, gameplay, levels, interface, animation, effects, sound, and cut scenes",
+    "rule": "The document says what to build before the engine work.",
+    "why": "The lecture also names weapons and dramatic cut scenes.",
+    "source": "Prof study notes, W13 p.13",
+    "example": "Tax records and payroll are not in that document.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-mcq-n163",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "graphics-net",
+    "type": "mcq",
+    "prompt": "2D games and 3D games, on the game slides, show their worlds as:",
+    "options": [
+      "2D uses sequential pictures. 3D uses triangles, a transformation, and pixels",
+      "2D uses triangles. 3D uses only letters",
+      "Both use UDP as the picture",
+      "Both are storyboards"
+    ],
+    "answer": "2D uses sequential pictures. 3D uses triangles, a transformation, and pixels",
+    "rule": "Do not swap the two methods.",
+    "why": "Polygons are converted into triangles before hardware rendering.",
+    "source": "Game development lecture, slide 12",
+    "example": "The Snake demo is a console picture made of characters, which is why he called it basic.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-mcq-n164",
+    "subtopic": "graphics-net"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "mcq",
+    "prompt": "Scene-management structures are needed when:",
+    "options": [
+      "Thousands of triangles would otherwise drop the frame rate",
+      "The player presses a key",
+      "The design document is printed",
+      "A chess move is sent with TCP"
+    ],
+    "answer": "Thousands of triangles would otherwise drop the frame rate",
+    "rule": "Scene management organizes rendering. It is not one of the three AI roles.",
+    "why": "He wanted on the order of 48 frames per second so the motion still reads as animation.",
+    "source": "Lecture Dec 11",
+    "example": "Memory management is a separate engine component: it manages the memory the game uses.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-mcq-n165",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "game-ai",
+    "type": "mcq",
+    "prompt": "The character picks a bad destination, follows that route correctly, and the sound is missing. Three different fixes are:",
+    "options": [
+      "Decision making, steering is fine, and audio",
+      "One component for all three",
+      "Only UDP",
+      "Only the storyboard"
+    ],
+    "answer": "Decision making, steering is fine, and audio",
+    "rule": "The wrong action is decision making. A correct route means steering did its job. Missing sound is audio.",
+    "why": "A poor route with the right action would be steering instead.",
+    "source": "Prof study notes, W13 p.14",
+    "example": "An unrealistic fall points at mathematics and physics, not at audio.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-mcq-n166",
+    "subtopic": "game-ai"
+  },
+  {
+    "week": "w13",
+    "topic": "graphics-net",
+    "type": "mcq",
+    "prompt": "The slide lists a UDP maximum buffer of 4096 bytes and says TCP is not as fast as UDP in most cases. What is still the deciding rule?",
+    "options": [
+      "Pick the protocol from the game’s need for reliability or for speed",
+      "Always pick the larger buffer",
+      "Always pick UDP",
+      "The buffer size chooses the AI role"
+    ],
+    "answer": "Pick the protocol from the game’s need for reliability or for speed",
+    "rule": "TCP is reliable and ordered. UDP does not guarantee arrival or order.",
+    "why": "Chess and Ludo are the slower reliable examples. Shooters and races are the fast examples.",
+    "source": "Game development lecture, slide 13",
+    "example": "A game is not required to use only one of them.",
+    "diagram": "",
+    "pair": "",
+    "priority": "medium",
+    "id": "w13-mcq-n167",
+    "subtopic": "graphics-net"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "mcq",
+    "prompt": "Preparation he emphasized before the engines is:",
+    "options": [
+      "Mathematics and physics, 2D image editing such as Photoshop, and programming, preferably C++ or C",
+      "Only one engine’s menu",
+      "Only a networking certificate",
+      "Only drawing"
+    ],
+    "answer": "Mathematics and physics, 2D image editing such as Photoshop, and programming, preferably C++ or C",
+    "rule": "Those are skills. The design document and the engine choice come with the game itself.",
+    "why": "The from-scratch path in the lecture uses C++ and an IDE such as Visual Studio.",
+    "source": "Game development lecture, slide 5",
+    "example": "The Snake video was that from-scratch path, with no graphics engine.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-mcq-n168",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "mcq",
+    "prompt": "User controls, mathematics and physics, rendering, audio, networking, artificial intelligence, and memory management are:",
+    "options": [
+      "The seven engine components",
+      "The seven Scrum events",
+      "The seven pipeline stages",
+      "The seven paradigms"
+    ],
+    "answer": "The seven engine components",
+    "rule": "Match the need to the component: input, falling, the picture, sound, online play, action choice, or memory.",
+    "why": "Missing sound is audio. A bad route is not audio.",
+    "source": "Prof study notes, W13 p.13",
+    "example": "He said not to forget memory management when you list them.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-mcq-n169",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "game-ai",
+    "type": "mcq",
+    "prompt": "Genetic algorithms appear in the AI slide as:",
+    "options": [
+      "A decision-making technique, not a locomotion method",
+      "A way to walk",
+      "A network protocol",
+      "A texture filter"
+    ],
+    "answer": "A decision-making technique, not a locomotion method",
+    "rule": "The three decision techniques are neural networks, genetic algorithms, and rule-based AI.",
+    "why": "You need to know their role. You are not asked to implement them.",
+    "source": "Game development lecture, slide 14",
+    "example": "Locomotion is walk, run, jump, and climb.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-mcq-n170",
+    "subtopic": "game-ai"
+  },
+  {
+    "week": "w13",
+    "topic": "graphics-net",
+    "type": "mcq",
+    "prompt": "An API, as he defined it while talking about graphics libraries, is:",
+    "options": [
+      "A way to call a function that already exists in a library",
+      "The Game Design Document",
+      "The letter F for fruit",
+      "A sprint objective"
+    ],
+    "answer": "A way to call a function that already exists in a library",
+    "rule": "OpenGL and Direct3D are the two graphics libraries he named.",
+    "why": "You call them instead of writing every render function from scratch.",
+    "source": "Lecture Dec 11",
+    "example": "The engine is more than those libraries, because you also build and run the game inside it.",
+    "diagram": "",
+    "pair": "",
+    "priority": "medium",
+    "id": "w13-mcq-n171",
+    "subtopic": "graphics-net"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "order",
+    "prompt": "Put the from-scratch Snake loop in the order he described.",
+    "items": [
+      "Set the initial values",
+      "Read the input and update x and y for the direction",
+      "Apply the logic, including eating the fruit and placing a new one",
+      "Draw the screen, then loop"
+    ],
+    "rule": "Setup comes before the repeating input, logic, and draw.",
+    "why": "The head is O, the fruit is F, and the boundary is a hash. Those are what draw shows.",
+    "source": "Lecture Dec 11",
+    "example": "A high-quality version replaces the letters with images and needs an engine.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-order-n172",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "graphics-net",
+    "type": "order",
+    "prompt": "Put his protocol choice in order.",
+    "items": [
+      "Name whether the game needs reliable ordered messages or speed",
+      "If the messages must be trusted, TCP fits the slower games such as chess",
+      "If the state changes rapidly, UDP fits",
+      "Remember UDP does not guarantee arrival, and a game may use more than one protocol"
+    ],
+    "rule": "The game’s need comes before the protocol name.",
+    "why": "The Amazon signature was his picture of TCP. Leaving the package was UDP.",
+    "source": "Lecture Dec 11",
+    "example": "Do not say UDP guarantees delivery.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-order-n173",
+    "subtopic": "graphics-net"
+  },
+  {
+    "week": "w13",
+    "topic": "game-ai",
+    "type": "order",
+    "prompt": "The agent gets to cover. Put the work in order.",
+    "items": [
+      "Choose seek cover",
+      "Plan a route around the obstacle",
+      "Run along that route",
+      "Arrive"
+    ],
+    "rule": "The action, the route, and the body movement are decision, steering, and locomotion.",
+    "why": "A wrong destination with a correct run is still a decision-making problem.",
+    "source": "Prof study notes, W13 p.14",
+    "example": "Missing sound would be a fourth, separate, audio problem.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-order-n174",
+    "subtopic": "game-ai"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "order",
+    "prompt": "Put the reasons he gave for an engine in the order he argued them.",
+    "items": [
+      "A console prototype can be letters on a local machine",
+      "High-quality images and motion need a graphics and animation engine",
+      "Online play needs networking the local program does not have",
+      "Falling and collisions need mathematics and physics you would otherwise write yourself"
+    ],
+    "rule": "Each reason appears when the letter-O game cannot do the next job.",
+    "why": "Many triangles and a frame rate around 48 per second are why the work gets heavy.",
+    "source": "Lecture Dec 11",
+    "example": "The design document still says what game you are building.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-order-n175",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "graphics-net",
+    "type": "order",
+    "prompt": "Put a 3D model on screen in the lecture’s order.",
+    "items": [
+      "Build the shape as polygons",
+      "Convert the polygons into triangles",
+      "Render them from a viewpoint with a transformation",
+      "Show the result as pixels"
+    ],
+    "rule": "The hardware path uses triangles, then the view, then pixels.",
+    "why": "2D games, by contrast, can use sequential pictures.",
+    "source": "Prof study notes, W13 p.13",
+    "example": "OpenGL and Direct3D are the APIs for that rendering.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-order-n176",
+    "subtopic": "graphics-net"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "match",
+    "prompt": "Match the Snake symbol to what it stood for.",
+    "pairs": [
+      [
+        "The letter O",
+        "The snake’s head"
+      ],
+      [
+        "The letter F",
+        "The fruit"
+      ],
+      [
+        "A hash character",
+        "The boundary"
+      ],
+      [
+        "x and y",
+        "The snake’s position"
+      ]
+    ],
+    "rule": "The console game stored characters and coordinates, not a mesh.",
+    "why": "fruitX and fruitY are the fruit’s position, a different pair of variables.",
+    "source": "Lecture Dec 11",
+    "example": "After the fruit is eaten, a new one is placed at random.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-match-n177",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "graphics-net",
+    "type": "match",
+    "prompt": "Match the networking idea to TCP or UDP as he taught it.",
+    "pairs": [
+      [
+        "Wait for a signature before you leave",
+        "His picture of TCP"
+      ],
+      [
+        "Leave the package and move on",
+        "His picture of UDP"
+      ],
+      [
+        "Chess or Ludo",
+        "The slower game that fits reliable ordered delivery"
+      ],
+      [
+        "A shooter or a race",
+        "The fast game whose state changes constantly"
+      ]
+    ],
+    "rule": "Reliability and speed are the tradeoff. Neither protocol wins every game.",
+    "why": "UDP does not guarantee arrival or order.",
+    "source": "Lecture Dec 11",
+    "example": "The slide’s 4096-byte note is a UDP limit, not a reason to ignore the game’s need.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-match-n178",
+    "subtopic": "graphics-net"
+  },
+  {
+    "week": "w13",
+    "topic": "game-ai",
+    "type": "match",
+    "prompt": "Match the question to the AI role.",
+    "pairs": [
+      [
+        "Walk, run, jump, or climb",
+        "Locomotion"
+      ],
+      [
+        "Which route avoids the obstacle?",
+        "Steering"
+      ],
+      [
+        "Seek cover or do something else?",
+        "Decision making"
+      ],
+      [
+        "Neural networks, genetic algorithms, or rules",
+        "Techniques used for that decision"
+      ]
+    ],
+    "rule": "The three roles ask different questions. The technique list belongs to decision making.",
+    "why": "You do not have to implement the techniques.",
+    "source": "Lecture Dec 11",
+    "example": "Scene management is not an AI role. It keeps a heavy render efficient.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-match-n179",
+    "subtopic": "game-ai"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "match",
+    "prompt": "Match the need to the component.",
+    "pairs": [
+      [
+        "The player presses a key",
+        "User controls"
+      ],
+      [
+        "A crate falls",
+        "Mathematics and physics"
+      ],
+      [
+        "The picture of the scene",
+        "Rendering"
+      ],
+      [
+        "The memory the game is using",
+        "Memory management"
+      ]
+    ],
+    "rule": "Input, falling, the picture, and memory are four of the seven components.",
+    "why": "Audio, networking, and artificial intelligence are the other three.",
+    "source": "Prof study notes, W13 p.13",
+    "example": "A missing sound is audio, not memory management.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-match-n180",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "match",
+    "prompt": "Match the build path to the example.",
+    "pairs": [
+      [
+        "Console Snake in C++",
+        "From scratch, with modules for input, logic, and draw"
+      ],
+      [
+        "Unity or Unreal",
+        "A commercial ready-made engine"
+      ],
+      [
+        "Irrlicht or Ogre3D",
+        "A free ready-made engine"
+      ],
+      [
+        "The Game Design Document",
+        "The shared description of story, play, levels, and cut scenes, written before the build"
+      ]
+    ],
+    "rule": "From scratch, a paid engine, a free engine, and the design document are four different things.",
+    "why": "The engine slide is the one he called most important.",
+    "source": "Lecture Dec 11",
+    "example": "High-quality graphics are why the letter-O game is not the last step.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-match-n181",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w8",
+    "topic": "processes",
+    "type": "mcq",
+    "prompt": "Finished, waiting, and runnable are three process states in the OS notes. Which one can receive CPU time?",
+    "options": [
+      "Runnable",
+      "Waiting for the next keypress",
+      "Finished",
+      "Stored on disk and not started"
+    ],
+    "answer": "Runnable",
+    "rule": "The scheduler chooses among runnable threads.",
+    "why": "A finished process is done. A waiting process need not occupy the CPU.",
+    "source": "OS study notes, section 2",
+    "example": "Short turns are shared among runnable work.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-mcq-n182",
+    "subtopic": "processes"
+  },
+  {
+    "week": "w8",
+    "topic": "paths",
+    "type": "mcq",
+    "prompt": "Ubuntu commonly treats Notes.txt and notes.txt as two files. Windows commonly does not. What limit do the notes put on that rule?",
+    "options": [
+      "It is the common case, and a filesystem or configuration can differ",
+      "It is true on every disk with no exception",
+      "Windows is the case-sensitive one",
+      "Neither system stores names"
+    ],
+    "answer": "It is the common case, and a filesystem or configuration can differ",
+    "rule": "The notes say commonly, and they allow exceptions.",
+    "why": "Typing the wrong case on Ubuntu can miss a file that is there.",
+    "source": "Prof study notes, W8 p.3",
+    "example": "Do not treat the common case as a promise about every disk.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-mcq-n183",
+    "subtopic": "paths"
+  },
+  {
+    "week": "w9",
+    "topic": "lang-concepts",
+    "type": "mcq",
+    "prompt": "Compilers, interpreters, runtimes, and libraries, in the study notes, are:",
+    "options": [
+      "Tools that help source code become a running application",
+      "The four paradigms",
+      "The four Scrum events",
+      "File permissions"
+    ],
+    "answer": "Tools that help source code become a running application",
+    "rule": "The exact route depends on the language and the platform.",
+    "why": "They do not remove the need for a requirement and a design.",
+    "source": "Prof study notes, W9 p.4",
+    "example": "HTML, CSS, and JavaScript are the browser page’s structure, presentation, and behaviour, not those tools.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-mcq-n184",
+    "subtopic": "lang-concepts"
+  },
+  {
+    "week": "w10",
+    "topic": "github",
+    "type": "mcq",
+    "prompt": "A branch, a commit, and a merge are three records. Which one combines the change into the target branch?",
+    "options": [
+      "The merge",
+      "The branch",
+      "The commit",
+      "The Issue"
+    ],
+    "answer": "The merge",
+    "rule": "A branch is a separate line of changes. A commit records a change. A merge combines them.",
+    "why": "A pull request only proposes the combination.",
+    "source": "Prof study notes, W10 p.7",
+    "example": "Done is still a separate gate after the merge.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n185",
+    "subtopic": "github"
+  },
+  {
+    "week": "w10",
+    "topic": "scrum",
+    "type": "mcq",
+    "prompt": "The three Scrum artifacts named on the lecture slide are:",
+    "options": [
+      "Product Backlog, Sprint Backlog, and Increment",
+      "Issues, branches, and pull requests",
+      "Planning, Daily Scrum, and Review",
+      "Requirements, design, and test"
+    ],
+    "answer": "Product Backlog, Sprint Backlog, and Increment",
+    "rule": "Those three are the artifacts. The Definition of Done is the quality bar for the Increment.",
+    "why": "The events are Planning, the Daily Scrum, the Review, and the Retrospective.",
+    "source": "Software engineering lecture, slide 13",
+    "example": "A completed increment must be usable.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-mcq-n186",
+    "subtopic": "scrum"
+  },
+  {
+    "week": "w11",
+    "topic": "oop-model",
+    "type": "mcq",
+    "prompt": "One charger, many past loans, one active loan. Which sentence matches the notes?",
+    "options": [
+      "History is allowed. A second active loan is not",
+      "History deletes the charger",
+      "Many active loans are allowed if the battery is high",
+      "The loan stores the sticker colour"
+    ],
+    "answer": "History is allowed. A second active loan is not",
+    "rule": "The invariant is at most one active loan.",
+    "why": "The museum guide uses the same shape for lending records.",
+    "source": "OOP lecture, slide 12",
+    "example": "Create the new loan and the status change together, only after the checks pass.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-mcq-n187",
+    "subtopic": "oop-model"
+  },
+  {
+    "week": "w12",
+    "topic": "pipeline",
+    "type": "mcq",
+    "prompt": "A primitive, a fragment, and a pixel are three pipeline words. Which is the input to the pipeline?",
+    "options": [
+      "The primitive",
+      "The fragment",
+      "The pixel",
+      "The storyboard"
+    ],
+    "answer": "The primitive",
+    "rule": "A primitive is an input. A fragment is a 3D projection of a pixel. A pixel is a point on the 2D grid.",
+    "why": "Rasterization turns primitives into fragments.",
+    "source": "Computer graphics lecture, slide 16",
+    "example": "Output merging is what produces the pixels.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-mcq-n188",
+    "subtopic": "pipeline"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "mcq",
+    "prompt": "Free and commercial engines on the lecture slide are:",
+    "options": [
+      "Irrlicht and Ogre3D are free. Unreal and Unity are commercial",
+      "All four are free",
+      "OpenGL and Direct3D are the free engines",
+      "TCP is commercial and UDP is free"
+    ],
+    "answer": "Irrlicht and Ogre3D are free. Unreal and Unity are commercial",
+    "rule": "A free engine is downloaded at no cost. A commercial engine may need a license fee.",
+    "why": "OpenGL and Direct3D are graphics APIs, not those engines.",
+    "source": "Game development lecture, slide 8",
+    "example": "A third path is to write the engine from scratch.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-mcq-n189",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w8",
+    "topic": "paths",
+    "type": "order",
+    "prompt": "Put the safe delete of only the backup copy in order.",
+    "items": [
+      "pwd, to confirm the directory",
+      "ls -l on the backup folder",
+      "rm -i on that backup file and answer y",
+      "ls again, and confirm the source file is still there"
+    ],
+    "rule": "You name the exact file before a delete that has no recycle bin.",
+    "why": "The source stays because you did not name it.",
+    "source": "Prof study notes, W8 p.3",
+    "example": "Check both folders at the end.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-order-n190",
+    "subtopic": "paths"
+  },
+  {
+    "week": "w9",
+    "topic": "domain-objects",
+    "type": "order",
+    "prompt": "Put the five-step object method’s last four steps in order.",
+    "items": [
+      "Choose the noun that has information and actions",
+      "List the attributes",
+      "List the methods that use those attributes",
+      "State the invariant and write one instance"
+    ],
+    "rule": "You cannot list methods before you know the state they use.",
+    "why": "The first step, before these four, is to find the nouns.",
+    "source": "Prof study notes, W9 p.5",
+    "example": "For the sign-up app the noun is Shift, not the screen.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w9-order-n191",
+    "subtopic": "domain-objects"
+  },
+  {
+    "week": "w10",
+    "topic": "github",
+    "type": "order",
+    "prompt": "Put the review gate in order.",
+    "items": [
+      "Open the pull request from the feature branch into main",
+      "Link the Issue and request a review from someone who is not the author",
+      "Address the feedback",
+      "Merge only when the checks and the Definition of Done are met"
+    ],
+    "rule": "The author cannot approve their own pull request, and feedback comes before the merge.",
+    "why": "Opening the pull request is the proposal, not Done.",
+    "source": "Prof study notes, W10 p.7",
+    "example": "Then verify the board.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w10-order-n192",
+    "subtopic": "github"
+  },
+  {
+    "week": "w11",
+    "topic": "history-price",
+    "type": "order",
+    "prompt": "Put a failed Campus Cart checkout in order.",
+    "items": [
+      "The cart holds lines that were checked and not reserved",
+      "Checkout checks every line again",
+      "One line fails the stock check",
+      "No Order is created and no stock changes"
+    ],
+    "rule": "The failure stops the whole checkout. Passing lines are not ordered by themselves.",
+    "why": "Stock is never allowed to go negative.",
+    "source": "OOP study notes, section 7",
+    "example": "A later success would store the price at that later moment.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-order-n193",
+    "subtopic": "history-price"
+  },
+  {
+    "week": "w12",
+    "topic": "light",
+    "type": "order",
+    "prompt": "Put a falling ball and a posed arm in the order you would explain them.",
+    "items": [
+      "Name the arm’s start and end poses as key frames",
+      "Name the filled frames as in-betweening",
+      "Name the arm’s joint method as kinematics",
+      "Name the ball’s fall, under physical laws, as dynamics"
+    ],
+    "rule": "Frame names come from the animation plan. The motion methods are a separate pair.",
+    "why": "Do not call the in-between frames dynamics.",
+    "source": "Prof study notes, W12 p.12",
+    "example": "Avars and motion capture stay with kinematics.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-order-n194",
+    "subtopic": "light"
+  },
+  {
+    "week": "w13",
+    "topic": "gdd-engine",
+    "type": "order",
+    "prompt": "Put the seven-component check in the order a requirement arrives.",
+    "items": [
+      "Read the need: input, motion, picture, sound, online play, a choice, or memory",
+      "Match that need to one engine component",
+      "Refuse to let one component stand for a different need",
+      "Keep memory management on the list even when the question is about graphics"
+    ],
+    "rule": "The component follows the task. Memory management is still one of the seven.",
+    "why": "Missing sound is audio. A bad route is steering, which is an AI role, not audio.",
+    "source": "Prof study notes, W13 p.13",
+    "example": "The engine slide is the one he called most important.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-order-n195",
+    "subtopic": "gdd-engine"
+  },
+  {
+    "week": "w8",
+    "topic": "paths",
+    "type": "match",
+    "prompt": "Match the path fact to its meaning.",
+    "pairs": [
+      [
+        "Starts at C: or at /",
+        "An absolute path"
+      ],
+      [
+        "Starts from the directory pwd prints",
+        "A relative path"
+      ],
+      [
+        "The ~ in an Ubuntu path",
+        "The home directory"
+      ],
+      [
+        "id -u prints 0",
+        "Already root, so sudo can be omitted"
+      ]
+    ],
+    "rule": "Where a path starts is separate from whether the shell is root.",
+    "why": "A correct absolute path can still be permission denied.",
+    "source": "Prof study notes, W8 p.3",
+    "example": "notes.txt alone is relative.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w8-match-n196",
+    "subtopic": "paths"
+  },
+  {
+    "week": "w11",
+    "topic": "trace-rules",
+    "type": "match",
+    "prompt": "Match the failed condition to the start state.",
+    "pairs": [
+      [
+        "Battery 20% and Available",
+        "The charger battery rule fails"
+      ],
+      [
+        "Battery 80% and already On Loan",
+        "The charger availability rule fails"
+      ],
+      [
+        "Charge 59% and available",
+        "The museum charge rule fails"
+      ],
+      [
+        "Charge 68% and already In Use",
+        "The museum availability rule fails"
+      ]
+    ],
+    "rule": "Name the failed condition before you predict a state change.",
+    "why": "In every one of these four, nothing stored should change.",
+    "source": "Prof study notes, W11 pp.8–9",
+    "example": "50% and 60% are the two thresholds. At least includes the boundary.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-match-n197",
+    "subtopic": "trace-rules"
+  },
+  {
+    "week": "w12",
+    "topic": "light",
+    "type": "match",
+    "prompt": "Match the Phong type on the lecture slide to its example.",
+    "pairs": [
+      [
+        "Diffuse",
+        "A distant light, like the sun"
+      ],
+      [
+        "Specular",
+        "A point of light, like a bulb"
+      ],
+      [
+        "Ambient",
+        "Constant light on the whole scene"
+      ],
+      [
+        "Emissive",
+        "Light the object emits"
+      ]
+    ],
+    "rule": "Use the Phong list, not the reflection wording, when the question says Phong.",
+    "why": "Specular reflection in the notes is the smooth-surface highlight. That is a different sentence.",
+    "source": "Computer graphics lecture, slide 19",
+    "example": "Refraction is light passing through, and it is not on this list.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w12-match-n198",
+    "subtopic": "light"
+  },
+  {
+    "week": "w13",
+    "topic": "game-ai",
+    "type": "match",
+    "prompt": "Match the symptom to the part that needs work.",
+    "pairs": [
+      [
+        "Chooses an unsuitable destination",
+        "Decision making"
+      ],
+      [
+        "Takes a poor route after a correct choice",
+        "Steering"
+      ],
+      [
+        "The run itself looks wrong",
+        "Locomotion"
+      ],
+      [
+        "The fall looks physically wrong",
+        "Mathematics and physics"
+      ]
+    ],
+    "rule": "Four symptoms, four parts.",
+    "why": "Audio would be the answer if the sound were missing instead.",
+    "source": "Prof study notes, W13 pp.14 and 16",
+    "example": "One component does not cover the other three.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w13-match-n199",
+    "subtopic": "game-ai"
+  },
+  {
+    "week": "w11",
+    "topic": "testing",
+    "type": "mcq",
+    "prompt": "The study notes say testing gives evidence for the cases you ran. What does that evidence not do?",
+    "options": [
+      "It does not prove every possible behaviour",
+      "It replaces the requirement",
+      "It creates the loan by itself",
+      "It moves a board card to Done"
+    ],
+    "answer": "It does not prove every possible behaviour",
+    "rule": "A passing test supports the case you exercised.",
+    "why": "A defect is still a mismatch with the agreed requirement, even after other tests pass.",
+    "source": "Prof study notes, W11 p.9",
+    "example": "Write the expected result first, then compare it with what you observe.",
+    "diagram": "",
+    "pair": "",
+    "priority": "high",
+    "id": "w11-mcq-n200",
+    "subtopic": "testing"
   }
 ];
   if (typeof module !== 'undefined' && module.exports) module.exports = root.INFO_QUESTIONS;

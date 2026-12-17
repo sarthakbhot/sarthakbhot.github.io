@@ -4,6 +4,8 @@
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.INFOStore = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  /* Version stays 1 so a browser that already has progress keeps it.
+     New question ids are added. Removed ids are simply unused. */
   const KEY = "info15514-test2-v1";
 
   function blank() {
