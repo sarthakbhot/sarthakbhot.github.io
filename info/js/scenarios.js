@@ -31,12 +31,12 @@
           ]
         },
         {
-          name: "Word prints a page",
-          source: "Lecture Nov 4",
+          name: "The driver and the device",
+          source: "Prof study notes, W8 p.2",
           steps: [
-            "He called the operating system the government of the computer. Applications reach hardware only through it.",
-            "Word prepares the page. The operating system assigns the printer.",
-            "The printer is hardware. The driver is the software the operating system uses to talk to it."
+            "An application asks the operating system for a service. It does not talk to the hardware itself.",
+            "The operating system checks the request and uses a device driver to reach the hardware.",
+            "The driver communicates with the device on behalf of the operating system. The result comes back to the application."
           ]
         }
       ],
@@ -140,11 +140,11 @@
         },
         {
           name: "One slice at a time",
-          source: "Lecture Nov 20",
+          source: "Prof study notes, W10 p.6",
           steps: [
-            "Waterfall builds the functions, the forms, and the database, then publishes once. He said to use it when you already have the information and you can wait.",
-            "Agile is for incomplete information. Iteration 1 shows stock. Iteration 2 adds the request. Iteration 3 adds staff confirmation.",
-            "He compared them to a truck and a sedan: different jobs, not a winner. Both still need requirements, design, tests, documentation, and release."
+            "Waterfall uses ordered phase deliverables when the needs are relatively stable and the team can wait for one release.",
+            "Agile delivers small usable increments and adapts to feedback. First the student sees stock, then the request, then staff confirmation.",
+            "The two approaches have different uses. Both still need design, testing, documentation, and release."
           ]
         },
         {
@@ -154,7 +154,7 @@
             "The Product Owner orders the backlog. The Scrum Master helps with impediments. Developers plan the sprint and build the increment.",
             "Planning sets the sprint goal. The Daily Scrum inspects progress. The Review looks at the increment with the people who will use it. The Retrospective looks at teamwork.",
             "An Issue records the work. A branch keeps the current feature while the new version is tried. A pull request is the review. The author cannot approve it. A merge adds the change, and Done still means the acceptance criteria and the Definition of Done.",
-            "He said GitHub is a tool, not a Scrum rule. After a merge, look at the board yourself."
+            "GitHub records the work. It does not replace the Scrum accountabilities. After a merge, look at the board yourself."
           ]
         }
       ],
@@ -185,7 +185,7 @@
     {
       week: "w11",
       title: "The charger loan, from what Dave sees to the test",
-      lead: "He called this chain the thing to watch. The requirement is what the user should observe. The algorithm is the ordered decision. Pseudocode writes that decision without committing to one language. Source code implements it. A test asks whether the outcome matches the requirement.",
+      lead: "The notes follow one chain. The requirement is what the user should observe. The algorithm is the ordered decision. Pseudocode writes that decision without committing to one language. Source code implements it. A test asks whether the outcome matches the requirement.",
       scenes: [
         {
           name: "Dave borrows charger C12",
@@ -303,62 +303,60 @@
     },
     {
       week: "w13",
-      title: "Snake on the console, then the engine",
-      lead: "Game development starts as a console Snake made of letters, then asks what you add when the game needs pictures, online players, and falling objects. The engine slide is the one he called most important. Networking and the three AI jobs are separate decisions inside that same game.",
+      title: "The design document, the engine, and the protocols",
+      lead: "Game development starts with an idea, then a design, then implementation. The design document says what the game is. The engine divides the work. Networking and the three AI jobs are separate decisions.",
       scenes: [
         {
-          name: "The letter Snake",
-          source: "Lecture Dec 9; Lecture Dec 11",
+          name: "What the team has to cover",
+          source: "Prof study notes, W13 p.13",
           steps: [
-            "Setup stores the start. The head is the letter O. The fruit is F. The boundary is a hash character. x and y are the snake. fruitX and fruitY are the fruit.",
-            "The loop reads input, updates x and y, runs the logic, and draws. Eating the fruit is logic: place a new one at random.",
-            "He split main, input, logic, and draw the way a car is split into parts, so each job has a place.",
-            "A high-quality game replaces O and F with images. That console program is local, so shared play needs networking. A fall needs mathematics and physics you would otherwise write yourself."
+            "The Game Design Document is the shared description: story, gameplay, levels, interface, animation, effects, sound, and cut scenes.",
+            "The seven components are user controls, mathematics and physics, rendering, audio, networking, artificial intelligence, and memory management.",
+            "A graphics library is something the program calls. An engine is also where the game is built, run, and published.",
+            "Polygons become triangles, then pixels. Many triangles are why scene management exists."
           ]
         },
         {
-          name: "What the engine is for",
-          source: "Prof study notes, W13 p.13; Lecture Dec 11",
+          name: "Library or engine",
+          source: "Prof study notes, W13 p.13",
           steps: [
-            "The Game Design Document is the shared description: story, gameplay, levels, interface, animation, effects, sound, and cut scenes.",
-            "A library is code you call. OpenGL and Direct3D are graphics APIs. An engine is the place you also run and publish the game.",
-            "The seven components are user controls, mathematics and physics, rendering, audio, networking, artificial intelligence, and memory management.",
-            "From scratch, in the lecture, uses a language such as C++ and an IDE such as Visual Studio. Irrlicht and Ogre3D are free engines. Unity and Unreal are commercial.",
-            "Polygons become triangles, then pixels. Many triangles at about 48 frames a second are why scene management exists. He told the class that graphics and games together are about 30%, 15% and 15% in the notes."
+            "OpenGL and Direct3D are graphics libraries. The program calls them to render geometry.",
+            "An engine is the place where the game is also built, run, and published.",
+            "Unity is a commercial engine example. Irrlicht is a free engine example.",
+            "Polygons are converted into triangles, then shown as pixels. Many triangles are why scene management exists."
           ]
         },
         {
           name: "Chess, a race, and an agent who wants cover",
-          source: "Lecture Dec 11; Prof study notes, W13 p.14",
+          source: "Prof study notes, W13 p.14",
           steps: [
-            "TCP is the careful delivery: reliable and ordered, and slower. His picture was a signature. Chess fits it.",
-            "UDP does not promise arrival or order, and it favours speed. His picture was leaving the package. A race fits it. A game may use more than one protocol.",
-            "Seeking cover is decision making. The route around the obstacle is steering. The running movement is locomotion. Missing sound is audio, not one of those three."
+            "TCP is reliable and ordered, and slower. A chess move that must arrive in order fits TCP.",
+            "UDP does not promise arrival or order, and it favours speed. A race whose position changes every moment fits UDP. A game may use more than one protocol.",
+            "Seeking cover is decision making. The route around the obstacle is steering, which includes path planning. The running movement is locomotion. Missing sound is audio."
           ]
         }
       ],
       diagram: "engine",
       rows: [
-        ["O / F / hash", "Head, fruit, and the boundary on the console"],
-        ["Logic", "Includes placing a new fruit after one is eaten"],
-        ["Rendering component", "Images instead of the letters"],
-        ["Networking", "Players share a session. The console Snake never leaves one machine"],
-        ["Mathematics and physics", "The fall and the collision"],
-        ["TCP", "The chess move that must arrive, in order"],
-        ["UDP", "The race position that changes every moment"],
-        ["Decision making", "Seek cover, or pick the winner"],
+        ["Game Design Document", "Story, play, levels, interface, animation, effects, sound, and cut scenes"],
+        ["User controls", "Player input"],
+        ["Mathematics and physics", "Motion and falling"],
+        ["Networking", "Players in one shared session"],
+        ["TCP", "A chess move that must arrive, in order"],
+        ["UDP", "A race position that changes every moment"],
+        ["Decision making", "Seek cover, or choose the action"],
+        ["Steering", "The route, including path planning"],
         ["Scene management", "Too many triangles. Not an AI role"]
       ],
       clues: [
-        ["“The letter on the console”", "Snake from scratch. O, F, or the hash, depending on which letter."],
-        ["“After the fruit is eaten”", "Logic places a new one. Draw only shows it."],
-        ["“Pictures instead of letters”", "Rendering, and a reason for an engine."],
+        ["“What is a Product Owner” style, but for a component", "Name the job: input, pictures, sound, motion, online play, action, or memory."],
         ["“Two players online”", "Networking."],
-        ["“It falls” or “it collides”", "Mathematics and physics."],
-        ["“The move must arrive in order”", "TCP. “It must be fast and the state changes constantly” is UDP."],
+        ["“It falls”", "Mathematics and physics."],
+        ["“The move must arrive in order”", "TCP. Constantly changing state is UDP."],
         ["“The wrong action, and the route was fine”", "Decision making."],
-        ["“The right action, and a bad route”", "Steering. A bad run animation is locomotion."],
-        ["“The frame rate collapses because of the triangles”", "Scene management."]
+        ["“The right action, and a bad route”", "Steering. Path planning belongs here."],
+        ["“The run animation is wrong”", "Locomotion."],
+        ["“Too many triangles”", "Scene management."]
       ]
     }
   ];

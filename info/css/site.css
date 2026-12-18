@@ -146,6 +146,9 @@ h3 { font-size: 1.15rem; margin: 0 0 6px; }
 .speeds { display: inline-flex; gap: 4px; }
 .speed.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .scrub { width: min(240px, 100%); height: 28px; accent-color: var(--accent); }
+.scenario-box { background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 14px; padding: 12px 14px; margin: 0 0 14px; }
+.scenario-label { margin: 0 0 6px; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 750; color: var(--gold); }
+.scenario-box p:last-child { margin: 0; }
 .q-prompt { font-family: var(--serif); font-size: 1.35rem; margin: 0 0 14px; }
 .opt, .choice {
   width: 100%; text-align: left; border: 1px solid var(--line); background: var(--bg);

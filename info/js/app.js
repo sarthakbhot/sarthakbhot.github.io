@@ -530,7 +530,8 @@
   function questionBody(q) {
     const revealed = !!(live.revealed[q.id] || live.done);
     const result = revealed ? S.scoreQuestion(q, live.responses[q.id]) : null;
-    let html = '<p class="note">' + esc(live.title) + " · " + esc(M.week(q.week).num) + (q.scenario ? " · Scenario" : "") + " · " + esc(q.type === "mcq" ? "Multiple choice · 1 mark" : "Partial credit · 0.5 each, 2 marks") + "</p>";
+    let html = '<p class="note">' + esc(live.title) + " · " + esc(M.week(q.week).num) + (q.situation ? " · Scenario" : "") + " · " + esc(q.type === "mcq" ? "Multiple choice · 1 mark" : "Partial credit · 0.5 each, 2 marks") + "</p>";
+    if (q.situation) html += '<div class="scenario-box"><p class="scenario-label">Scenario</p><p>' + esc(q.situation) + "</p></div>";
     html += '<h2 class="q-prompt">' + esc(q.prompt) + "</h2>";
     if (q.type === "mcq") {
       q.options.forEach(function (opt, i) {

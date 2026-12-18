@@ -82,24 +82,19 @@ test("mock prefers high priority and keeps that tier first", () => {
   assert.ok(high >= 60, "expected mostly high-priority questions, got " + high);
 });
 
-test("scenario questions stay in the scored pool", () => {
+test("scenario questions carry a self-contained situation", () => {
+  assert.ok(Qs.length >= 300 && Qs.length <= 450, "bank size " + Qs.length);
   const scenario = Qs.filter((q) => q.scenario);
-  assert.ok(scenario.length >= 100);
-  const weeks = {};
+  assert.ok(scenario.length >= 150);
+  const vague = /he said|he told|he gave|in class|console snake|letter o\b/i;
   scenario.forEach((q) => {
-    weeks[q.week] = (weeks[q.week] || 0) + 1;
-    assert.equal(q.priority, "high");
-    assert.ok(q.subtopic);
-    assert.ok(["mcq", "order", "match"].includes(q.type));
+    assert.ok(q.situation && q.situation.length > 80, q.id);
+    assert.equal(vague.test(q.prompt + " " + q.situation), false, q.prompt);
     const prepared = S.prepareQuestion(q, S.mulberry32(3));
-    assert.equal(prepared.scenario, true);
-    assert.equal(prepared.subtopic, q.topic);
+    assert.equal(prepared.situation, q.situation);
   });
-  ["w8", "w9", "w10", "w11", "w12", "w13"].forEach((id) => {
-    assert.ok(weeks[id] >= 15, id + " has " + weeks[id]);
-  });
-  assert.ok(weeks.w10 > weeks.w8);
-  assert.ok(weeks.w11 > weeks.w10);
+  const owners = Qs.filter((q) => /product owner/i.test(q.prompt));
+  assert.ok(owners.length >= 1);
 });
 
 test("exam start is 8:00 America/Toronto on 18 Dec 2026", () => {
