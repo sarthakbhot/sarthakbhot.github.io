@@ -170,7 +170,7 @@
       const options = shuffle(q.options, rnd);
       return {
         id: q.id, week: q.week, topic: q.topic, subtopic: q.subtopic || q.topic, priority: q.priority || "high", type: "mcq", scenario: !!q.scenario, pair: q.pair || "",
-        prompt: q.prompt, options: options, answer: q.answer,
+        prompt: q.prompt, situation: q.situation || "", options: options, answer: q.answer,
         rule: q.rule, why: q.why, source: q.source, example: q.example || "", diagram: q.diagram || ""
       };
     }
@@ -184,14 +184,14 @@
       }
       return {
         id: q.id, week: q.week, topic: q.topic, subtopic: q.subtopic || q.topic, priority: q.priority || "high", type: "order", scenario: !!q.scenario, pair: q.pair || "",
-        prompt: q.prompt, items: items.slice(), correct: q.items.slice(),
+        prompt: q.prompt, situation: q.situation || "", items: items.slice(), correct: q.items.slice(),
         rule: q.rule, why: q.why, source: q.source, example: q.example || "", diagram: q.diagram || ""
       };
     }
     const rights = shuffle(q.pairs.map(function (p) { return p[1]; }), rnd);
     return {
       id: q.id, week: q.week, topic: q.topic, subtopic: q.subtopic || q.topic, priority: q.priority || "high", type: "match", scenario: !!q.scenario, pair: q.pair || "",
-      prompt: q.prompt,
+      prompt: q.prompt, situation: q.situation || "",
       lefts: q.pairs.map(function (p) { return p[0]; }),
       rights: rights,
       correct: Object.fromEntries(q.pairs),
