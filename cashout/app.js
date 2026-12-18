@@ -8,7 +8,9 @@ import {
   isLowCoin,
   planCashout,
   tillCents,
-} from "./plan.js";
+} from "./plan.js?v=2";
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => r.unregister())).catch(() => {});
 
 const KEY = "cashout.v2";
 const COINS = DENOMS.filter((d) => d.rollCents);
